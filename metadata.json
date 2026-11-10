@@ -1,0 +1,6 @@
+{
+  "name": "MediBook — Đặt lịch khám bệnh trực tuyến",
+  "description": "Nền tảng đặt lịch khám bệnh trực tuyến hàng đầu: kết nối hơn 60 bác sĩ, 26 bệnh viện & phòng khám uy tín, tư vấn từ xa và hồ sơ sức khỏe điện tử.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

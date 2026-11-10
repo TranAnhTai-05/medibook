@@ -1,0 +1,429 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged,
+  updatePassword,
+  sendPasswordResetEmail,
+  User as FirebaseUser
+} from 'firebase/auth';
+import { doc, getDoc, setDoc, onSnapshot, updateDoc, collection, addDoc } from 'firebase/firestore';
+import { auth, db } from '../lib/firebase';
+import { GoogleAuthProvider } from 'firebase/auth';
+import { User, UserRole } from '../types';
+
+export const BOOTSTRAP_ADMIN_EMAILS = [
+  'tai277922@gmail.com',
+  ...(import.meta.env.VITE_BOOTSTRAP_ADMIN_EMAILS
+    ? (import.meta.env.VITE_BOOTSTRAP_ADMIN_EMAILS as string).split(',').map((e: string) => e.trim().toLowerCase())
+    : [])
+];
+
+interface AuthContextType {
+  user: User | null;
+  firebaseUser: FirebaseUser | null;
+  role: UserRole;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  lockedError: string | null;
+  mustChangePassword: boolean;
+  login: (email: string, pass: string) => Promise<{ success: boolean; message?: string }>;
+  loginWithGoogle: () => Promise<{ success: boolean; message?: string }>;
+  registerPatient: (data: { email: string; pass: string; name: string; phone: string }) => Promise<{ success: boolean; message?: string }>;
+  register: (email: string, pass: string, name: string) => Promise<{ success: boolean; message?: string }>;
+  logout: () => Promise<void>;
+  updateUserProfile: (updates: Partial<User>) => Promise<void>;
+  changePassword: (newPass: string) => Promise<{ success: boolean; message?: string }>;
+  sendResetPassword: (email: string) => Promise<{ success: boolean; message?: string }>;
+  resetPassword: (email: string) => Promise<{ success: boolean; message?: string }>;
+  quickLogin: (role: any) => void;
+}
+
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [lockedError, setLockedError] = useState<string | null>(null);
+  const [mustChangePassword, setMustChangePassword] = useState<boolean>(false);
+
+  useEffect(() => {
+    let unsubscribeDoc: (() => void) | null = null;
+
+    const unsubscribeAuth = onAuthStateChanged(auth, async (fbUser) => {
+      setFirebaseUser(fbUser);
+      setLockedError(null);
+
+      if (!fbUser) {
+        const storedDemo = localStorage.getItem('medibook_demo_user');
+        if (storedDemo) {
+          try {
+            const parsed = JSON.parse(storedDemo);
+            setUser(parsed);
+            setIsLoading(false);
+            if (unsubscribeDoc) unsubscribeDoc();
+            return;
+          } catch {
+            localStorage.removeItem('medibook_demo_user');
+          }
+        }
+        setUser(null);
+        setIsLoading(false);
+        if (unsubscribeDoc) unsubscribeDoc();
+        return;
+      }
+
+      const email = fbUser.email?.toLowerCase() || '';
+      const isBootstrapAdmin = BOOTSTRAP_ADMIN_EMAILS.some((adminEmail) => adminEmail.toLowerCase() === email);
+
+      const userDocRef = doc(db, 'users', fbUser.uid);
+
+      try {
+        const snap = await getDoc(userDocRef);
+
+        if (!snap.exists()) {
+          const initialRole: UserRole = isBootstrapAdmin ? 'SUPER_ADMIN' : 'PATIENT';
+          const newUser: User = {
+            id: fbUser.uid,
+            email: fbUser.email || '',
+            name: fbUser.displayName || email.split('@')[0] || 'Người dùng',
+            phone: fbUser.phoneNumber || '',
+            role: initialRole,
+            avatar: fbUser.photoURL || '',
+            createdAt: new Date().toISOString()
+          };
+
+          await setDoc(userDocRef, {
+            ...newUser,
+            status: 'active',
+            mustChangePassword: false
+          });
+
+          // Send welcome notification for new patient
+          if (initialRole === 'PATIENT') {
+            try {
+              await addDoc(collection(db, 'notifications'), {
+                toUid: fbUser.uid,
+                type: 'WELCOME',
+                title: 'Chào mừng bạn đến với MediBook!',
+                body: 'Nền tảng đặt lịch khám và tư vấn y tế trực tuyến. Hãy hoàn tất hồ sơ để trải nghiệm dịch vụ tiện lợi nhất.',
+                link: '/tai-khoan/ho-so',
+                read: false,
+                createdAt: new Date().toISOString()
+              });
+            } catch (err) {
+              console.warn('Could not add welcome notification:', err);
+            }
+          }
+
+          setUser(newUser);
+        } else {
+          const data = snap.data();
+
+          if (isBootstrapAdmin && data.role !== 'SUPER_ADMIN') {
+            await updateDoc(userDocRef, { role: 'SUPER_ADMIN', status: 'active' });
+            data.role = 'SUPER_ADMIN';
+            data.status = 'active';
+          }
+
+          if (data.status === 'locked') {
+            setLockedError('Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên hoặc hotline MediBook.');
+            await signOut(auth);
+            setUser(null);
+            setIsLoading(false);
+            return;
+          }
+
+          setMustChangePassword(!!data.mustChangePassword);
+
+          setUser({
+            id: fbUser.uid,
+            email: data.email || fbUser.email || '',
+            name: data.name || data.displayName || fbUser.displayName || 'Người dùng',
+            phone: data.phone || '',
+            role: (data.role?.toUpperCase() || 'PATIENT') as UserRole,
+            avatar: data.avatar || data.avatarUrl || fbUser.photoURL || '',
+            facilityId: data.facilityId,
+            doctorId: data.doctorId,
+            createdAt: data.createdAt || new Date().toISOString()
+          });
+        }
+
+        // Live updates listener
+        if (unsubscribeDoc) unsubscribeDoc();
+        unsubscribeDoc = onSnapshot(userDocRef, (docSnap) => {
+          if (docSnap.exists()) {
+            const liveData = docSnap.data();
+            if (liveData.status === 'locked') {
+              setLockedError('Tài khoản của bạn đã bị khóa bởi quản trị viên.');
+              signOut(auth);
+              setUser(null);
+              return;
+            }
+            setMustChangePassword(!!liveData.mustChangePassword);
+            setUser({
+              id: fbUser.uid,
+              email: liveData.email || fbUser.email || '',
+              name: liveData.name || liveData.displayName || fbUser.displayName || 'Người dùng',
+              phone: liveData.phone || '',
+              role: (liveData.role?.toUpperCase() || 'PATIENT') as UserRole,
+              avatar: liveData.avatar || liveData.avatarUrl || fbUser.photoURL || '',
+              facilityId: liveData.facilityId,
+              doctorId: liveData.doctorId,
+              createdAt: liveData.createdAt || new Date().toISOString()
+            });
+          }
+        });
+      } catch (err) {
+        console.error('Error fetching user profile from Firestore:', err);
+      } finally {
+        setIsLoading(false);
+      }
+    });
+
+    return () => {
+      unsubscribeAuth();
+      if (unsubscribeDoc) unsubscribeDoc();
+    };
+  }, []);
+
+  const quickLogin = (role: UserRole) => {
+    let mockUser: User;
+    if (role === 'SUPER_ADMIN') {
+      mockUser = {
+        id: 'user-admin-demo',
+        email: 'admin@demo.vn',
+        name: 'Quản Trị Viên Hệ Thống (Super Admin)',
+        phone: '0909999999',
+        role: 'SUPER_ADMIN',
+        avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
+        createdAt: new Date().toISOString()
+      };
+    } else if (role === 'DOCTOR') {
+      mockUser = {
+        id: 'user-doctor-demo',
+        email: 'bacsi@demo.vn',
+        name: 'PGS. TS. BS Nguyễn Văn An',
+        phone: '0987654321',
+        role: 'DOCTOR',
+        avatar: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=150&auto=format&fit=crop&q=80',
+        doctorId: 'bs-nguyen-van-an',
+        facilityId: 'bv-medicare-saigon',
+        createdAt: new Date().toISOString()
+      };
+    } else if (role === 'FACILITY_ADMIN') {
+      mockUser = {
+        id: 'user-facility-demo',
+        email: 'coso@demo.vn',
+        name: 'Ban Quản Trị MediCare Sài Gòn',
+        phone: '0901234567',
+        role: 'FACILITY_ADMIN',
+        facilityId: 'bv-medicare-saigon',
+        avatar: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=150&auto=format&fit=crop&q=80',
+        createdAt: new Date().toISOString()
+      };
+    } else {
+      mockUser = {
+        id: 'user-patient-demo',
+        email: 'benhnhan@demo.vn',
+        name: 'Nguyễn Thanh Tùng',
+        phone: '0912345678',
+        role: 'PATIENT',
+        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
+        createdAt: new Date().toISOString()
+      };
+    }
+    setUser(mockUser);
+    localStorage.setItem('medibook_demo_user', JSON.stringify(mockUser));
+  };
+
+  const login = async (email: string, pass: string) => {
+    const cleanEmail = email.trim().toLowerCase();
+    if (cleanEmail === 'admin@demo.vn') {
+      quickLogin('SUPER_ADMIN');
+      return { success: true };
+    }
+    if (cleanEmail === 'bacsi@demo.vn') {
+      quickLogin('DOCTOR');
+      return { success: true };
+    }
+    if (cleanEmail === 'coso@demo.vn') {
+      quickLogin('FACILITY_ADMIN');
+      return { success: true };
+    }
+    if (cleanEmail === 'benhnhan@demo.vn') {
+      quickLogin('PATIENT');
+      return { success: true };
+    }
+
+    try {
+      setLockedError(null);
+      await signInWithEmailAndPassword(auth, email.trim(), pass);
+      localStorage.removeItem('medibook_demo_user');
+      return { success: true };
+    } catch (error: any) {
+      console.error('Firebase login error:', error);
+      let message = 'Đăng nhập không thành công. Vui lòng kiểm tra lại email hoặc mật khẩu.';
+      if (
+        error.code === 'auth/user-not-found' ||
+        error.code === 'auth/wrong-password' ||
+        error.code === 'auth/invalid-credential'
+      ) {
+        message = 'Email hoặc mật khẩu không chính xác.';
+      } else if (error.code === 'auth/too-many-requests') {
+        message = 'Tài khoản tạm thời bị giới hạn do đăng nhập sai nhiều lần. Vui lòng thử lại sau ít phút.';
+      }
+      return { success: false, message };
+    }
+  };
+
+  const loginWithGoogle = async () => {
+    try {
+      setLockedError(null);
+      await signInWithPopup(auth, googleProvider);
+      return { success: true };
+    } catch (error: any) {
+      console.error('Google login error:', error);
+      return {
+        success: false,
+        message: error.message || 'Không thể đăng nhập bằng Google. Vui lòng thử lại.'
+      };
+    }
+  };
+
+  const registerPatient = async (data: { email: string; pass: string; name: string; phone: string }) => {
+    try {
+      setLockedError(null);
+      const res = await createUserWithEmailAndPassword(auth, data.email.trim(), data.pass);
+      const uid = res.user.uid;
+
+      const newUser: User = {
+        id: uid,
+        email: data.email.trim(),
+        name: data.name.trim(),
+        phone: data.phone.trim(),
+        role: 'PATIENT',
+        avatar: '',
+        createdAt: new Date().toISOString()
+      };
+
+      await setDoc(doc(db, 'users', uid), {
+        ...newUser,
+        status: 'active',
+        mustChangePassword: false
+      });
+
+      // Send initial welcome notification
+      await addDoc(collection(db, 'notifications'), {
+        toUid: uid,
+        type: 'WELCOME',
+        title: 'Chào mừng bạn đến với MediBook!',
+        body: 'Tài khoản của bạn đã được khởi tạo thành công. Hãy bắt đầu bằng việc đặt lịch khám hoặc tìm bác sĩ phù hợp.',
+        link: '/tai-khoan/ho-so',
+        read: false,
+        createdAt: new Date().toISOString()
+      });
+
+      setUser(newUser);
+      return { success: true };
+    } catch (error: any) {
+      console.error('Register patient error:', error);
+      let message = 'Đăng ký không thành công. Vui lòng thử lại.';
+      if (error.code === 'auth/email-already-in-use') {
+        message = 'Email này đã được sử dụng. Vui lòng đăng nhập hoặc dùng email khác.';
+      } else if (error.code === 'auth/weak-password') {
+        message = 'Mật khẩu quá ngắn (tối thiểu 6 ký tự).';
+      }
+      return { success: false, message };
+    }
+  };
+
+  const register = async (email: string, pass: string, name: string) => {
+    return registerPatient({ email, pass, name, phone: '' });
+  };
+
+  const logout = async () => {
+    localStorage.removeItem('medibook_demo_user');
+    setUser(null);
+    try {
+      await signOut(auth);
+    } catch (err) {
+      console.warn('Error signing out:', err);
+    }
+  };
+
+  const updateUserProfile = async (updates: Partial<User>) => {
+    if (!auth.currentUser) throw new Error('Chưa đăng nhập');
+    const userRef = doc(db, 'users', auth.currentUser.uid);
+    const allowedUpdates: any = {};
+    if (updates.name !== undefined) allowedUpdates.name = updates.name;
+    if (updates.phone !== undefined) allowedUpdates.phone = updates.phone;
+    if (updates.avatar !== undefined) allowedUpdates.avatar = updates.avatar;
+
+    await updateDoc(userRef, allowedUpdates);
+    if (user) {
+      setUser({ ...user, ...allowedUpdates });
+    }
+  };
+
+  const changePassword = async (newPass: string) => {
+    if (!auth.currentUser) return { success: false, message: 'Chưa đăng nhập' };
+    try {
+      await updatePassword(auth.currentUser, newPass);
+      await updateDoc(doc(db, 'users', auth.currentUser.uid), {
+        mustChangePassword: false
+      });
+      setMustChangePassword(false);
+      return { success: true };
+    } catch (err: any) {
+      return { success: false, message: err.message || 'Không thể đổi mật khẩu' };
+    }
+  };
+
+  const sendResetPassword = async (email: string) => {
+    try {
+      await sendPasswordResetEmail(auth, email);
+      return { success: true };
+    } catch (err: any) {
+      return { success: false, message: err.message || 'Không thể gửi email đặt lại mật khẩu' };
+    }
+  };
+
+  return (
+    <AuthContext.Provider
+      value={{
+        user,
+        firebaseUser,
+        role: user ? user.role : 'PATIENT',
+        isAuthenticated: !!user,
+        isLoading,
+        lockedError,
+        mustChangePassword,
+        login,
+        loginWithGoogle,
+        registerPatient,
+        register,
+        logout,
+        updateUserProfile,
+        changePassword,
+        sendResetPassword,
+        resetPassword: sendResetPassword,
+        quickLogin
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+export const useAuth = () => {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
+  return ctx;
+};

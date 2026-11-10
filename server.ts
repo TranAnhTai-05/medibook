@@ -1,0 +1,449 @@
+import express, { Request, Response } from 'express';
+import { createServer as createViteServer } from 'vite';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
+import { GoogleGenAI, Type } from '@google/genai';
+
+dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const app = express();
+const PORT = parseInt(process.env.PORT || '3000', 10);
+const isProd = process.env.NODE_ENV === 'production';
+
+app.use(express.json({ limit: '2mb' }));
+
+// Deterministic rule-based emergency detection for safety hardening
+function detectEmergencyKeywords(text: string): { isEmergency: boolean; reason?: string } {
+  const t = text.toLowerCase();
+  const emergencyRules = [
+    {
+      regex: /đau (thắt |dữ dội |nhói |nghẹt )?ngực|đau ngực (dữ dội|thắt|dồn dập)|ngực (bị )?(đè|ép|nghẹt|thắt)/i,
+      reason: 'Đau tức ngực / đau thắt ngực cấp tính'
+    },
+    {
+      regex: /khó thở|không thở được|ngạt thở|thở dốc dồn dập|thở co rút/i,
+      reason: 'Khó thở cấp tính / suy hô hấp'
+    },
+    {
+      regex: /đột quỵ|tai biến|méo miệng|yếu (liệt )?(nửa|1 bên) người|nói đớ|mất thị lực đột ngột/i,
+      reason: 'Dấu hiệu nghi ngờ đột quỵ não'
+    },
+    {
+      regex: /mất ý thức|ngất xỉu|bất tỉnh|hôn mê/i,
+      reason: 'Mất ý thức / hôn mê'
+    },
+    {
+      regex: /co giật|lên cơn giật/i,
+      reason: 'Cơn co giật'
+    },
+    {
+      regex: /chảy máu (ồ ạt|dữ dội|không cầm)|nôn ra máu|ho ra máu/i,
+      reason: 'Xuất huyết nghiêm trọng'
+    },
+    {
+      regex: /ngộ độc|uống nhầm hóa chất|uống nhầm thuốc/i,
+      reason: 'Nghi ngờ ngộ độc cấp'
+    }
+  ];
+
+  for (const rule of emergencyRules) {
+    if (rule.regex.test(t)) {
+      return { isEmergency: true, reason: rule.reason };
+    }
+  }
+  return { isEmergency: false };
+}
+
+// Check if valid GEMINI_API_KEY is available (accepts AIza... or AQ.... keys)
+function getValidApiKey(): string | null {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key || typeof key !== 'string') return null;
+  const trimmed = key.trim();
+  if (trimmed.length < 15 || trimmed === 'MY_GEMINI_API_KEY') return null;
+  return trimmed;
+}
+
+// API Health / Status endpoint
+app.get('/api/medical-assistant/status', (req: Request, res: Response) => {
+  const key = getValidApiKey();
+  res.json({
+    status: 'ok',
+    aiConfigured: Boolean(key),
+    model: 'gemini-3.8-flash'
+  });
+});
+
+// Database Connection Status endpoint (Microsoft SQL Server)
+app.get('/api/db/status', async (req: Request, res: Response) => {
+  try {
+    const { testSqlConnection } = await import('./server/db/mssql.js');
+    const status = await testSqlConnection();
+    res.json(status);
+  } catch (err: any) {
+    res.json({
+      connected: false,
+      error: err?.message || 'Không thể kiểm tra kết nối SQL Server'
+    });
+  }
+});
+
+// SQL API: Doctors
+app.get('/api/sql/doctors', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const doctors = await SqlRepository.getAllDoctors();
+    if (!doctors) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: doctors });
+  } catch (err: any) {
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+// SQL API: Doctor Detail
+app.get('/api/sql/doctors/:slug', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const doctor = await SqlRepository.getDoctorBySlug(req.params.slug);
+    if (!doctor) {
+      return res.status(404).json({ error: 'NOT_FOUND', message: 'Không tìm thấy bác sĩ' });
+    }
+    res.json({ success: true, data: doctor });
+  } catch (err: any) {
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+// SQL API: Facilities
+app.get('/api/sql/facilities', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const facilities = await SqlRepository.getAllFacilities();
+    if (!facilities) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: facilities });
+  } catch (err: any) {
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+// SQL API: Specialties
+app.get('/api/sql/specialties', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const specialties = await SqlRepository.getAllSpecialties();
+    if (!specialties) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: specialties });
+  } catch (err: any) {
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+// SQL API: Appointments
+app.get('/api/sql/appointments', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const { userId, doctorId, facilityId } = req.query;
+    const appts = await SqlRepository.getAppointments({
+      userId: userId as string,
+      doctorId: doctorId as string,
+      facilityId: facilityId as string
+    });
+    if (!appts) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: appts });
+  } catch (err: any) {
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+// SQL API: Create Appointment
+app.post('/api/sql/appointments', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const created = await SqlRepository.createAppointment(req.body);
+    res.json({ success: true, data: created });
+  } catch (err: any) {
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+// SQL API: Stats
+app.get('/api/sql/stats', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const stats = await SqlRepository.getSystemStats();
+    if (!stats) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: stats });
+  } catch (err: any) {
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+// Helper: Call Gemini with model fallback and per-model timeout
+async function callGemini(ai: GoogleGenAI, contents: any[], config: any) {
+  const candidateModels = ['gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-3-flash-preview'];
+  let lastErr: any = null;
+
+  for (const model of candidateModels) {
+    try {
+      const singleModelPromise = ai.models.generateContent({
+        model,
+        contents,
+        config
+      });
+
+      const singleTimeoutPromise = new Promise<never>((_, reject) => {
+        setTimeout(() => reject(new Error(`Model ${model} timed out after 5s`)), 5500);
+      });
+
+      const res = await Promise.race([singleModelPromise, singleTimeoutPromise]);
+      if (res && res.text) {
+        return res;
+      }
+    } catch (err: any) {
+      lastErr = err;
+      const msg = err?.message || String(err);
+      console.warn(`[Gemini] Model ${model} request warning:`, msg.slice(0, 100));
+      // If critical authentication failure, do not retry other models
+      if (msg.includes('API_KEY_INVALID') || msg.includes('PERMISSION_DENIED') || msg.includes('403')) {
+        throw err;
+      }
+    }
+  }
+  throw lastErr;
+}
+
+// Chat endpoint with real Gemini AI Integration
+app.post('/api/medical-assistant/chat', async (req: Request, res: Response) => {
+  try {
+    const { messages = [], userMessage = '' } = req.body;
+
+    const trimmedInput = typeof userMessage === 'string' ? userMessage.trim() : '';
+    if (!trimmedInput) {
+      return res.status(400).json({
+        error: 'INVALID_INPUT',
+        message: 'Nội dung tin nhắn không được để trống.'
+      });
+    }
+
+    // Safety check first: check for critical medical emergency
+    const emergencyCheck = detectEmergencyKeywords(trimmedInput);
+
+    const apiKey = getValidApiKey();
+    if (!apiKey) {
+      // If emergency was detected even without API key, return deterministic emergency guidance
+      if (emergencyCheck.isEmergency) {
+        return res.json({
+          success: true,
+          data: {
+            message: `⚠️ CẢNH BÁO KHẨN CẤP: Dấu hiệu bạn vừa mô tả (${emergencyCheck.reason}) có thể là tình trạng cấp cứu nguy hiểm tính mạng!\n\n👉 Vui lòng gọi ngay Cấp cứu 115 hoặc nhờ người nhà đưa đến khoa Cấp cứu bệnh viện gần nhất ngay lập tức. Tuyệt đối không tự ý lái xe hay chần chừ!`,
+            intent: 'EMERGENCY',
+            isEmergency: true,
+            emergencyAdvice: 'Gọi cấp cứu 115 ngay. Nằm nghỉ yên tĩnh, nới lỏng quần áo và không ăn uống gì thêm trong khi đợi nhân viên y tế.',
+            suggestedSpecialtyName: 'Cấp cứu - Hồi sức',
+            suggestedSpecialtySlug: 'noi-tong-quat',
+            shouldSuggestDoctors: false,
+            doctorSearchKeyword: ''
+          }
+        });
+      }
+
+      return res.json({
+        success: false,
+        error: 'MISSING_API_KEY',
+        message: 'Chưa cấu hình GEMINI_API_KEY trên máy chủ. Vui lòng cấu hình GEMINI_API_KEY trong file .env hoặc bảng Secrets để kích hoạt Trợ lý Y khoa AI thực tế.'
+      });
+    }
+
+    // Initialize Gemini AI Client
+    const ai = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build'
+        }
+      }
+    });
+
+    const systemInstruction = `
+Bạn là Trợ lý Y khoa AI chính thức của nền tảng y tế MediBook (Việt Nam).
+Nhiệm vụ của bạn là hỗ trợ người dùng tìm hiểu thông tin sức khỏe sơ bộ, hỏi triệu chứng thông minh và định hướng chuyên khoa phù hợp một cách an toàn và chuẩn mực y tế.
+
+CÁC NGUYÊN TẮC CỐT LÕI:
+
+1. PHÂN BIỆT Ý ĐỊNH NGƯỜI DÙNG:
+- Chào hỏi (ví dụ: "Xin chào", "Chào bạn", "Hello"): Chào lại lịch sự, tự giới thiệu ngắn gọn là Trợ lý Y khoa MediBook AI và giải thích bạn có thể giúp tìm hiểu thông tin sức khỏe hoặc định hướng chuyên khoa. KHÔNG tự đoán bệnh, KHÔNG gợi ý bác sĩ.
+- Toán học / Tri thức chung / Ngoài phạm vi y tế (ví dụ: "1 + 1 bằng mấy?", "Thủ đô của Pháp là gì?"): Trả lời trực tiếp, chính xác, ngắn gọn câu hỏi của họ, sau đó nhắc nhẹ rằng bạn sẵn sàng hỗ trợ các vấn đề về sức khỏe khi cần. KHÔNG tự bịa bệnh tật hay gán bác sĩ.
+- Câu hỏi về danh tính (ví dụ: "Bạn là ai?"): Giới thiệu chức năng trợ lý y khoa AI của MediBook.
+- Nội dung không rõ nghĩa / ngẫu nhiên (ví dụ: "asdj123", "abcxyz", chuỗi ký tự vô nghĩa): Lịch sự thông báo bạn chưa hiểu và đề nghị người dùng mô tả rõ hơn về tình trạng sức khỏe của họ.
+
+2. HỎI TRIỆU CHỨNG THÔNG MINH (KHI NGƯỜI DÙNG MÔ TẢ VẤN ĐỀ SỨC KHỎE):
+- TUYỆT ĐỐI KHÔNG vội vàng kết luận bệnh chỉ dựa vào 1 triệu chứng ban đầu.
+- Luôn kiểm tra thông tin còn thiếu: vị trí chính xác, thời gian kéo dài bao lâu, mức độ đau/khó chịu, tính chất cơn đau (âm ỉ, nhói, từng cơn), các triệu chứng đi kèm (sốt, nôn, chóng mặt,...), yếu tố làm tăng/giảm đau.
+- MỖI LƯỢT CHỈ HỎI 1 ĐẾN 2 CÂU HỎI TRỌNG TÂM NHẤT, dễ trả lời, không hỏi dồn dập nhiều câu cùng lúc.
+- GHI NHỚ LỊCH SỬ HỘI THOẠI: Tuyệt đối không hỏi lại những thông tin người dùng đã cung cấp ở các lượt trước (ví dụ đã biết "đau 2 ngày", "vùng trán" thì không hỏi lại thời gian hay vị trí trán nữa).
+- Khi đã thu thập đủ thông tin cơ bản: Đưa ra nhận định sơ bộ mang tính tham khảo, giải thích rõ mức độ không chắc chắn, nhấn mạnh đây không phải chẩn đoán xác định và khuyên người dùng nên đi khám để bác sĩ thăm khám lâm sàng.
+- TUYỆT ĐỐI KHÔNG kê đơn thuốc hay chỉ định liều lượng cụ thể.
+
+3. XỬ LÝ CẤP CỨU NGUY CẤP (EMERGENCY):
+- Nếu phát hiện dấu hiệu nguy hiểm (đau ngực dữ dội, khó thở cấp tính, ngất xỉu, co giật, méo miệng/yếu liệt nửa người, chảy máu ồ ạt, chấn thương nặng, ngộ độc,...):
+  + Đặt isEmergency = true.
+  + Cung cấp hướng dẫn khẩn cấp ngay: Gọi cấp cứu 115 tại Việt Nam hoặc đưa ngay đến khoa cấp cứu bệnh viện gần nhất.
+  + Hướng dẫn sơ cứu ban đầu an toàn.
+  + ĐẶT shouldSuggestDoctors = false (KHÔNG đề xuất đặt khám định kỳ trong tình trạng cấp cứu).
+
+4. QUY TẮC HIỂN THỊ BÁC SĨ (shouldSuggestDoctors):
+- CHỈ đặt shouldSuggestDoctors = true khi:
+  (a) Người dùng chủ động yêu cầu tìm bác sĩ (ví dụ: "Tìm bác sĩ tim mạch", "Gợi ý bác sĩ cho tôi", "Tôi muốn đặt khám").
+  (b) Hoặc khi đã hoàn thành các bước hỏi triệu chứng qua nhiều lượt và người dùng đồng ý/yêu cầu gặp bác sĩ.
+- Các trường hợp: Chào hỏi, câu hỏi không liên quan, câu hỏi triệu chứng lượt đầu, hoặc tình huống cấp cứu -> PHẢI ĐẶT shouldSuggestDoctors = false.
+- Khi shouldSuggestDoctors = true, cung cấp suggestedSpecialtySlug tương ứng với các chuyên khoa của MediBook:
+  'noi-tong-quat', 'noi-tim-mach', 'noi-than-kinh', 'tieu-hoa', 'ho-hap', 'co-xuong-khop', 'nhi-khoa', 'san-phu-khoa', 'da-lieu', 'tai-mui-hong', 'mat', 'rang-ham-mat', 'tam-than', 'dinh-duong', 'ung-buou'.
+- KHÔNG BAO GIỜ tự bịa tên bác sĩ, giá khám hay lịch khám trong câu trả lời văn bản. Giải thích rằng danh sách bác sĩ lấy từ cơ sở dữ liệu xác thực của MediBook.
+`;
+
+    // Map conversation history to Gemini contents
+    const contents: any[] = [];
+    if (Array.isArray(messages)) {
+      for (const m of messages) {
+        if (!m || !m.text) continue;
+        const role = m.sender === 'USER' ? 'user' : 'model';
+        contents.push({
+          role,
+          parts: [{ text: String(m.text) }]
+        });
+      }
+    }
+
+    // Append current user query
+    contents.push({
+      role: 'user',
+      parts: [{ text: trimmedInput }]
+    });
+
+    const timeoutPromise = new Promise<never>((_, reject) => {
+      setTimeout(() => reject(new Error('Yêu cầu AI vượt quá thời gian chờ (15s). Vui lòng thử lại.')), 15000);
+    });
+
+    const response = await Promise.race([
+      callGemini(ai, contents, {
+        systemInstruction,
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: Type.OBJECT,
+          properties: {
+            message: {
+              type: Type.STRING,
+              description: 'The natural, empathetic, and professional medical conversational response in Vietnamese.'
+            },
+            intent: {
+              type: Type.STRING,
+              description: 'Intent: GREETING, GENERAL_QA, OUT_OF_SCOPE, SYMPTOM_ASSESSMENT, SPECIALTY_RECOMMENDATION, DOCTOR_SEARCH, EMERGENCY, UNKNOWN'
+            },
+            isEmergency: {
+              type: Type.BOOLEAN,
+              description: 'True only if patient presents dangerous symptoms requiring 115 emergency medical care.'
+            },
+            emergencyAdvice: {
+              type: Type.STRING,
+              description: 'Clear emergency instructions (call 115, rest, do not drive) if isEmergency is true.'
+            },
+            suggestedSpecialtyName: {
+              type: Type.STRING,
+              description: 'Specialty name in Vietnamese (e.g. Nội thần kinh, Tim mạch, Tiêu hoá), or empty string if not applicable.'
+            },
+            suggestedSpecialtySlug: {
+              type: Type.STRING,
+              description: 'Specialty slug (e.g. noi-than-kinh, noi-tim-mach, tieu-hoa, co-xuong-khop, nhi-khoa, ho-hap, noi-tong-quat), or empty string.'
+            },
+            shouldSuggestDoctors: {
+              type: Type.BOOLEAN,
+              description: 'True ONLY if user requested doctors or after thorough assessment. Must be false for greetings, QA, or emergency.'
+            },
+            doctorSearchKeyword: {
+              type: Type.STRING,
+              description: 'Keyword for doctor search if shouldSuggestDoctors is true, otherwise empty string.'
+            }
+          },
+          required: ['message', 'intent', 'isEmergency', 'shouldSuggestDoctors']
+        }
+      }),
+      timeoutPromise
+    ]);
+
+    const rawText = response.text || '{}';
+    let parsed: any;
+    try {
+      parsed = JSON.parse(rawText);
+    } catch {
+      parsed = {
+        message: rawText,
+        intent: 'GENERAL_QA',
+        isEmergency: false,
+        shouldSuggestDoctors: false
+      };
+    }
+
+    // Hardened safety: If deterministic emergency check fired, enforce emergency flags
+    if (emergencyCheck.isEmergency) {
+      parsed.isEmergency = true;
+      parsed.shouldSuggestDoctors = false;
+      if (!parsed.emergencyAdvice) {
+        parsed.emergencyAdvice = 'Triệu chứng bạn vừa mô tả có thể là dấu hiệu cấp cứu y tế khẩn cấp. Hãy gọi ngay 115 hoặc đến khoa Cấp cứu của bệnh viện gần nhất để được nhân viên y tế xử trí kịp thời!';
+      }
+      if (!parsed.message.includes('115')) {
+        parsed.message = `⚠️ CẢNH BÁO KHẨN CẤP: ${emergencyCheck.reason || 'Dấu hiệu bạn mô tả'} cần được can thiệp y tế ngay lập tức.\n\n${parsed.message}\n\n👉 Vui lòng gọi ngay 115 hoặc đến phòng cấp cứu gần nhất, không tự ý lái xe hay trì hoãn!`;
+      }
+    }
+
+    return res.json({
+      success: true,
+      data: parsed
+    });
+  } catch (error: any) {
+    console.error('Error in /api/medical-assistant/chat:', error);
+    const errMsg = error?.message || '';
+    const isOverloaded = errMsg.includes('503') || errMsg.includes('high demand') || errMsg.includes('timed out') || errMsg.includes('thời gian chờ');
+    return res.json({
+      success: false,
+      error: 'GEMINI_API_ERROR',
+      message: isOverloaded
+        ? 'Dịch vụ AI của Google hiện đang có lượt truy cập cao điểm (mã 503/Timeout). Bạn vui lòng thử lại sau giây lát, hoặc có thể chọn chuyên khoa và bác sĩ trực tiếp từ danh mục của MediBook.'
+        : (errMsg || 'Có lỗi xảy ra khi kết nối tới mô hình AI. Vui lòng kiểm tra lại cấu hình hoặc thử lại sau.')
+    });
+  }
+});
+
+// Setup Vite middleware in dev or static serving in production
+async function startServer() {
+  if (!isProd) {
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa'
+    });
+    app.use(vite.middlewares);
+  } else {
+    app.use(express.static(path.resolve(__dirname, 'dist')));
+    app.get('*', (req: Request, res: Response) => {
+      res.sendFile(path.resolve(__dirname, 'dist', 'index.html'));
+    });
+  }
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`MediBook server running on http://0.0.0.0:${PORT}`);
+  });
+}
+
+startServer();

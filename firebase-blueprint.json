@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "User": {
+      "collection": "users",
+      "fields": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["PATIENT", "DOCTOR", "FACILITY_ADMIN", "EDITOR", "SUPER_ADMIN"] },
+        "status": { "type": "string", "enum": ["active", "locked", "pending"] },
+        "avatar": { "type": "string" },
+        "facilityId": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "Doctor": {
+      "collection": "doctors",
+      "fields": {
+        "id": { "type": "string" },
+        "slug": { "type": "string" },
+        "fullName": { "type": "string" },
+        "title": { "type": "string" },
+        "gender": { "type": "string" },
+        "avatar": { "type": "string" },
+        "status": { "type": "string" },
+        "facilityId": { "type": "string" },
+        "userId": { "type": "string" },
+        "price": { "type": "number" },
+        "specialtyIds": { "type": "array" }
+      }
+    },
+    "Facility": {
+      "collection": "facilities",
+      "fields": {
+        "id": { "type": "string" },
+        "slug": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "logo": { "type": "string" }
+      }
+    },
+    "Appointment": {
+      "collection": "appointments",
+      "fields": {
+        "id": { "type": "string" },
+        "bookingCode": { "type": "string" },
+        "queueNumber": { "type": "number" },
+        "patientUid": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "facilityId": { "type": "string" },
+        "bookingDate": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "status": { "type": "string" }
+      }
+    },
+    "Slot": {
+      "collection": "slots",
+      "fields": {
+        "id": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "facilityId": { "type": "string" },
+        "start": { "type": "string" },
+        "end": { "type": "string" },
+        "capacity": { "type": "number" },
+        "booked": { "type": "number" },
+        "status": { "type": "string" }
+      }
+    },
+    "Consultation": {
+      "collection": "consultations",
+      "fields": {
+        "id": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "patientId": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "Review": {
+      "collection": "reviews",
+      "fields": {
+        "id": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetType": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "isApproved": { "type": "boolean" }
+      }
+    },
+    "Notification": {
+      "collection": "notifications",
+      "fields": {
+        "toUid": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "read": { "type": "boolean" },
+        "link": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    }
+  }
+}

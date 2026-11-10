@@ -1,0 +1,256 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isUser(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // Kiểm tra xem document người dùng có tồn tại hay không
+    function userDocExists() {
+      return isAuthenticated() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    // Đọc an toàn thông tin user từ users/$(request.auth.uid), xử lý trường hợp document chưa tồn tại
+    function getUserData() {
+      return userDocExists() ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data : {};
+    }
+
+    function getRole() {
+      return userDocExists() && ('role' in getUserData()) ? getUserData().role : 'NONE';
+    }
+
+    function isNotLocked() {
+      return isAuthenticated() && (
+        !userDocExists() ||
+        !('status' in getUserData()) ||
+        getUserData().status != 'locked'
+      );
+    }
+
+    // Bootstrap Super Admin email check (đảm bảo tài khoản admin khởi tạo luôn có quyền đầy đủ)
+    function isBootstrapAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.email != null &&
+        request.auth.token.email.lower() == 'tai277922@gmail.com'
+      );
+    }
+
+    function isSuperAdmin() {
+      return isAuthenticated() && (
+        isBootstrapAdmin() ||
+        (isNotLocked() && (getRole() == 'SUPER_ADMIN' || getRole() == 'super_admin'))
+      );
+    }
+
+    function isDoctor() {
+      return isNotLocked() && (getRole() == 'DOCTOR' || getRole() == 'doctor');
+    }
+
+    function isFacilityAdmin() {
+      return isNotLocked() && (getRole() == 'FACILITY_ADMIN' || getRole() == 'facility_admin');
+    }
+
+    function isEditor() {
+      return isNotLocked() && (getRole() == 'EDITOR' || getRole() == 'editor');
+    }
+
+    // User profiles & roles
+    match /users/{uid} {
+      // Người dùng đã đăng nhập luôn đọc được thông tin của chính mình;
+      // Super admin đọc được tất cả;
+      // Bác sĩ / Quản trị cơ sở đọc được thông tin cơ bản của bệnh nhân
+      allow get: if isAuthenticated() && (
+        request.auth.uid == uid ||
+        isSuperAdmin() ||
+        isDoctor() ||
+        isFacilityAdmin()
+      );
+
+      // Danh sách người dùng dành cho Super Admin, Bác sĩ, Quản trị cơ sở
+      allow list: if isAuthenticated() && (
+        isSuperAdmin() ||
+        isDoctor() ||
+        isFacilityAdmin()
+      );
+
+      // Người dùng tự tạo profile khi đăng nhập/đăng ký lần đầu; Super Admin tạo tài khoản nhân sự
+      allow create: if isAuthenticated() && (
+        request.auth.uid == uid ||
+        isSuperAdmin()
+      );
+
+      // Người dùng tự cập nhật thông tin cá nhân; Super Admin cập nhật mọi tài khoản
+      allow update: if isAuthenticated() && (
+        isSuperAdmin() ||
+        (request.auth.uid == uid && isNotLocked())
+      );
+
+      allow delete: if isSuperAdmin();
+
+      // Subcollections under users
+      match /patientProfiles/{profileId} {
+        allow read: if isUser(uid) || isSuperAdmin() || isDoctor() || isFacilityAdmin();
+        allow write: if isUser(uid) || isSuperAdmin();
+      }
+
+      match /healthRecords/{recordId} {
+        allow read: if isUser(uid) || isSuperAdmin() || isDoctor();
+        allow write: if isUser(uid) || isSuperAdmin() || isDoctor();
+      }
+
+      match /metrics/{metricId} {
+        allow read: if isUser(uid) || isSuperAdmin() || isDoctor();
+        allow write: if isUser(uid) || isSuperAdmin();
+      }
+
+      match /favorites/{favId} {
+        allow read, write: if isUser(uid) || isSuperAdmin();
+      }
+    }
+
+    // Facilities (công khai cho mọi người xem)
+    match /facilities/{facilityId} {
+      allow read: if true;
+      allow write: if isSuperAdmin() || (isFacilityAdmin() && getUserData().facilityId == facilityId);
+
+      match /services/{serviceId} {
+        allow read: if true;
+        allow write: if isSuperAdmin() || (isFacilityAdmin() && getUserData().facilityId == facilityId);
+      }
+    }
+
+    // Doctors (công khai cho mọi người xem)
+    match /doctors/{doctorId} {
+      allow read: if true;
+      allow create: if isSuperAdmin() || isFacilityAdmin();
+      allow update: if isSuperAdmin() || (isDoctor() && getUserData().doctorId == doctorId) || isFacilityAdmin();
+      allow delete: if isSuperAdmin();
+
+      match /scheduleTemplates/{templateId} {
+        allow read: if true;
+        allow write: if isSuperAdmin() || isFacilityAdmin() || (isDoctor() && getUserData().doctorId == doctorId);
+      }
+
+      match /timeOff/{timeOffId} {
+        allow read: if true;
+        allow write: if isSuperAdmin() || isFacilityAdmin() || (isDoctor() && getUserData().doctorId == doctorId);
+      }
+    }
+
+    // Specialties (công khai cho mọi người xem)
+    match /specialties/{specialtyId} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
+    // Time Slots (quản lý số lượng và trạng thái slot khám)
+    match /slots/{slotId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Appointments (lịch hẹn khám bệnh)
+    match /appointments/{appointmentId} {
+      allow read: if isAuthenticated() && (
+        isSuperAdmin() ||
+        isFacilityAdmin() ||
+        isDoctor() ||
+        resource.data.patientUid == request.auth.uid ||
+        resource.data.patientProfile.userId == request.auth.uid
+      );
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && (
+        isSuperAdmin() ||
+        isFacilityAdmin() ||
+        isDoctor() ||
+        resource.data.patientUid == request.auth.uid ||
+        resource.data.patientProfile.userId == request.auth.uid
+      );
+      allow delete: if isSuperAdmin();
+    }
+
+    // Consultations & Messages (tư vấn trực tuyến)
+    match /consultations/{consultationId} {
+      allow read, write: if isAuthenticated() && (
+        isSuperAdmin() ||
+        resource.data.patientUid == request.auth.uid ||
+        resource.data.patientId == request.auth.uid ||
+        resource.data.doctorUid == request.auth.uid ||
+        (isDoctor() && resource.data.doctorId == getUserData().doctorId)
+      );
+      allow create: if isAuthenticated();
+
+      match /messages/{messageId} {
+        allow read, write: if isAuthenticated();
+      }
+    }
+
+    // Reviews (đánh giá công khai)
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isAuthenticated();
+      allow update: if isSuperAdmin() || isDoctor();
+      allow delete: if isSuperAdmin();
+    }
+
+    // News Articles & Experts
+    match /posts/{postId} {
+      allow read: if true;
+      allow create, update: if isSuperAdmin() || isEditor() || isDoctor();
+      allow delete: if isSuperAdmin();
+    }
+
+    match /postCategories/{catId} {
+      allow read: if true;
+      allow write: if isSuperAdmin() || isEditor();
+    }
+
+    match /experts/{expertId} {
+      allow read: if true;
+      allow write: if isSuperAdmin() || isEditor();
+    }
+
+    // Notifications (thông báo cá nhân)
+    match /notifications/{notifId} {
+      allow read: if isAuthenticated() && (resource.data.toUid == request.auth.uid || isSuperAdmin());
+      allow write: if isAuthenticated();
+    }
+
+    // Vaccines
+    match /vaccines/{vaccineId} {
+      allow read: if true;
+      allow write: if isSuperAdmin() || isFacilityAdmin();
+    }
+
+    // System Settings & Config
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
+    match /homeSections/{secId} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if isSuperAdmin();
+      allow create: if isAuthenticated();
+    }
+
+    match /counters/{counterId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /partnerRequests/{requestId} {
+      allow create: if true;
+      allow read, write: if isSuperAdmin();
+    }
+  }
+}
