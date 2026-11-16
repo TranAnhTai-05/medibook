@@ -20,7 +20,7 @@ export default function DoctorAppointmentsPage() {
   useEffect(() => {
     async function loadData() {
       setLoading(true);
-      const res = await appointmentService.getByDoctorId(user?.doctorId || 'bs-01');
+      const res = await appointmentService.getByDoctorId(user?.doctorId || 'bs-nguyen-van-an');
       setAppointments(res);
       setLoading(false);
     }

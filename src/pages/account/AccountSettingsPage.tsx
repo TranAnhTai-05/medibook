@@ -1,31 +1,62 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { Button } from '../../components/ui/Button';
 
 export const AccountSettingsPage: React.FC = () => {
-  const { user } = useAuth();
+  const { user, updateUserProfile, changePassword } = useAuth();
   const { showToast } = useToast();
 
   const [name, setName] = useState(user?.name || '');
   const [phone, setPhone] = useState(user?.phone || '');
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const [isSavingInfo, setIsSavingInfo] = useState(false);
+  const [isSavingPassword, setIsSavingPassword] = useState(false);
 
-  const handleUpdateInfo = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (user) {
+      setName(user.name || '');
+      setPhone(user.phone || '');
+    }
+  }, [user?.id, user?.name, user?.phone]);
+
+  const handleUpdateInfo = async (e: React.FormEvent) => {
     e.preventDefault();
-    showToast('Cập nhật thông tin cá nhân thành công!', 'success');
+    if (!name.trim()) {
+      showToast('Vui lòng nhập họ và tên', 'warning');
+      return;
+    }
+    setIsSavingInfo(true);
+    try {
+      await updateUserProfile({ name: name.trim(), phone: phone.trim() });
+      showToast('Cập nhật thông tin cá nhân thành công!', 'success');
+    } catch (err: any) {
+      showToast(err?.message || 'Không thể cập nhật thông tin cá nhân', 'error');
+    } finally {
+      setIsSavingInfo(false);
+    }
   };
 
-  const handleChangePassword = (e: React.FormEvent) => {
+  const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newPassword || newPassword.length < 6) {
       showToast('Mật khẩu mới phải có tối thiểu 6 ký tự', 'error');
       return;
     }
-    showToast('Đổi mật khẩu thành công!', 'success');
-    setOldPassword('');
-    setNewPassword('');
+    setIsSavingPassword(true);
+    try {
+      const res = await changePassword(newPassword);
+      if (res.success) {
+        showToast('Đổi mật khẩu thành công!', 'success');
+        setOldPassword('');
+        setNewPassword('');
+      } else {
+        showToast(res.message || 'Không thể đổi mật khẩu', 'error');
+      }
+    } finally {
+      setIsSavingPassword(false);
+    }
   };
 
   return (
@@ -67,7 +98,7 @@ export const AccountSettingsPage: React.FC = () => {
                 className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl"
               />
             </div>
-            <Button type="submit" size="sm" variant="primary">
+            <Button type="submit" size="sm" variant="primary" isLoading={isSavingInfo}>
               Lưu thay đổi
             </Button>
           </form>
@@ -99,7 +130,7 @@ export const AccountSettingsPage: React.FC = () => {
                 className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl"
               />
             </div>
-            <Button type="submit" size="sm" variant="outline">
+            <Button type="submit" size="sm" variant="outline" isLoading={isSavingPassword}>
               Cập nhật mật khẩu
             </Button>
           </form>

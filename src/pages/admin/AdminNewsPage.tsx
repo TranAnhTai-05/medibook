@@ -85,52 +85,61 @@ export default function AdminNewsPage() {
       return;
     }
 
-    if (editingArticle) {
-      setArticles(prev => prev.map(a => a.id === editingArticle.id ? {
-        ...a,
-        title: formData.title,
-        category: formData.category,
-        summary: formData.summary,
-        content: formData.content,
-        authorName: formData.authorName,
-        medicalReviewer: {
-          ...a.medicalReviewer,
-          name: formData.reviewerName,
-        }
-      } : a));
-      showToast(`Đã cập nhật bài viết: ${formData.title}`, 'success');
-    } else {
-      const newArt: NewsArticle = {
-        id: `art-${Date.now()}`,
-        slug: formData.title.toLowerCase().replace(/\s+/g, '-'),
-        title: formData.title,
-        category: formData.category,
-        coverImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&auto=format&fit=crop&q=80',
-        authorName: formData.authorName,
-        medicalReviewer: {
-          name: formData.reviewerName,
-          title: 'Hội đồng tham vấn y khoa',
-          avatar: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=100&auto=format&fit=crop&q=80'
-        },
-        updatedAt: '2025-01-20',
-        summary: formData.summary,
-        content: formData.content,
-        tags: formData.tags.split(',').map(t => t.trim()),
-        views: 1,
-        status: 'PUBLISHED',
-        references: ['Bộ Y Tế Việt Nam', 'WHO Guidelines']
-      };
-      setArticles(prev => [newArt, ...prev]);
-      showToast(`Đã xuất bản bài viết mới: ${formData.title}`, 'success');
+    try {
+      if (editingArticle) {
+        const updates: Partial<NewsArticle> = {
+          title: formData.title,
+          category: formData.category,
+          summary: formData.summary,
+          content: formData.content,
+          authorName: formData.authorName,
+          medicalReviewer: {
+            ...editingArticle.medicalReviewer,
+            name: formData.reviewerName,
+          }
+        };
+        const updated = await articleService.update(editingArticle.id, updates);
+        setArticles(prev => prev.map(a => a.id === editingArticle.id ? updated : a));
+        showToast(`Đã cập nhật bài viết: ${formData.title}`, 'success');
+      } else {
+        const newArtData: Omit<NewsArticle, 'id'> = {
+          slug: formData.title.toLowerCase().replace(/\s+/g, '-'),
+          title: formData.title,
+          category: formData.category,
+          coverImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&auto=format&fit=crop&q=80',
+          authorName: formData.authorName,
+          medicalReviewer: {
+            name: formData.reviewerName,
+            title: 'Hội đồng tham vấn y khoa',
+            avatar: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=100&auto=format&fit=crop&q=80'
+          },
+          updatedAt: new Date().toISOString().split('T')[0],
+          summary: formData.summary,
+          content: formData.content,
+          tags: formData.tags.split(',').map(t => t.trim()).filter(Boolean),
+          views: 1,
+          status: 'PUBLISHED',
+          references: ['Bộ Y Tế Việt Nam', 'WHO Guidelines']
+        };
+        const created = await articleService.create(newArtData);
+        setArticles(prev => [created, ...prev]);
+        showToast(`Đã xuất bản bài viết mới: ${formData.title}`, 'success');
+      }
+      setIsModalOpen(false);
+    } catch (err: any) {
+      showToast(err?.message || 'Không thể lưu bài viết', 'error');
     }
-
-    setIsModalOpen(false);
   };
 
-  const handleDelete = (id: string, title: string) => {
+  const handleDelete = async (id: string, title: string) => {
     if (!confirm(`Bạn có chắc muốn xóa bài viết "${title}"?`)) return;
-    setArticles(prev => prev.filter(a => a.id !== id));
-    showToast('Đã xóa bài viết', 'success');
+    try {
+      await articleService.delete(id);
+      setArticles(prev => prev.filter(a => a.id !== id));
+      showToast('Đã xóa bài viết', 'success');
+    } catch (err: any) {
+      showToast(err?.message || 'Không thể xóa bài viết', 'error');
+    }
   };
 
   return (

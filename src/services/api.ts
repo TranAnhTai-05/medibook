@@ -41,10 +41,25 @@ import { INITIAL_SPECIALTIES } from '../data/specialties';
 import { INITIAL_ARTICLES } from '../data/articles';
 import { INITIAL_EXPERTS } from '../data/experts';
 import { INITIAL_VACCINES } from '../data/vaccines';
-import { INITIAL_SYSTEM_SETTINGS, INITIAL_HOME_SECTIONS } from '../data/system';
+import { INITIAL_REVIEWS } from '../data/reviews';
+import { INITIAL_SYSTEM_SETTINGS, INITIAL_HOME_SECTIONS, INITIAL_AUDIT_LOGS } from '../data/system';
+import { getItem, setItem } from './storage';
+
+const isDemoMode = () => !auth.currentUser;
+
+function getDemoUserId(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem('medibook_demo_user');
+    return raw ? JSON.parse(raw)?.id || null : null;
+  } catch {
+    return null;
+  }
+}
 
 // ================= AUDIT LOGGING =================
 export async function logAudit(action: string, module: string, details: string) {
+  if (isDemoMode()) return;
   try {
     const user = auth.currentUser;
     await addDoc(collection(db, 'auditLogs'), {
@@ -111,80 +126,94 @@ export const NotificationService = {
 // ================= DOCTORS API =================
 export const DoctorService = {
   async getAll(): Promise<Doctor[]> {
-    try {
-      const snap = await getDocs(collection(db, 'doctors'));
-      if (!snap.empty) {
-        return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Doctor));
+    if (!isDemoMode()) {
+      try {
+        const snap = await getDocs(collection(db, 'doctors'));
+        if (!snap.empty) {
+          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Doctor));
+        }
+      } catch (e) {
+        console.warn('Firestore doctors empty or error, using initial catalog:', e);
       }
-    } catch (e) {
-      console.warn('Firestore doctors empty or error, using initial catalog:', e);
     }
-    return INITIAL_DOCTORS;
+    return getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
   },
 
   async getFeatured(): Promise<Doctor[]> {
-    try {
-      const q = query(
-        collection(db, 'doctors'),
-        where('isFeaturedHome', '==', true),
-        where('status', '==', 'ACTIVE')
-      );
-      const snap = await getDocs(q);
-      if (!snap.empty) {
-        return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Doctor));
+    if (!isDemoMode()) {
+      try {
+        const q = query(
+          collection(db, 'doctors'),
+          where('isFeaturedHome', '==', true),
+          where('status', '==', 'ACTIVE')
+        );
+        const snap = await getDocs(q);
+        if (!snap.empty) {
+          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Doctor));
+        }
+      } catch (e) {
+        console.warn('DoctorService.getFeatured fallback:', e);
       }
-    } catch (e) {
-      console.warn('DoctorService.getFeatured fallback:', e);
     }
-    return INITIAL_DOCTORS.filter((d) => d.isFeaturedHome && d.status === 'ACTIVE');
+    return getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS).filter(
+      (d) => d.isFeaturedHome && d.status === 'ACTIVE'
+    );
   },
 
   async getBySlug(slug: string): Promise<Doctor | null> {
-    try {
-      const q = query(collection(db, 'doctors'), where('slug', '==', slug));
-      const snap = await getDocs(q);
-      if (!snap.empty) {
-        const d = snap.docs[0];
-        return { id: d.id, ...d.data() } as Doctor;
+    if (!isDemoMode()) {
+      try {
+        const q = query(collection(db, 'doctors'), where('slug', '==', slug));
+        const snap = await getDocs(q);
+        if (!snap.empty) {
+          const d = snap.docs[0];
+          return { id: d.id, ...d.data() } as Doctor;
+        }
+        // Check by direct ID
+        const byIdSnap = await getDoc(doc(db, 'doctors', slug));
+        if (byIdSnap.exists()) {
+          return { id: byIdSnap.id, ...byIdSnap.data() } as Doctor;
+        }
+      } catch (e) {
+        console.warn('DoctorService.getBySlug fallback:', e);
       }
-      // Check by direct ID
-      const byIdSnap = await getDoc(doc(db, 'doctors', slug));
-      if (byIdSnap.exists()) {
-        return { id: byIdSnap.id, ...byIdSnap.data() } as Doctor;
-      }
-    } catch (e) {
-      console.warn('DoctorService.getBySlug fallback:', e);
     }
-    return INITIAL_DOCTORS.find((d) => d.slug === slug || d.id === slug) || null;
+    return getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS).find((d) => d.slug === slug || d.id === slug) || null;
   },
 
   async getById(id: string): Promise<Doctor | null> {
-    try {
-      const snap = await getDoc(doc(db, 'doctors', id));
-      if (snap.exists()) {
-        return { id: snap.id, ...snap.data() } as Doctor;
+    if (!isDemoMode()) {
+      try {
+        const snap = await getDoc(doc(db, 'doctors', id));
+        if (snap.exists()) {
+          return { id: snap.id, ...snap.data() } as Doctor;
+        }
+      } catch (e) {
+        console.warn('DoctorService.getById fallback:', e);
       }
-    } catch (e) {
-      console.warn('DoctorService.getById fallback:', e);
     }
-    return INITIAL_DOCTORS.find((d) => d.id === id) || null;
+    return getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS).find((d) => d.id === id) || null;
   },
 
   async getByFacility(facilityId: string): Promise<Doctor[]> {
-    try {
-      const q = query(
-        collection(db, 'doctors'),
-        where('facilityId', '==', facilityId),
-        where('status', '==', 'ACTIVE')
-      );
-      const snap = await getDocs(q);
-      if (!snap.empty) {
-        return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Doctor));
+    if (!isDemoMode()) {
+      try {
+        const q = query(
+          collection(db, 'doctors'),
+          where('facilityId', '==', facilityId),
+          where('status', '==', 'ACTIVE')
+        );
+        const snap = await getDocs(q);
+        if (!snap.empty) {
+          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Doctor));
+        }
+      } catch (e) {
+        console.warn('DoctorService.getByFacility fallback:', e);
       }
-    } catch (e) {
-      console.warn('DoctorService.getByFacility fallback:', e);
     }
-    return INITIAL_DOCTORS.filter((d) => d.facilityId === facilityId && d.status === 'ACTIVE');
+    return getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS).filter(
+      (d) => d.facilityId === facilityId && d.status === 'ACTIVE'
+    );
   },
 
   async search(params: {
@@ -264,6 +293,12 @@ export const DoctorService = {
   },
 
   async update(id: string, updates: Partial<Doctor>): Promise<Doctor> {
+    if (isDemoMode()) {
+      const list = getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
+      const updated = list.map((d) => (d.id === id ? { ...d, ...updates } : d));
+      setItem('DOCTORS', updated);
+      return updated.find((d) => d.id === id) as Doctor;
+    }
     const docRef = doc(db, 'doctors', id);
     await setDoc(docRef, updates, { merge: true });
     const snap = await getDoc(docRef);
@@ -272,6 +307,12 @@ export const DoctorService = {
   },
 
   async create(doctor: Omit<Doctor, 'id'>): Promise<Doctor> {
+    if (isDemoMode()) {
+      const list = getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
+      const newDoc: Doctor = { id: `doc-${Date.now()}`, ...doctor };
+      setItem('DOCTORS', [newDoc, ...list]);
+      return newDoc;
+    }
     const newRef = doc(collection(db, 'doctors'));
     const newDoc: Doctor = {
       id: newRef.id,
@@ -283,6 +324,11 @@ export const DoctorService = {
   },
 
   async delete(id: string): Promise<boolean> {
+    if (isDemoMode()) {
+      const list = getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
+      setItem('DOCTORS', list.filter((d) => d.id !== id));
+      return true;
+    }
     await deleteDoc(doc(db, 'doctors', id));
     await logAudit('DELETE_DOCTOR', 'DOCTORS', `Xóa bác sĩ ID: ${id}`);
     return true;
@@ -299,15 +345,17 @@ export const DoctorService = {
 // ================= FACILITIES API =================
 export const FacilityService = {
   async getAll(): Promise<Facility[]> {
-    try {
-      const snap = await getDocs(collection(db, 'facilities'));
-      if (!snap.empty) {
-        return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Facility));
+    if (!isDemoMode()) {
+      try {
+        const snap = await getDocs(collection(db, 'facilities'));
+        if (!snap.empty) {
+          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Facility));
+        }
+      } catch (e) {
+        console.warn('Firestore facilities fallback:', e);
       }
-    } catch (e) {
-      console.warn('Firestore facilities fallback:', e);
     }
-    return INITIAL_FACILITIES;
+    return getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
   },
 
   async getByType(type: 'HOSPITAL' | 'CLINIC' | 'VACCINATION'): Promise<Facility[]> {
@@ -321,35 +369,45 @@ export const FacilityService = {
   },
 
   async getBySlug(slug: string): Promise<Facility | null> {
-    try {
-      const q = query(collection(db, 'facilities'), where('slug', '==', slug));
-      const snap = await getDocs(q);
-      if (!snap.empty) {
-        return { id: snap.docs[0].id, ...snap.docs[0].data() } as Facility;
+    if (!isDemoMode()) {
+      try {
+        const q = query(collection(db, 'facilities'), where('slug', '==', slug));
+        const snap = await getDocs(q);
+        if (!snap.empty) {
+          return { id: snap.docs[0].id, ...snap.docs[0].data() } as Facility;
+        }
+        const direct = await getDoc(doc(db, 'facilities', slug));
+        if (direct.exists()) {
+          return { id: direct.id, ...direct.data() } as Facility;
+        }
+      } catch (e) {
+        console.warn('FacilityService.getBySlug fallback:', e);
       }
-      const direct = await getDoc(doc(db, 'facilities', slug));
-      if (direct.exists()) {
-        return { id: direct.id, ...direct.data() } as Facility;
-      }
-    } catch (e) {
-      console.warn('FacilityService.getBySlug fallback:', e);
     }
-    return INITIAL_FACILITIES.find((f) => f.slug === slug || f.id === slug) || null;
+    return getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES).find((f) => f.slug === slug || f.id === slug) || null;
   },
 
   async getById(id: string): Promise<Facility | null> {
-    try {
-      const snap = await getDoc(doc(db, 'facilities', id));
-      if (snap.exists()) {
-        return { id: snap.id, ...snap.data() } as Facility;
+    if (!isDemoMode()) {
+      try {
+        const snap = await getDoc(doc(db, 'facilities', id));
+        if (snap.exists()) {
+          return { id: snap.id, ...snap.data() } as Facility;
+        }
+      } catch (e) {
+        console.warn('FacilityService.getById fallback:', e);
       }
-    } catch (e) {
-      console.warn('FacilityService.getById fallback:', e);
     }
-    return INITIAL_FACILITIES.find((f) => f.id === id) || null;
+    return getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES).find((f) => f.id === id) || null;
   },
 
   async update(id: string, updates: Partial<Facility>): Promise<Facility> {
+    if (isDemoMode()) {
+      const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
+      const updated = list.map((f) => (f.id === id ? { ...f, ...updates } : f));
+      setItem('FACILITIES', updated);
+      return updated.find((f) => f.id === id) as Facility;
+    }
     const ref = doc(db, 'facilities', id);
     await setDoc(ref, updates, { merge: true });
     const snap = await getDoc(ref);
@@ -358,6 +416,12 @@ export const FacilityService = {
   },
 
   async create(facility: Omit<Facility, 'id'>): Promise<Facility> {
+    if (isDemoMode()) {
+      const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
+      const newDoc: Facility = { id: `fac-${Date.now()}`, ...facility };
+      setItem('FACILITIES', [newDoc, ...list]);
+      return newDoc;
+    }
     const newRef = doc(collection(db, 'facilities'));
     const newDoc: Facility = {
       id: newRef.id,
@@ -369,6 +433,11 @@ export const FacilityService = {
   },
 
   async delete(id: string): Promise<boolean> {
+    if (isDemoMode()) {
+      const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
+      setItem('FACILITIES', list.filter((f) => f.id !== id));
+      return true;
+    }
     await deleteDoc(doc(db, 'facilities', id));
     await logAudit('DELETE_FACILITY', 'FACILITIES', `Xóa cơ sở: ${id}`);
     return true;
@@ -396,17 +465,19 @@ export const FacilityService = {
 // ================= SPECIALTIES API =================
 export const SpecialtyService = {
   async getAll(): Promise<Specialty[]> {
-    try {
-      const snap = await getDocs(collection(db, 'specialties'));
-      if (!snap.empty) {
-        return snap.docs
-          .map((d) => ({ id: d.id, ...d.data() } as Specialty))
-          .sort((a, b) => a.order - b.order);
+    if (!isDemoMode()) {
+      try {
+        const snap = await getDocs(collection(db, 'specialties'));
+        if (!snap.empty) {
+          return snap.docs
+            .map((d) => ({ id: d.id, ...d.data() } as Specialty))
+            .sort((a, b) => a.order - b.order);
+        }
+      } catch (e) {
+        console.warn('SpecialtyService.getAll fallback:', e);
       }
-    } catch (e) {
-      console.warn('SpecialtyService.getAll fallback:', e);
     }
-    return INITIAL_SPECIALTIES;
+    return getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES).sort((a, b) => a.order - b.order);
   },
 
   async getHomeSpecialties(): Promise<Specialty[]> {
@@ -425,6 +496,12 @@ export const SpecialtyService = {
   },
 
   async update(id: string, updates: Partial<Specialty>): Promise<Specialty> {
+    if (isDemoMode()) {
+      const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
+      const updated = list.map((s) => (s.id === id ? { ...s, ...updates } : s));
+      setItem('SPECIALTIES', updated);
+      return updated.find((s) => s.id === id) as Specialty;
+    }
     const ref = doc(db, 'specialties', id);
     await setDoc(ref, updates, { merge: true });
     const snap = await getDoc(ref);
@@ -432,6 +509,12 @@ export const SpecialtyService = {
   },
 
   async create(spec: Omit<Specialty, 'id'>): Promise<Specialty> {
+    if (isDemoMode()) {
+      const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
+      const item: Specialty = { id: `spec-${Date.now()}`, ...spec };
+      setItem('SPECIALTIES', [...list, item]);
+      return item;
+    }
     const newRef = doc(collection(db, 'specialties'));
     const item: Specialty = { id: newRef.id, ...spec };
     await setDoc(newRef, item);
@@ -439,6 +522,11 @@ export const SpecialtyService = {
   },
 
   async delete(id: string): Promise<boolean> {
+    if (isDemoMode()) {
+      const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
+      setItem('SPECIALTIES', list.filter((s) => s.id !== id));
+      return true;
+    }
     await deleteDoc(doc(db, 'specialties', id));
     return true;
   }
@@ -447,16 +535,26 @@ export const SpecialtyService = {
 // ================= APPOINTMENTS API =================
 export const AppointmentService = {
   async getAll(): Promise<Appointment[]> {
-    try {
-      const snap = await getDocs(collection(db, 'appointments'));
-      return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Appointment));
-    } catch (e) {
-      console.error('AppointmentService.getAll error:', e);
-      return [];
+    if (!isDemoMode()) {
+      try {
+        const snap = await getDocs(collection(db, 'appointments'));
+        if (!snap.empty) {
+          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Appointment));
+        }
+      } catch (e) {
+        console.warn('AppointmentService.getAll fallback:', e);
+      }
     }
+    return getItem<Appointment[]>('APPOINTMENTS', []);
   },
 
   async getByPatient(userId: string): Promise<Appointment[]> {
+    if (isDemoMode()) {
+      const list = getItem<Appointment[]>('APPOINTMENTS', []);
+      return list
+        .filter((a) => a.patientProfile?.userId === userId)
+        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    }
     try {
       const q = query(
         collection(db, 'appointments'),
@@ -481,6 +579,9 @@ export const AppointmentService = {
   },
 
   async getByDoctor(doctorId: string): Promise<Appointment[]> {
+    if (isDemoMode()) {
+      return getItem<Appointment[]>('APPOINTMENTS', []).filter((a) => a.doctorId === doctorId);
+    }
     try {
       const q = query(collection(db, 'appointments'), where('doctorId', '==', doctorId));
       const snap = await getDocs(q);
@@ -492,6 +593,9 @@ export const AppointmentService = {
   },
 
   async getByFacility(facilityId: string): Promise<Appointment[]> {
+    if (isDemoMode()) {
+      return getItem<Appointment[]>('APPOINTMENTS', []).filter((a) => a.facilityId === facilityId);
+    }
     try {
       const q = query(collection(db, 'appointments'), where('facilityId', '==', facilityId));
       const snap = await getDocs(q);
@@ -503,16 +607,18 @@ export const AppointmentService = {
   },
 
   async getByCode(bookingCode: string): Promise<Appointment | null> {
-    try {
-      const q = query(collection(db, 'appointments'), where('bookingCode', '==', bookingCode));
-      const snap = await getDocs(q);
-      if (!snap.empty) {
-        return { id: snap.docs[0].id, ...snap.docs[0].data() } as Appointment;
+    if (!isDemoMode()) {
+      try {
+        const q = query(collection(db, 'appointments'), where('bookingCode', '==', bookingCode));
+        const snap = await getDocs(q);
+        if (!snap.empty) {
+          return { id: snap.docs[0].id, ...snap.docs[0].data() } as Appointment;
+        }
+      } catch (e) {
+        console.warn('getByCode error:', e);
       }
-    } catch (e) {
-      console.error('getByCode error:', e);
     }
-    return null;
+    return getItem<Appointment[]>('APPOINTMENTS', []).find((a) => a.bookingCode === bookingCode) || null;
   },
 
   /**
@@ -522,9 +628,31 @@ export const AppointmentService = {
   async createAppointment(
     data: Omit<Appointment, 'id' | 'bookingCode' | 'queueNumber' | 'createdAt' | 'status'>
   ): Promise<Appointment> {
-    const appointmentRef = doc(collection(db, 'appointments'));
     const dateFormatted = data.bookingDate.replace(/-/g, '');
     const prefix = 'MB';
+
+    if (isDemoMode()) {
+      const existing = getItem<Appointment[]>('APPOINTMENTS', []);
+      const sameDayQueue = existing.filter(
+        (a) =>
+          (a.doctorId || a.facilityId) === (data.doctorId || data.facilityId) &&
+          a.bookingDate === data.bookingDate
+      );
+      const nextQueueNumber = sameDayQueue.length + 1;
+      const finalCode = `${prefix}${dateFormatted}-${String(nextQueueNumber).padStart(3, '0')}`;
+      const newAppt: Appointment = {
+        id: `apt-${Date.now()}`,
+        bookingCode: finalCode,
+        queueNumber: nextQueueNumber,
+        ...data,
+        status: 'CONFIRMED',
+        createdAt: new Date().toISOString()
+      };
+      setItem('APPOINTMENTS', [newAppt, ...existing]);
+      return newAppt;
+    }
+
+    const appointmentRef = doc(collection(db, 'appointments'));
 
     // Unique slot key based on doctor/facility, date and time
     const slotId = `${data.doctorId || data.facilityId}_${dateFormatted}_${data.timeSlot.replace(/[^a-zA-Z0-9]/g, '')}`;
@@ -642,6 +770,22 @@ export const AppointmentService = {
     reason?: string,
     notes?: string
   ): Promise<Appointment> {
+    if (isDemoMode()) {
+      const list = getItem<Appointment[]>('APPOINTMENTS', []);
+      const current = list.find((a) => a.id === id);
+      if (!current) throw new Error('Không tìm thấy lịch khám');
+      const updated: Appointment = {
+        ...current,
+        status,
+        notes: notes || current.notes,
+        ...(status === 'CANCELLED'
+          ? { cancelReason: reason || 'Người dùng hủy lịch', cancelledAt: new Date().toISOString() }
+          : {})
+      };
+      setItem('APPOINTMENTS', list.map((a) => (a.id === id ? updated : a)));
+      return updated;
+    }
+
     const ref = doc(db, 'appointments', id);
     const snap = await getDoc(ref);
     if (!snap.exists()) throw new Error('Không tìm thấy lịch khám');
@@ -705,6 +849,42 @@ export const AppointmentService = {
       followUpDate?: string;
     }
   ): Promise<Appointment> {
+    if (isDemoMode()) {
+      const list = getItem<Appointment[]>('APPOINTMENTS', []);
+      const appt = list.find((a) => a.id === id);
+      if (!appt) throw new Error('Không tìm thấy lịch khám');
+      const updated: Appointment = {
+        ...appt,
+        status: 'COMPLETED',
+        notes: data.notes || appt.notes || '',
+        prescriptionSummary: data.prescriptionSummary || ''
+      };
+      setItem('APPOINTMENTS', list.map((a) => (a.id === id ? updated : a)));
+      if (appt.patientProfile?.userId) {
+        const key = `medibook_demo_health_records_${appt.patientProfile.userId}`;
+        const existing = JSON.parse(localStorage.getItem(key) || '[]');
+        localStorage.setItem(
+          key,
+          JSON.stringify([
+            {
+              id: `hr-${Date.now()}`,
+              appointmentId: id,
+              patientProfileId: appt.patientProfile.id,
+              diagnosis: data.diagnosis,
+              doctorName: appt.doctorId || 'Bác sĩ MediBook',
+              date: appt.bookingDate,
+              prescription: data.prescriptionSummary || '',
+              notes: data.notes || '',
+              followUpDate: data.followUpDate || '',
+              createdAt: new Date().toISOString()
+            },
+            ...existing
+          ])
+        );
+      }
+      return updated;
+    }
+
     const ref = doc(db, 'appointments', id);
     const snap = await getDoc(ref);
     if (!snap.exists()) throw new Error('Không tìm thấy lịch khám');
@@ -764,6 +944,14 @@ export const AppointmentService = {
   },
 
   async reschedule(id: string, newDate: string, newSlot: string): Promise<Appointment> {
+    if (isDemoMode()) {
+      const list = getItem<Appointment[]>('APPOINTMENTS', []);
+      const current = list.find((a) => a.id === id);
+      if (!current) throw new Error('Không tìm thấy lịch khám');
+      const updated = { ...current, bookingDate: newDate, timeSlot: newSlot };
+      setItem('APPOINTMENTS', list.map((a) => (a.id === id ? updated : a)));
+      return updated;
+    }
     const ref = doc(db, 'appointments', id);
     await updateDoc(ref, { bookingDate: newDate, timeSlot: newSlot });
     const snap = await getDoc(ref);
@@ -771,19 +959,24 @@ export const AppointmentService = {
   },
 
   async getById(id: string): Promise<Appointment | null> {
-    try {
-      const snap = await getDoc(doc(db, 'appointments', id));
-      if (snap.exists()) return { id: snap.id, ...snap.data() } as Appointment;
-    } catch (e) {
-      console.warn('getById error:', e);
+    if (!isDemoMode()) {
+      try {
+        const snap = await getDoc(doc(db, 'appointments', id));
+        if (snap.exists()) return { id: snap.id, ...snap.data() } as Appointment;
+      } catch (e) {
+        console.warn('getById error:', e);
+      }
     }
-    return null;
+    return getItem<Appointment[]>('APPOINTMENTS', []).find((a) => a.id === id) || null;
   }
 };
 
 // ================= PATIENT PROFILES & HEALTH API =================
 export const PatientProfileService = {
   async getByUserId(userId: string): Promise<PatientProfile[]> {
+    if (isDemoMode()) {
+      return getItem<PatientProfile[]>('PATIENT_PROFILES', []).filter((p) => p.userId === userId);
+    }
     try {
       const snap = await getDocs(collection(db, 'users', userId, 'patientProfiles'));
       return snap.docs.map((d) => ({ id: d.id, ...d.data() } as PatientProfile));
@@ -795,7 +988,18 @@ export const PatientProfileService = {
 
   async create(profile: Omit<PatientProfile, 'id'>): Promise<PatientProfile> {
     const user = auth.currentUser;
-    if (!user) throw new Error('Chưa đăng nhập');
+    if (!user) {
+      const demoUid = profile.userId || getDemoUserId();
+      if (!demoUid) throw new Error('Chưa đăng nhập');
+      const list = getItem<PatientProfile[]>('PATIENT_PROFILES', []);
+      const created: PatientProfile = {
+        ...profile,
+        id: `prof-${Date.now()}`,
+        userId: demoUid
+      };
+      setItem('PATIENT_PROFILES', [...list, created]);
+      return created;
+    }
 
     const colRef = collection(db, 'users', user.uid, 'patientProfiles');
     const newDoc = await addDoc(colRef, {
@@ -816,7 +1020,16 @@ export const PatientProfileService = {
 
   async update(id: string, updates: Partial<PatientProfile>): Promise<PatientProfile> {
     const user = auth.currentUser;
-    if (!user) throw new Error('Chưa đăng nhập');
+    if (!user) {
+      const demoUid = getDemoUserId();
+      if (!demoUid) throw new Error('Chưa đăng nhập');
+      const list = getItem<PatientProfile[]>('PATIENT_PROFILES', []);
+      const updated = list.map((p) => (p.id === id ? { ...p, ...updates } : p));
+      setItem('PATIENT_PROFILES', updated);
+      const found = updated.find((p) => p.id === id);
+      if (!found) throw new Error('Không tìm thấy hồ sơ');
+      return found;
+    }
 
     const docRef = doc(db, 'users', user.uid, 'patientProfiles', id);
     await updateDoc(docRef, updates);
@@ -830,7 +1043,13 @@ export const PatientProfileService = {
 
   async delete(id: string): Promise<boolean> {
     const user = auth.currentUser;
-    if (!user) throw new Error('Chưa đăng nhập');
+    if (!user) {
+      const demoUid = getDemoUserId();
+      if (!demoUid) throw new Error('Chưa đăng nhập');
+      const list = getItem<PatientProfile[]>('PATIENT_PROFILES', []);
+      setItem('PATIENT_PROFILES', list.filter((p) => p.id !== id));
+      return true;
+    }
 
     await deleteDoc(doc(db, 'users', user.uid, 'patientProfiles', id));
     return true;
@@ -844,6 +1063,13 @@ export const PatientProfileService = {
 // ================= HEALTH RECORDS & METRICS =================
 export const HealthRecordService = {
   async getRecords(userId: string) {
+    if (isDemoMode()) {
+      try {
+        return JSON.parse(localStorage.getItem(`medibook_demo_health_records_${userId}`) || '[]');
+      } catch {
+        return [];
+      }
+    }
     try {
       const snap = await getDocs(
         query(collection(db, 'users', userId, 'healthRecords'), orderBy('createdAt', 'desc'))
@@ -861,6 +1087,13 @@ export const HealthRecordService = {
   },
 
   async addRecord(userId: string, data: any) {
+    if (isDemoMode()) {
+      const key = `medibook_demo_health_records_${userId}`;
+      const existing = JSON.parse(localStorage.getItem(key) || '[]');
+      const item = { id: `hr-${Date.now()}`, ...data, createdAt: new Date().toISOString() };
+      localStorage.setItem(key, JSON.stringify([item, ...existing]));
+      return item;
+    }
     const docRef = await addDoc(collection(db, 'users', userId, 'healthRecords'), {
       ...data,
       createdAt: new Date().toISOString()
@@ -869,6 +1102,13 @@ export const HealthRecordService = {
   },
 
   async getMetrics(userId: string) {
+    if (isDemoMode()) {
+      try {
+        return JSON.parse(localStorage.getItem(`medibook_demo_metrics_${userId}`) || '[]');
+      } catch {
+        return [];
+      }
+    }
     try {
       const snap = await getDocs(collection(db, 'users', userId, 'metrics'));
       return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -879,6 +1119,13 @@ export const HealthRecordService = {
   },
 
   async saveMetric(userId: string, type: string, value: any) {
+    if (isDemoMode()) {
+      const key = `medibook_demo_metrics_${userId}`;
+      const existing = JSON.parse(localStorage.getItem(key) || '[]');
+      const item = { id: `metric-${Date.now()}`, type, value, recordedAt: new Date().toISOString() };
+      localStorage.setItem(key, JSON.stringify([...existing, item]));
+      return item;
+    }
     const docRef = await addDoc(collection(db, 'users', userId, 'metrics'), {
       type,
       value,
@@ -891,6 +1138,14 @@ export const HealthRecordService = {
 // ================= FAVORITES API =================
 export const FavoriteService = {
   async getFavorites(userId: string): Promise<{ doctorIds: string[]; facilityIds: string[] }> {
+    if (isDemoMode()) {
+      try {
+        const raw = localStorage.getItem(`medibook_demo_favorites_${userId}`);
+        return raw ? JSON.parse(raw) : { doctorIds: [], facilityIds: [] };
+      } catch {
+        return { doctorIds: [], facilityIds: [] };
+      }
+    }
     try {
       const snap = await getDocs(collection(db, 'users', userId, 'favorites'));
       const doctorIds: string[] = [];
@@ -908,6 +1163,19 @@ export const FavoriteService = {
   },
 
   async toggleFavorite(userId: string, type: 'DOCTOR' | 'FACILITY', targetId: string): Promise<boolean> {
+    if (isDemoMode()) {
+      const key = `medibook_demo_favorites_${userId}`;
+      const current = await this.getFavorites(userId);
+      const list = type === 'DOCTOR' ? current.doctorIds : current.facilityIds;
+      const exists = list.includes(targetId);
+      const nextList = exists ? list.filter((id) => id !== targetId) : [...list, targetId];
+      const next = {
+        ...current,
+        ...(type === 'DOCTOR' ? { doctorIds: nextList } : { facilityIds: nextList })
+      };
+      localStorage.setItem(key, JSON.stringify(next));
+      return !exists;
+    }
     const favDocRef = doc(db, 'users', userId, 'favorites', `${type}_${targetId}`);
     const snap = await getDoc(favDocRef);
     if (snap.exists()) {
@@ -1029,32 +1297,53 @@ export const ConsultationService = {
 // ================= REVIEWS API =================
 export const ReviewService = {
   async getByTarget(targetType: 'DOCTOR' | 'FACILITY', targetId: string): Promise<Review[]> {
-    try {
-      const q = query(
-        collection(db, 'reviews'),
-        where('targetType', '==', targetType),
-        where('targetId', '==', targetId),
-        where('isApproved', '==', true)
-      );
-      const snap = await getDocs(q);
-      return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Review));
-    } catch (err) {
-      console.warn('ReviewService.getByTarget error:', err);
-      return [];
+    if (!isDemoMode()) {
+      try {
+        const q = query(
+          collection(db, 'reviews'),
+          where('targetType', '==', targetType),
+          where('targetId', '==', targetId),
+          where('isApproved', '==', true)
+        );
+        const snap = await getDocs(q);
+        if (!snap.empty) {
+          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Review));
+        }
+      } catch (err) {
+        console.warn('ReviewService.getByTarget error:', err);
+      }
     }
+    return getItem<Review[]>('REVIEWS', INITIAL_REVIEWS).filter(
+      (r) => r.targetType === targetType && r.targetId === targetId && r.isApproved
+    );
   },
 
   async getAll(): Promise<Review[]> {
-    try {
-      const snap = await getDocs(collection(db, 'reviews'));
-      return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Review));
-    } catch (err) {
-      console.warn('ReviewService.getAll error:', err);
-      return [];
+    if (!isDemoMode()) {
+      try {
+        const snap = await getDocs(collection(db, 'reviews'));
+        if (!snap.empty) {
+          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Review));
+        }
+      } catch (err) {
+        console.warn('ReviewService.getAll error:', err);
+      }
     }
+    return getItem<Review[]>('REVIEWS', INITIAL_REVIEWS);
   },
 
   async create(review: Omit<Review, 'id' | 'createdAt' | 'isApproved'>): Promise<Review> {
+    if (isDemoMode()) {
+      const list = getItem<Review[]>('REVIEWS', INITIAL_REVIEWS);
+      const newRev: Review = {
+        id: `rev-${Date.now()}`,
+        ...review,
+        createdAt: new Date().toISOString(),
+        isApproved: false
+      };
+      setItem('REVIEWS', [newRev, ...list]);
+      return newRev;
+    }
     const docRef = doc(collection(db, 'reviews'));
     const newRev: Review = {
       id: docRef.id,
@@ -1069,6 +1358,14 @@ export const ReviewService = {
   },
 
   async toggleApproval(id: string, isApproved: boolean): Promise<Review> {
+    if (isDemoMode()) {
+      const list = getItem<Review[]>('REVIEWS', INITIAL_REVIEWS);
+      const updated = list.map((r) => (r.id === id ? { ...r, isApproved } : r));
+      setItem('REVIEWS', updated);
+      const found = updated.find((r) => r.id === id);
+      if (!found) throw new Error('Không tìm thấy đánh giá');
+      return found;
+    }
     const ref = doc(db, 'reviews', id);
     const snap = await getDoc(ref);
     if (!snap.exists()) throw new Error('Không tìm thấy đánh giá');
@@ -1104,6 +1401,12 @@ export const ReviewService = {
   },
 
   async reply(id: string, replyText: string): Promise<Review> {
+    if (isDemoMode()) {
+      const list = getItem<Review[]>('REVIEWS', INITIAL_REVIEWS);
+      const updated = list.map((r) => (r.id === id ? { ...r, reply: replyText } : r));
+      setItem('REVIEWS', updated);
+      return updated.find((r) => r.id === id) as Review;
+    }
     const ref = doc(db, 'reviews', id);
     await updateDoc(ref, { reply: replyText });
     const snap = await getDoc(ref);
@@ -1114,15 +1417,17 @@ export const ReviewService = {
 // ================= ARTICLES & EXPERTS API =================
 export const ArticleService = {
   async getAll(): Promise<NewsArticle[]> {
-    try {
-      const snap = await getDocs(collection(db, 'posts'));
-      if (!snap.empty) {
-        return snap.docs.map((d) => ({ id: d.id, ...d.data() } as NewsArticle));
+    if (!isDemoMode()) {
+      try {
+        const snap = await getDocs(collection(db, 'posts'));
+        if (!snap.empty) {
+          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as NewsArticle));
+        }
+      } catch (err) {
+        console.warn('ArticleService.getAll fallback:', err);
       }
-    } catch (err) {
-      console.warn('ArticleService.getAll fallback:', err);
     }
-    return INITIAL_ARTICLES;
+    return getItem<NewsArticle[]>('ARTICLES', INITIAL_ARTICLES);
   },
 
   async getPublished(): Promise<NewsArticle[]> {
@@ -1141,6 +1446,12 @@ export const ArticleService = {
   },
 
   async create(article: Omit<NewsArticle, 'id'>): Promise<NewsArticle> {
+    if (isDemoMode()) {
+      const list = getItem<NewsArticle[]>('ARTICLES', INITIAL_ARTICLES);
+      const item: NewsArticle = { id: `art-${Date.now()}`, ...article };
+      setItem('ARTICLES', [item, ...list]);
+      return item;
+    }
     const ref = doc(collection(db, 'posts'));
     const item: NewsArticle = { id: ref.id, ...article };
     await setDoc(ref, item);
@@ -1149,6 +1460,12 @@ export const ArticleService = {
   },
 
   async update(id: string, updates: Partial<NewsArticle>): Promise<NewsArticle> {
+    if (isDemoMode()) {
+      const list = getItem<NewsArticle[]>('ARTICLES', INITIAL_ARTICLES);
+      const updated = list.map((a) => (a.id === id ? { ...a, ...updates } : a));
+      setItem('ARTICLES', updated);
+      return updated.find((a) => a.id === id) as NewsArticle;
+    }
     const ref = doc(db, 'posts', id);
     await setDoc(ref, updates, { merge: true });
     const snap = await getDoc(ref);
@@ -1157,6 +1474,11 @@ export const ArticleService = {
   },
 
   async delete(id: string): Promise<boolean> {
+    if (isDemoMode()) {
+      const list = getItem<NewsArticle[]>('ARTICLES', INITIAL_ARTICLES);
+      setItem('ARTICLES', list.filter((a) => a.id !== id));
+      return true;
+    }
     await deleteDoc(doc(db, 'posts', id));
     await logAudit('DELETE_ARTICLE', 'ARTICLES', `Xóa bài viết ${id}`);
     return true;
@@ -1207,20 +1529,28 @@ export const VaccineService = {
 // ================= SYSTEM & ADMIN SETTINGS =================
 export const SystemService = {
   async getHomeSections(): Promise<HomeSectionConfig[]> {
-    try {
-      const snap = await getDocs(collection(db, 'homeSections'));
-      if (!snap.empty) {
-        return snap.docs
-          .map((d) => ({ id: d.id, ...d.data() } as HomeSectionConfig))
-          .sort((a, b) => a.order - b.order);
+    if (!isDemoMode()) {
+      try {
+        const snap = await getDocs(collection(db, 'homeSections'));
+        if (!snap.empty) {
+          return snap.docs
+            .map((d) => ({ id: d.id, ...d.data() } as HomeSectionConfig))
+            .sort((a, b) => a.order - b.order);
+        }
+      } catch (e) {
+        console.warn('getHomeSections fallback:', e);
       }
-    } catch (e) {
-      console.warn('getHomeSections fallback:', e);
     }
-    return INITIAL_HOME_SECTIONS;
+    return getItem<HomeSectionConfig[]>('HOME_SECTIONS', INITIAL_HOME_SECTIONS).sort(
+      (a, b) => a.order - b.order
+    );
   },
 
   async saveHomeSections(sections: HomeSectionConfig[]): Promise<void> {
+    if (isDemoMode()) {
+      setItem('HOME_SECTIONS', sections);
+      return;
+    }
     const batch = writeBatch(db);
     sections.forEach((sec) => {
       const ref = doc(db, 'homeSections', sec.id);
@@ -1231,23 +1561,32 @@ export const SystemService = {
   },
 
   async getSettings(): Promise<SystemSetting> {
-    try {
-      const snap = await getDoc(doc(db, 'settings', 'global'));
-      if (snap.exists()) {
-        return snap.data() as SystemSetting;
+    if (!isDemoMode()) {
+      try {
+        const snap = await getDoc(doc(db, 'settings', 'global'));
+        if (snap.exists()) {
+          return snap.data() as SystemSetting;
+        }
+      } catch (e) {
+        console.warn('getSettings fallback:', e);
       }
-    } catch (e) {
-      console.warn('getSettings fallback:', e);
     }
-    return INITIAL_SYSTEM_SETTINGS;
+    return getItem<SystemSetting>('SYSTEM_SETTINGS', INITIAL_SYSTEM_SETTINGS);
   },
 
   async saveSettings(settings: SystemSetting): Promise<void> {
+    if (isDemoMode()) {
+      setItem('SYSTEM_SETTINGS', settings);
+      return;
+    }
     await setDoc(doc(db, 'settings', 'global'), settings);
     await logAudit('UPDATE_SYSTEM_SETTINGS', 'SYSTEM', 'Cập nhật cài đặt hệ thống toàn cục');
   },
 
   async getAuditLogs(): Promise<AuditLog[]> {
+    if (isDemoMode()) {
+      return getItem<AuditLog[]>('AUDIT_LOGS', INITIAL_AUDIT_LOGS);
+    }
     try {
       const snap = await getDocs(
         query(collection(db, 'auditLogs'), orderBy('timestamp', 'desc'), limit(100))

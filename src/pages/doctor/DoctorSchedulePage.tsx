@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '../../components/ui/Button';
 import { Calendar, Clock, Check, Plus, AlertCircle } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
+import { useAuth } from '../../context/AuthContext';
 
 interface ShiftConfig {
   id: string;
@@ -23,30 +24,44 @@ const INITIAL_SCHEDULE: ShiftConfig[] = [
 ];
 
 export default function DoctorSchedulePage() {
+  const { user } = useAuth();
+  const storageKey = `medibook_doctor_schedule_${user?.doctorId || 'default'}`;
   const [schedule, setSchedule] = useState<ShiftConfig[]>(INITIAL_SCHEDULE);
   const [slotDuration, setSlotDuration] = useState(15);
   const { showToast } = useToast();
 
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed.schedule)) setSchedule(parsed.schedule);
+        if (typeof parsed.slotDuration === 'number') setSlotDuration(parsed.slotDuration);
+      }
+    } catch {
+      // Ignore malformed stored schedule
+    }
+  }, [storageKey]);
+
   const toggleDay = (index: number) => {
-    const updated = [...schedule];
-    updated[index].enabled = !updated[index].enabled;
-    setSchedule(updated);
+    setSchedule(prev => prev.map((item, i) => i === index ? { ...item, enabled: !item.enabled } : item));
   };
 
   const toggleMorning = (index: number) => {
-    const updated = [...schedule];
-    updated[index].morning.enabled = !updated[index].morning.enabled;
-    setSchedule(updated);
+    setSchedule(prev => prev.map((item, i) => i === index ? { ...item, morning: { ...item.morning, enabled: !item.morning.enabled } } : item));
   };
 
   const toggleAfternoon = (index: number) => {
-    const updated = [...schedule];
-    updated[index].afternoon.enabled = !updated[index].afternoon.enabled;
-    setSchedule(updated);
+    setSchedule(prev => prev.map((item, i) => i === index ? { ...item, afternoon: { ...item.afternoon, enabled: !item.afternoon.enabled } } : item));
   };
 
   const handleSave = () => {
-    showToast('success', 'Đã lưu cấu hình lịch làm việc định kỳ tuần thành công!');
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({ schedule, slotDuration }));
+      showToast('success', 'Đã lưu cấu hình lịch làm việc định kỳ tuần thành công!');
+    } catch {
+      showToast('error', 'Không thể lưu cấu hình lịch làm việc');
+    }
   };
 
   return (

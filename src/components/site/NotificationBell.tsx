@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Bell, CheckCheck, ExternalLink, Calendar, MessageSquare, FileText, AlertCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { collection, query, where, onSnapshot } from 'firebase/firestore';
-import { db } from '../../lib/firebase';
+import { db, auth } from '../../lib/firebase';
 import { useAuth } from '../../context/AuthContext';
 import { NotificationService } from '../../services/api';
 import { AppNotification } from '../../types';
@@ -15,7 +15,7 @@ export const NotificationBell: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!isAuthenticated || !user?.id) {
+    if (!isAuthenticated || !user?.id || !auth.currentUser) {
       setNotifications([]);
       return;
     }
