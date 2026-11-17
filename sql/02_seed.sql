@@ -10,6 +10,9 @@ GO
 SET NOCOUNT ON;
 GO
 
+SET DATEFORMAT dmy;
+GO
+
 PRINT N'Seeding Specialties...';
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Specialties] WHERE [Id] = N'nhi-khoa')
