@@ -48,6 +48,17 @@ export default function AdminAppointmentsPage() {
     load();
   }, []);
 
+  // Khóa cuộn trang nền khi mở bất kỳ modal nào để chống giật trang
+  useEffect(() => {
+    if (statusModalApt || selectedApt) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [statusModalApt, selectedApt]);
+
   const getDoctorName = (doctorId?: string) => {
     if (!doctorId) return 'Khám theo chuyên khoa / Cơ sở';
     const d = doctors.find(doc => doc.id === doctorId);
@@ -253,21 +264,23 @@ export default function AdminAppointmentsPage() {
                            apt.status === 'CANCELLED' ? 'Đã hủy' : 'Chờ khám'}
                         </Badge>
                       </td>
-                      <td className="px-4 py-3.5 text-right space-x-1">
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap space-x-1">
                         <button
+                          type="button"
                           onClick={() => {
                             setStatusModalApt(apt);
                             setNewStatus(apt.status);
                           }}
                           title="Đổi trạng thái"
-                          className="p-1.5 rounded-lg text-gray-400 hover:text-primary hover:bg-gray-100"
+                          className="p-1.5 rounded-lg text-gray-400 hover:text-primary hover:bg-gray-100 transition-colors cursor-pointer"
                         >
                           <Edit3 className="w-4 h-4" />
                         </button>
                         <button
+                          type="button"
                           onClick={() => setSelectedApt(apt)}
                           title="Xem chi tiết"
-                          className="p-1.5 rounded-lg text-gray-400 hover:text-primary hover:bg-gray-100"
+                          className="p-1.5 rounded-lg text-gray-400 hover:text-primary hover:bg-gray-100 transition-colors cursor-pointer"
                         >
                           <Eye className="w-4 h-4" />
                         </button>
@@ -325,8 +338,8 @@ export default function AdminAppointmentsPage() {
 
       {/* Status Modal */}
       {statusModalApt && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overscroll-contain">
+          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl overscroll-contain animate-in fade-in zoom-in-95 duration-150">
             <h3 className="text-base font-bold text-gray-900 mb-2">Đổi trạng thái #{statusModalApt.bookingCode}</h3>
             <p className="text-xs text-gray-500 mb-4">Người bệnh: {statusModalApt.patientProfile?.fullName}</p>
 
@@ -358,8 +371,8 @@ export default function AdminAppointmentsPage() {
             </div>
 
             <div className="flex justify-end gap-2">
-              <Button variant="ghost" size="sm" onClick={() => setStatusModalApt(null)}>Đóng</Button>
-              <Button size="sm" onClick={handleUpdateStatus}>Cập nhật</Button>
+              <Button type="button" variant="ghost" size="sm" onClick={() => setStatusModalApt(null)}>Đóng</Button>
+              <Button type="button" size="sm" onClick={handleUpdateStatus}>Cập nhật</Button>
             </div>
           </div>
         </div>
@@ -367,8 +380,8 @@ export default function AdminAppointmentsPage() {
 
       {/* Detail Drawer Modal */}
       {selectedApt && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overscroll-contain">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl overscroll-contain animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-4 border-b border-gray-100">
               <h3 className="font-bold text-gray-900 text-base">Chi tiết phiếu khám #{selectedApt.bookingCode}</h3>
               <Badge variant="primary">STT #{selectedApt.queueNumber}</Badge>
@@ -404,7 +417,7 @@ export default function AdminAppointmentsPage() {
             </div>
 
             <div className="pt-4 border-t border-gray-100 flex justify-end gap-2">
-              <Button size="sm" onClick={() => setSelectedApt(null)}>Đóng</Button>
+              <Button type="button" size="sm" onClick={() => setSelectedApt(null)}>Đóng</Button>
             </div>
           </div>
         </div>

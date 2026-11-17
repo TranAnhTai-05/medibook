@@ -43,6 +43,17 @@ export default function AdminNewsPage() {
     load();
   }, []);
 
+  // Khóa cuộn trang nền khi mở modal để chống giật trang
+  useEffect(() => {
+    if (isModalOpen) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [isModalOpen]);
+
   const filtered = articles.filter(art => {
     const matchCategory = categoryFilter === 'ALL' || art.category === categoryFilter;
     const matchSearch = art.title.toLowerCase().includes(search.toLowerCase()) ||
@@ -273,13 +284,17 @@ export default function AdminNewsPage() {
 
       {/* Modal Add / Edit Article */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overscroll-contain">
+          <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto overscroll-contain animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <h3 className="font-bold text-gray-900 text-base">
                 {editingArticle ? 'Chỉnh sửa bài viết' : 'Soạn bài viết y khoa mới'}
               </h3>
-              <button onClick={() => setIsModalOpen(false)}>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="cursor-pointer p-1 text-gray-400 hover:text-gray-600"
+              >
                 <X className="w-5 h-5 text-gray-400" />
               </button>
             </div>

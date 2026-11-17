@@ -70,8 +70,9 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               <span className="font-medium">{toast.message}</span>
             </div>
             <button
+              type="button"
               onClick={() => removeToast(toast.id)}
-              className="text-slate-400 hover:text-slate-600 p-1 rounded-md transition-colors"
+              className="text-slate-400 hover:text-slate-600 p-1 rounded-md transition-colors cursor-pointer"
               aria-label="Đóng"
             >
               <X className="w-4 h-4" />

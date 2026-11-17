@@ -26,6 +26,17 @@ export default function AdminSpecialtiesPage() {
     load();
   }, []);
 
+  // Khóa cuộn trang nền khi mở modal để chống giật trang
+  useEffect(() => {
+    if (editingSpecialty) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [editingSpecialty]);
+
   const moveUp = async (id: string) => {
     const index = specialties.findIndex(s => s.id === id);
     if (index <= 0) return;
@@ -208,12 +219,16 @@ export default function AdminSpecialtiesPage() {
 
       {/* Edit Specialty Modal */}
       {editingSpecialty && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overscroll-contain">
+          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl overscroll-contain animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
               <h3 className="font-bold text-gray-900 text-sm">Chỉnh sửa chuyên khoa</h3>
-              <button onClick={() => setEditingSpecialty(null)}>
-                <X className="w-4 h-4 text-gray-400" />
+              <button
+                type="button"
+                onClick={() => setEditingSpecialty(null)}
+                className="cursor-pointer p-1 text-gray-400 hover:text-gray-600"
+              >
+                <X className="w-4 h-4" />
               </button>
             </div>
 
@@ -230,8 +245,8 @@ export default function AdminSpecialtiesPage() {
             </div>
 
             <div className="mt-5 flex justify-end gap-2">
-              <Button variant="ghost" size="sm" onClick={() => setEditingSpecialty(null)}>Hủy</Button>
-              <Button size="sm" onClick={handleSaveEdit}>Lưu</Button>
+              <Button type="button" variant="ghost" size="sm" onClick={() => setEditingSpecialty(null)}>Hủy</Button>
+              <Button type="button" size="sm" onClick={handleSaveEdit}>Lưu</Button>
             </div>
           </div>
         </div>

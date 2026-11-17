@@ -207,104 +207,107 @@ export const DoctorAvatarUploader: React.FC<DoctorAvatarUploaderProps> = ({
             </button>
           </div>
 
-          {/* Tab 1: Tải lên & Kéo thả */}
-          {activeTab === 'upload' && (
-            <div
-              onDragOver={onDragOver}
-              onDrop={onDrop}
-              onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-slate-200 hover:border-[#1A73E8] bg-slate-50/60 hover:bg-blue-50/30 rounded-xl p-5 text-center cursor-pointer transition-all group"
-            >
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={onFileInputChange}
-                className="hidden"
-              />
-              <div className="w-10 h-10 rounded-full bg-blue-50 group-hover:bg-blue-100 text-[#1A73E8] flex items-center justify-center mx-auto mb-2 transition-colors">
-                <UploadCloud className="w-5 h-5" />
-              </div>
-              <p className="text-xs sm:text-sm font-bold text-slate-800">
-                Kéo thả ảnh vào đây hoặc <span className="text-[#1A73E8] underline">chọn file từ máy</span>
-              </p>
-              <p className="text-[11px] text-slate-400 mt-1">
-                Định dạng: JPG, PNG, WebP (Tối đa 5MB) · Tự động mở công cụ cắt ảnh tròn 1:1
-              </p>
-            </div>
-          )}
-
-          {/* Tab 2: Dán Link URL */}
-          {activeTab === 'url' && (
-            <div className="space-y-3">
-              <label className="block text-xs font-semibold text-slate-700">
-                Nhập địa chỉ URL hình ảnh trực tuyến (Unsplash, CDN, ảnh công ty...)
-              </label>
-              <div className="flex gap-2">
+          {/* Tab Content Container with Fixed Min-Height to Prevent Layout Shift */}
+          <div className="min-h-[210px] flex flex-col justify-center">
+            {/* Tab 1: Tải lên & Kéo thả */}
+            {activeTab === 'upload' && (
+              <div
+                onDragOver={onDragOver}
+                onDrop={onDrop}
+                onClick={() => fileInputRef.current?.click()}
+                className="border-2 border-dashed border-slate-200 hover:border-[#1A73E8] bg-slate-50/60 hover:bg-blue-50/30 rounded-xl p-5 text-center cursor-pointer transition-all group"
+              >
                 <input
-                  type="url"
-                  placeholder="https://images.unsplash.com/photo-..."
-                  value={urlInput}
-                  onChange={(e) => setUrlInput(e.target.value)}
-                  className="flex-1 px-3 py-2 text-xs rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[#1A73E8] bg-slate-50/50"
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={onFileInputChange}
+                  className="hidden"
                 />
-                <Button
-                  type="button"
-                  onClick={handleValidateUrl}
-                  isLoading={isValidatingUrl}
-                  className="bg-[#1A73E8] text-white text-xs px-3.5 py-2 shrink-0"
-                >
-                  Xem trước & Áp dụng
-                </Button>
+                <div className="w-10 h-10 rounded-full bg-blue-50 group-hover:bg-blue-100 text-[#1A73E8] flex items-center justify-center mx-auto mb-2 transition-colors">
+                  <UploadCloud className="w-5 h-5" />
+                </div>
+                <p className="text-xs sm:text-sm font-bold text-slate-800">
+                  Kéo thả ảnh vào đây hoặc <span className="text-[#1A73E8] underline">chọn file từ máy</span>
+                </p>
+                <p className="text-[11px] text-slate-400 mt-1">
+                  Định dạng: JPG, PNG, WebP (Tối đa 5MB) · Tự động mở công cụ cắt ảnh tròn 1:1
+                </p>
               </div>
-              <p className="text-[11px] text-slate-400">
-                MediBook sẽ kiểm tra ảnh tải thành công trước khi áp dụng vào hồ sơ bác sĩ.
-              </p>
-            </div>
-          )}
+            )}
 
-          {/* Tab 3: Chọn từ thư viện */}
-          {activeTab === 'library' && (
-            <div>
-              <p className="text-xs font-semibold text-slate-600 mb-2">
-                Bấm vào ảnh chân dung bên dưới để chọn ngay:
-              </p>
-              <div className="grid grid-cols-4 sm:grid-cols-7 gap-2 max-h-48 overflow-y-auto p-1 pr-1.5">
-                {allLibraryPhotos.map((item, idx) => {
-                  const isSelected = currentAvatar === item.url;
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => {
-                        onChange(item.url);
-                        setSuccessNotice(`Đã chọn ảnh mẫu (${item.label})`);
-                        setTimeout(() => setSuccessNotice(null), 3000);
-                      }}
-                      className={`relative rounded-full aspect-square overflow-hidden border-2 transition-all cursor-pointer group ${
-                        isSelected
-                          ? 'border-[#1A73E8] ring-2 ring-blue-200 scale-105'
-                          : 'border-slate-200 hover:border-blue-400 hover:scale-102'
-                      }`}
-                    >
-                      <img
-                        src={item.url}
-                        alt={`Bác sĩ mẫu ${idx + 1}`}
-                        className="w-full h-full object-cover"
-                        style={{ objectPosition: 'center 20%' }}
-                        loading="lazy"
-                      />
-                      {isSelected && (
-                        <div className="absolute inset-0 bg-[#1A73E8]/30 flex items-center justify-center text-white">
-                          <CheckCircle2 className="w-4 h-4 fill-white text-[#1A73E8]" />
-                        </div>
-                      )}
-                    </button>
-                  );
-                })}
+            {/* Tab 2: Dán Link URL */}
+            {activeTab === 'url' && (
+              <div className="space-y-3 py-4">
+                <label className="block text-xs font-semibold text-slate-700">
+                  Nhập địa chỉ URL hình ảnh trực tuyến (Unsplash, CDN, ảnh công ty...)
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="url"
+                    placeholder="https://images.unsplash.com/photo-..."
+                    value={urlInput}
+                    onChange={(e) => setUrlInput(e.target.value)}
+                    className="flex-1 px-3 py-2 text-xs rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-[#1A73E8] bg-slate-50/50"
+                  />
+                  <Button
+                    type="button"
+                    onClick={handleValidateUrl}
+                    isLoading={isValidatingUrl}
+                    className="bg-[#1A73E8] text-white text-xs px-3.5 py-2 shrink-0"
+                  >
+                    Xem trước & Áp dụng
+                  </Button>
+                </div>
+                <p className="text-[11px] text-slate-400">
+                  MediBook sẽ kiểm tra ảnh tải thành công trước khi áp dụng vào hồ sơ bác sĩ.
+                </p>
               </div>
-            </div>
-          )}
+            )}
+
+            {/* Tab 3: Chọn từ thư viện */}
+            {activeTab === 'library' && (
+              <div>
+                <p className="text-xs font-semibold text-slate-600 mb-2">
+                  Bấm vào ảnh chân dung bên dưới để chọn ngay:
+                </p>
+                <div className="grid grid-cols-4 sm:grid-cols-7 gap-2 max-h-48 overflow-y-auto overscroll-contain p-1 pr-1.5">
+                  {allLibraryPhotos.map((item, idx) => {
+                    const isSelected = currentAvatar === item.url;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => {
+                          onChange(item.url);
+                          setSuccessNotice(`Đã chọn ảnh mẫu (${item.label})`);
+                          setTimeout(() => setSuccessNotice(null), 3000);
+                        }}
+                        className={`relative rounded-full aspect-square overflow-hidden border-2 transition-all cursor-pointer group ${
+                          isSelected
+                            ? 'border-[#1A73E8] ring-2 ring-blue-200 scale-105'
+                            : 'border-slate-200 hover:border-blue-400 hover:scale-102'
+                        }`}
+                      >
+                        <img
+                          src={item.url}
+                          alt={`Bác sĩ mẫu ${idx + 1}`}
+                          className="w-full h-full object-cover"
+                          style={{ objectPosition: 'center 20%' }}
+                          loading="lazy"
+                        />
+                        {isSelected && (
+                          <div className="absolute inset-0 bg-[#1A73E8]/30 flex items-center justify-center text-white">
+                            <CheckCircle2 className="w-4 h-4 fill-white text-[#1A73E8]" />
+                          </div>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* Thông báo lỗi nếu có */}
           {errorMessage && (

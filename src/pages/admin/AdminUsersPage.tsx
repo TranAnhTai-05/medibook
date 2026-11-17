@@ -134,6 +134,17 @@ export default function AdminUsersPage() {
     loadData();
   }, []);
 
+  // Khóa cuộn trang nền khi mở bất kỳ modal nào để chống giật trang
+  useEffect(() => {
+    if (showCreateModal || createdSummary) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [showCreateModal, createdSummary]);
+
   const generateRandomPassword = () => {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';
     let res = '';
@@ -450,16 +461,16 @@ export default function AdminUsersPage() {
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-gray-600">
-            <thead className="bg-gray-50 font-semibold text-gray-500 uppercase border-b border-gray-100">
+            <thead className="bg-gray-50 font-semibold text-gray-500 uppercase border-b border-gray-100 whitespace-nowrap">
               <tr>
                 <th className="px-4 py-3">Người dùng</th>
                 <th className="px-4 py-3">Liên hệ</th>
-                <th className="px-4 py-3">Mật khẩu (Admin)</th>
+                <th className="px-4 py-3 min-w-[200px]">Mật khẩu (Admin)</th>
                 <th className="px-4 py-3">Vai trò</th>
                 <th className="px-4 py-3">Liên kết thực thể</th>
                 <th className="px-4 py-3">Trạng thái</th>
                 <th className="px-4 py-3">Ngày tạo</th>
-                <th className="px-4 py-3 text-right">Thao tác</th>
+                <th className="px-4 py-3 text-right w-[110px]">Thao tác</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
@@ -509,15 +520,15 @@ export default function AdminUsersPage() {
                             const isShown = showPasswords[u.id];
 
                             return (
-                              <div className="flex items-center gap-1.5">
+                              <div className="flex items-center gap-1.5 whitespace-nowrap">
                                 <Key className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                                <span className="font-mono text-[11px] font-semibold text-slate-800 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded select-all">
+                                <span className="font-mono text-[11px] font-semibold text-slate-800 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded select-all min-w-[76px] inline-block text-center">
                                   {isShown ? pass : '••••••••'}
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => toggleShowPassword(u.id)}
-                                  className="text-slate-400 hover:text-slate-700 p-0.5 rounded transition-colors"
+                                  className="text-slate-400 hover:text-slate-700 p-0.5 rounded transition-colors cursor-pointer"
                                   title={isShown ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                                 >
                                   {isShown ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
@@ -525,7 +536,7 @@ export default function AdminUsersPage() {
                                 <button
                                   type="button"
                                   onClick={() => copyToClipboard(pass, `${u.id}-pass`, 'mật khẩu')}
-                                  className="text-slate-400 hover:text-emerald-600 p-0.5 rounded transition-colors"
+                                  className="text-slate-400 hover:text-emerald-600 p-0.5 rounded transition-colors cursor-pointer"
                                   title="Sao chép mật khẩu"
                                 >
                                   {copiedId === `${u.id}-pass` ? (
@@ -543,7 +554,7 @@ export default function AdminUsersPage() {
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3">{getRoleBadge(u.role)}</td>
+                      <td className="px-4 py-3 whitespace-nowrap">{getRoleBadge(u.role)}</td>
                       <td className="px-4 py-3">
                         {linkedDoctor ? (
                           <div className="flex items-center gap-1.5 text-blue-700 font-medium text-[11px]">
@@ -559,7 +570,7 @@ export default function AdminUsersPage() {
                           <span className="text-gray-400 text-[11px]">—</span>
                         )}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3 whitespace-nowrap">
                         {isLocked ? (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700">
                             <Lock className="w-3 h-3" /> Đã khóa
@@ -570,16 +581,17 @@ export default function AdminUsersPage() {
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-gray-400 text-[11px]">
+                      <td className="px-4 py-3 text-gray-400 text-[11px] whitespace-nowrap">
                         {u.createdAt ? new Date(u.createdAt).toLocaleDateString('vi-VN') : '—'}
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-4 py-3 text-right whitespace-nowrap">
                         <div className="flex items-center justify-end gap-1.5">
                           {/* Reset Password */}
                           <button
+                            type="button"
                             title="Gửi email đặt lại mật khẩu"
                             onClick={() => handleSendResetEmail(u.email)}
-                            className="p-1.5 text-gray-400 hover:text-primary hover:bg-gray-100 rounded-lg transition-colors"
+                            className="p-1.5 text-gray-400 hover:text-primary hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
                           >
                             <Key className="w-4 h-4" />
                           </button>
@@ -587,9 +599,10 @@ export default function AdminUsersPage() {
                           {/* Lock / Unlock */}
                           {u.role !== 'SUPER_ADMIN' && (
                             <button
+                              type="button"
                               title={isLocked ? 'Mở khóa tài khoản' : 'Khóa tài khoản'}
                               onClick={() => handleToggleLock(u)}
-                              className={`p-1.5 rounded-lg transition-colors ${
+                              className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                                 isLocked
                                   ? 'text-emerald-600 hover:bg-emerald-50'
                                   : 'text-rose-500 hover:bg-rose-50'
@@ -625,16 +638,17 @@ export default function AdminUsersPage() {
 
       {/* Modal: Create Personnel User */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="bg-white w-full max-w-lg rounded-2xl p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overscroll-contain">
+          <div className="bg-white w-full max-w-lg rounded-2xl p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150 overscroll-contain">
             <div className="flex items-center justify-between border-b pb-3">
               <div className="flex items-center gap-2">
                 <Shield className="w-5 h-5 text-primary" />
                 <h3 className="font-bold text-gray-900 text-base">Tạo tài khoản nhân sự MediBook</h3>
               </div>
               <button
+                type="button"
                 onClick={() => setShowCreateModal(false)}
-                className="text-gray-400 hover:text-gray-600 text-lg font-bold"
+                className="text-gray-400 hover:text-gray-600 text-lg font-bold cursor-pointer"
               >
                 ✕
               </button>
@@ -789,8 +803,8 @@ export default function AdminUsersPage() {
 
       {/* Modal: Summary After Creation */}
       {createdSummary && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overscroll-contain">
+          <div className="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 overscroll-contain">
             <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
               <Check className="w-6 h-6" />
             </div>
@@ -832,8 +846,9 @@ export default function AdminUsersPage() {
                 Gửi thêm link đặt lại mật khẩu qua email
               </Button>
               <button
+                type="button"
                 onClick={() => setCreatedSummary(null)}
-                className="w-full py-2 text-center text-xs text-gray-500 hover:text-gray-700 font-semibold"
+                className="w-full py-2 text-center text-xs text-gray-500 hover:text-gray-700 font-semibold cursor-pointer"
               >
                 Đóng cửa sổ
               </button>

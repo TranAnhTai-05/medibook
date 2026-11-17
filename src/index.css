@@ -16,6 +16,8 @@
 @layer base {
   html {
     scroll-padding-top: 80px;
+    scrollbar-gutter: stable;
+    overflow-anchor: none;
   }
   body {
     font-family: 'Be Vietnam Pro', system-ui, sans-serif;
@@ -23,7 +25,19 @@
     color: #1F2937;
     margin: 0;
     padding: 0;
+    overflow-anchor: none;
   }
+  *, *::before, *::after {
+    overflow-anchor: none;
+  }
+}
+
+/* Global scroll stability & prevent layout shift / anchoring jumps */
+html, body {
+  overflow-anchor: none !important;
+}
+* {
+  overflow-anchor: none !important;
 }
 
 /* Custom scrollbars for date strips and horizontal carousels */
