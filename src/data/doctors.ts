@@ -17,6 +17,8 @@ export const INITIAL_DOCTORS: Doctor[] = [
   {
     id: 'bs-nguyen-van-an',
     slug: 'pgs-ts-bs-nguyen-van-an',
+    email: 'bacsi@demo.vn',
+    accountPassword: 'Doctor@123',
     title: 'PGS. TS. BS',
     fullName: 'Nguyễn Văn An',
     gender: 'NAM',
@@ -59,6 +61,8 @@ export const INITIAL_DOCTORS: Doctor[] = [
   {
     id: 'bs-tran-thi-mai-huong',
     slug: 'ts-bs-tran-thi-mai-huong',
+    email: 'bs.maihuong@medibook.vn',
+    accountPassword: 'Doctor@123',
     title: 'TS. BS',
     fullName: 'Trần Thị Mai Hương',
     gender: 'NU',
@@ -98,6 +102,8 @@ export const INITIAL_DOCTORS: Doctor[] = [
   {
     id: 'bs-le-hoang-minh',
     slug: 'bs-ckii-le-hoang-minh',
+    email: 'bs.hoangminh@medibook.vn',
+    accountPassword: 'Doctor@123',
     title: 'BS. CKII',
     fullName: 'Lê Hoàng Minh',
     gender: 'NAM',
@@ -135,6 +141,8 @@ export const INITIAL_DOCTORS: Doctor[] = [
   {
     id: 'bs-pham-thi-ngoc-anh',
     slug: 'ths-bs-pham-thi-ngoc-anh',
+    email: 'bs.ngocanh@medibook.vn',
+    accountPassword: 'Doctor@123',
     title: 'ThS. BS',
     fullName: 'Phạm Thị Ngọc Ánh',
     gender: 'NU',
@@ -171,6 +179,8 @@ export const INITIAL_DOCTORS: Doctor[] = [
   {
     id: 'bs-vo-quoc-tuan',
     slug: 'pgs-ts-bs-vo-quoc-tuan',
+    email: 'bs.quoctuan@medibook.vn',
+    accountPassword: 'Doctor@123',
     title: 'PGS. TS. BS',
     fullName: 'Võ Quốc Tuấn',
     gender: 'NAM',
@@ -207,6 +217,8 @@ export const INITIAL_DOCTORS: Doctor[] = [
   {
     id: 'bs-vu-dinh-hai',
     slug: 'ts-bs-vu-dinh-hai',
+    email: 'bs.dinhhai@medibook.vn',
+    accountPassword: 'Doctor@123',
     title: 'TS. BS',
     fullName: 'Vũ Đình Hải',
     gender: 'NAM',
@@ -243,6 +255,8 @@ export const INITIAL_DOCTORS: Doctor[] = [
   {
     id: 'bs-dang-thu-thao',
     slug: 'bs-cki-dang-thu-thao',
+    email: 'bs.thuthao@medibook.vn',
+    accountPassword: 'Doctor@123',
     title: 'BS. CKI',
     fullName: 'Đặng Thu Thảo',
     gender: 'NU',
@@ -279,6 +293,8 @@ export const INITIAL_DOCTORS: Doctor[] = [
   {
     id: 'bs-ngo-duc-thang',
     slug: 'ts-bs-ngo-duc-thang',
+    email: 'bs.ducthang@medibook.vn',
+    accountPassword: 'Doctor@123',
     title: 'TS. BS',
     fullName: 'Ngô Đức Thắng',
     gender: 'NAM',

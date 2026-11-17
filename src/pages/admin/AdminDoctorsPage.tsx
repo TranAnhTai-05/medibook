@@ -1,14 +1,18 @@
 import { useState, useEffect } from 'react';
 import { doctorService, facilityService, specialtyService } from '../../services/api';
-import { Doctor, Facility, Specialty } from '../../types';
+import { Doctor, Facility, Specialty, User } from '../../types';
 import { Button } from '../../components/ui/Button';
 import { DoctorAvatar } from '../../components/ui/DoctorAvatar';
 import { DoctorAvatarUploader } from '../../components/admin/DoctorAvatarUploader';
 import { DOCTOR_PHOTOS_MALE } from '../../data/images';
 import {
-  Search, Plus, Edit2, Trash2, CheckCircle2, Star, X, Camera
+  Search, Plus, Edit2, Trash2, CheckCircle2, Star, X, Camera,
+  Eye, EyeOff, Copy, Check, Key, ShieldAlert, Mail, RefreshCw
 } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
+import { useAuth } from '../../context/AuthContext';
+import { getItem, setItem } from '../../services/storage';
+import { INITIAL_USERS } from '../../data/users';
 
 export default function AdminDoctorsPage() {
   const [doctors, setDoctors] = useState<Doctor[]>([]);
@@ -17,6 +21,12 @@ export default function AdminDoctorsPage() {
   const [loading, setLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { showToast } = useToast();
+  const { user: currentUser } = useAuth();
+  const isAdmin = currentUser?.role === 'SUPER_ADMIN' || !currentUser;
+
+  // Account visibility & copy state
+  const [showPasswords, setShowPasswords] = useState<Record<string, boolean>>({});
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   // Search & Filter
   const [search, setSearch] = useState('');
@@ -35,6 +45,8 @@ export default function AdminDoctorsPage() {
   const [formData, setFormData] = useState({
     title: 'ThS. BS' as Doctor['title'],
     fullName: '',
+    email: '',
+    accountPassword: '',
     avatar: DOCTOR_PHOTOS_MALE[0],
     specialtyId: '',
     facilityId: '',
@@ -44,6 +56,76 @@ export default function AdminDoctorsPage() {
     experienceYears: 10,
     intro: '',
   });
+
+  const generateRandomPassword = () => {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';
+    let res = 'Dr@';
+    for (let i = 0; i < 6; i++) {
+      res += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return res;
+  };
+
+  const toggleShowPassword = (id: string) => {
+    setShowPasswords(prev => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const copyToClipboard = (text: string, id: string, label: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedId(id);
+    showToast('success', `Đã sao chép ${label}!`);
+    setTimeout(() => setCopiedId(null), 2000);
+  };
+
+  const syncDoctorUser = (
+    doctorId: string,
+    fullName: string,
+    title: string,
+    email: string,
+    password: string,
+    facilityId: string,
+    avatar: string
+  ) => {
+    try {
+      const localUsers = getItem<User[]>('USERS', INITIAL_USERS);
+      const emailLower = email.trim().toLowerCase();
+      const existingUserIdx = localUsers.findIndex(
+        u => u.doctorId === doctorId || u.email.toLowerCase() === emailLower
+      );
+
+      if (existingUserIdx >= 0) {
+        localUsers[existingUserIdx] = {
+          ...localUsers[existingUserIdx],
+          name: `${title} ${fullName}`,
+          email: emailLower,
+          role: 'DOCTOR',
+          doctorId: doctorId,
+          facilityId: facilityId || localUsers[existingUserIdx].facilityId,
+          password: password,
+          tempPassword: password,
+        };
+        setItem('USERS', [...localUsers]);
+      } else {
+        const newUser: User = {
+          id: `user-doc-${Date.now()}`,
+          email: emailLower,
+          name: `${title} ${fullName}`,
+          phone: '',
+          role: 'DOCTOR',
+          doctorId: doctorId,
+          facilityId: facilityId,
+          avatar: avatar || '',
+          status: 'active',
+          password: password,
+          tempPassword: password,
+          createdAt: new Date().toISOString()
+        };
+        setItem('USERS', [newUser, ...localUsers]);
+      }
+    } catch (e) {
+      console.warn('Error syncing doctor user record:', e);
+    }
+  };
 
   const loadData = async () => {
     setLoading(true);
@@ -86,6 +168,8 @@ export default function AdminDoctorsPage() {
     setFormData({
       title: 'ThS. BS',
       fullName: '',
+      email: '',
+      accountPassword: generateRandomPassword(),
       avatar: DOCTOR_PHOTOS_MALE[0],
       specialtyId: specialties[0]?.id || 'tim-mach',
       facilityId: facilities[0]?.id || 'bv-medicare-saigon',
@@ -103,6 +187,8 @@ export default function AdminDoctorsPage() {
     setFormData({
       title: doc.title,
       fullName: doc.fullName,
+      email: doc.email || '',
+      accountPassword: doc.accountPassword || 'Doctor@123',
       avatar: doc.avatar || '',
       specialtyId: doc.specialtyIds?.[0] || '',
       facilityId: doc.facilityId || '',
@@ -122,6 +208,12 @@ export default function AdminDoctorsPage() {
       return;
     }
 
+    const normalizedName = formData.fullName.toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]/g, '');
+    const doctorEmail = formData.email.trim() || `bs.${normalizedName || 'bacsi'}@medibook.vn`;
+    const doctorPassword = formData.accountPassword.trim() || 'Doctor@123';
+
     try {
       setIsSubmitting(true);
       if (editingDoctor) {
@@ -129,6 +221,8 @@ export default function AdminDoctorsPage() {
           title: formData.title,
           fullName: formData.fullName,
           avatar: formData.avatar,
+          email: doctorEmail,
+          accountPassword: doctorPassword,
           price: Number(formData.price),
           experienceYears: Number(formData.experienceYears),
           workplace: formData.workplace,
@@ -137,7 +231,8 @@ export default function AdminDoctorsPage() {
         });
         if (updated) {
           setDoctors(prev => prev.map(d => d.id === updated.id ? updated : d));
-          showToast('success', `Đã cập nhật thông tin bác sĩ ${formData.fullName}`);
+          syncDoctorUser(editingDoctor.id, formData.fullName, formData.title, doctorEmail, doctorPassword, formData.facilityId, formData.avatar);
+          showToast('success', `Đã cập nhật thông tin và tài khoản bác sĩ ${formData.fullName}`);
         }
       } else {
         const created = await doctorService.create({
@@ -146,6 +241,8 @@ export default function AdminDoctorsPage() {
           slug: formData.fullName.toLowerCase().replace(/\s+/g, '-'),
           avatar: formData.avatar || DOCTOR_PHOTOS_MALE[0],
           gender: 'NAM',
+          email: doctorEmail,
+          accountPassword: doctorPassword,
           specialtyIds: [formData.specialtyId || 'tim-mach'],
           facilityId: formData.facilityId || 'bv-medicare-saigon',
           workplace: formData.workplace,
@@ -168,7 +265,8 @@ export default function AdminDoctorsPage() {
           awards: []
         });
         setDoctors(prev => [created, ...prev]);
-        showToast('success', `Đã thêm mới bác sĩ ${formData.fullName}`);
+        syncDoctorUser(created.id, formData.fullName, formData.title, doctorEmail, doctorPassword, formData.facilityId, formData.avatar);
+        showToast('success', `Đã tạo bác sĩ và tài khoản đăng nhập cho ${formData.fullName}`);
       }
       setIsModalOpen(false);
     } catch (err: any) {
@@ -270,6 +368,7 @@ export default function AdminDoctorsPage() {
             <thead>
               <tr className="bg-gray-50 border-b border-gray-100 text-gray-500 font-semibold">
                 <th className="px-4 py-3">Bác sĩ</th>
+                <th className="px-4 py-3">Tài khoản & Mật khẩu (Admin)</th>
                 <th className="px-4 py-3">Chuyên khoa</th>
                 <th className="px-4 py-3">Nơi công tác</th>
                 <th className="px-4 py-3">Giá khám</th>
@@ -281,11 +380,11 @@ export default function AdminDoctorsPage() {
             <tbody className="divide-y divide-gray-100">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="text-center py-10 text-gray-400">Đang tải danh sách bác sĩ...</td>
+                  <td colSpan={8} className="text-center py-10 text-gray-400">Đang tải danh sách bác sĩ...</td>
                 </tr>
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="text-center py-10 text-gray-400">Không tìm thấy bác sĩ nào</td>
+                  <td colSpan={8} className="text-center py-10 text-gray-400">Không tìm thấy bác sĩ nào</td>
                 </tr>
               ) : (
                 filtered.map((doc) => {
@@ -306,6 +405,66 @@ export default function AdminDoctorsPage() {
                             <div className="text-[11px] text-gray-400">{doc.experienceYears} năm kinh nghiệm</div>
                           </div>
                         </div>
+                      </td>
+                      {/* Cột Tài khoản & Mật khẩu Bác sĩ (Chỉ Admin xem và quản lý) */}
+                      <td className="px-4 py-3.5">
+                        {isAdmin ? (
+                          <div className="space-y-1.5 min-w-[190px]">
+                            {/* Email */}
+                            <div className="flex items-center gap-1.5 text-xs text-slate-700">
+                              <Mail className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                              <span className="font-mono text-[11px] font-medium text-slate-800 truncate max-w-[130px]">
+                                {doc.email || 'Chưa có email'}
+                              </span>
+                              {doc.email && (
+                                <button
+                                  type="button"
+                                  onClick={() => copyToClipboard(doc.email!, `${doc.id}-email`, 'email bác sĩ')}
+                                  className="text-slate-400 hover:text-blue-600 p-0.5 rounded transition-colors"
+                                  title="Sao chép email"
+                                >
+                                  {copiedId === `${doc.id}-email` ? (
+                                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                                  ) : (
+                                    <Copy className="w-3.5 h-3.5" />
+                                  )}
+                                </button>
+                              )}
+                            </div>
+
+                            {/* Password */}
+                            <div className="flex items-center gap-1.5 text-xs">
+                              <Key className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                              <span className="font-mono text-[11px] font-semibold text-slate-800 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded select-all">
+                                {showPasswords[doc.id] ? (doc.accountPassword || 'Doctor@123') : '••••••••'}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => toggleShowPassword(doc.id)}
+                                className="text-slate-400 hover:text-slate-700 p-0.5 rounded transition-colors"
+                                title={showPasswords[doc.id] ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                              >
+                                {showPasswords[doc.id] ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => copyToClipboard(doc.accountPassword || 'Doctor@123', `${doc.id}-pass`, 'mật khẩu bác sĩ')}
+                                className="text-slate-400 hover:text-emerald-600 p-0.5 rounded transition-colors"
+                                title="Sao chép mật khẩu"
+                              >
+                                {copiedId === `${doc.id}-pass` ? (
+                                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                                ) : (
+                                  <Copy className="w-3.5 h-3.5" />
+                                )}
+                              </button>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="inline-flex items-center gap-1 text-[11px] text-amber-600 bg-amber-50 px-2 py-0.5 rounded">
+                            <ShieldAlert className="w-3.5 h-3.5" /> Chỉ Admin
+                          </div>
+                        )}
                       </td>
                       <td className="px-4 py-3.5">
                         <div className="flex flex-wrap gap-1">
@@ -476,6 +635,59 @@ export default function AdminDoctorsPage() {
                   />
                 </div>
               </div>
+
+              {/* KHỐI TÀI KHOẢN & MẬT KHẨU BÁC SĨ (CHỈ ADMIN QUẢN LÝ) */}
+              {isAdmin && (
+                <div className="p-3.5 bg-blue-50/70 border border-blue-200 rounded-xl space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-blue-900 text-xs flex items-center gap-1.5">
+                      <Key className="w-3.5 h-3.5 text-blue-600" />
+                      Tài khoản & Mật khẩu đăng nhập (Chỉ Admin)
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setFormData(prev => ({ ...prev, accountPassword: generateRandomPassword() }))}
+                      className="text-[11px] font-semibold text-blue-700 hover:text-blue-800 flex items-center gap-1 transition-colors"
+                    >
+                      <RefreshCw className="w-3 h-3" /> Tạo pass ngẫu nhiên
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="font-semibold text-gray-700 block mb-1">
+                        Email đăng nhập bác sĩ
+                      </label>
+                      <input
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="bs.nguyenvanan@medibook.vn"
+                        className="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-xs font-mono"
+                      />
+                      <span className="text-[10px] text-gray-400 mt-0.5 block">
+                        Để trống sẽ tự sinh theo tên bác sĩ
+                      </span>
+                    </div>
+
+                    <div>
+                      <label className="font-semibold text-gray-700 block mb-1">
+                        Mật khẩu tài khoản
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.accountPassword}
+                        onChange={(e) => setFormData({ ...formData, accountPassword: e.target.value })}
+                        placeholder="Doctor@123"
+                        className="w-full px-3 py-2 bg-white border border-blue-300 rounded-lg text-xs font-mono font-bold text-blue-900"
+                      />
+                      <span className="text-[10px] text-gray-400 mt-0.5 block">
+                        Bác sĩ có thể đổi sau khi đăng nhập
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <div className="grid grid-cols-2 gap-3">
                 <div>

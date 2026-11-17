@@ -14,6 +14,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { Doctor, Facility, User, UserRole } from '../../types';
 import { INITIAL_USERS } from '../../data/users';
+import { INITIAL_DOCTORS } from '../../data/doctors';
 import { getItem, setItem } from '../../services/storage';
 import { doctorService, facilityService, logAudit } from '../../services/api';
 import { Button } from '../../components/ui/Button';
@@ -31,18 +32,37 @@ import {
   Building,
   Stethoscope,
   Mail,
-  RefreshCw
+  RefreshCw,
+  Eye,
+  EyeOff,
+  ShieldAlert
 } from 'lucide-react';
 
 export default function AdminUsersPage() {
   const { user: currentAdmin, resetPassword } = useAuth();
   const sendResetPassword = resetPassword;
   const { showToast } = useToast();
+  const isAdmin = currentAdmin?.role === 'SUPER_ADMIN' || !currentAdmin;
 
   const [users, setUsers] = useState<any[]>([]);
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [loading, setLoading] = useState(true);
+
+  // Password visibility & copy
+  const [showPasswords, setShowPasswords] = useState<Record<string, boolean>>({});
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const toggleShowPassword = (id: string) => {
+    setShowPasswords(prev => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const copyToClipboard = (text: string, id: string, label: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedId(id);
+    showToast(`Đã sao chép ${label}!`, 'success');
+    setTimeout(() => setCopiedId(null), 2000);
+  };
 
   // Filters & Pagination
   const [searchTerm, setSearchTerm] = useState('');
@@ -157,11 +177,25 @@ export default function AdminUsersPage() {
           role: createForm.role,
           status: 'active',
           avatar: '',
+          password: createForm.tempPassword,
+          tempPassword: createForm.tempPassword,
           ...(createForm.role === 'DOCTOR' ? { doctorId: createForm.doctorId } : {}),
           ...(createForm.role === 'FACILITY_ADMIN' ? { facilityId: createForm.facilityId } : {}),
           createdAt: new Date().toISOString()
         };
         setItem('USERS', [newLocalUser, ...localUsers]);
+
+        // Nếu là bác sĩ, cập nhật thông tin tài khoản và mật khẩu vào hồ sơ bác sĩ
+        if (createForm.role === 'DOCTOR' && createForm.doctorId) {
+          const localDoctors = getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
+          const updatedDocs = localDoctors.map(d => d.id === createForm.doctorId ? {
+            ...d,
+            email: emailLower,
+            accountPassword: createForm.tempPassword,
+            userId: newLocalUser.id
+          } : d);
+          setItem('DOCTORS', updatedDocs);
+        }
         setShowCreateModal(false);
         setCreatedSummary({
           email: emailLower,
@@ -193,16 +227,20 @@ export default function AdminUsersPage() {
         avatar: '',
         doctorId: createForm.role === 'DOCTOR' ? createForm.doctorId : null,
         facilityId: createForm.role === 'FACILITY_ADMIN' ? createForm.facilityId : null,
+        password: createForm.tempPassword,
+        tempPassword: createForm.tempPassword,
         mustChangePassword: true,
         createdAt: new Date().toISOString()
       };
 
       await setDoc(doc(db, 'users', newUid), newUserDoc);
 
-      // 3. If doctor, update doctor profile with this user id
+      // 3. If doctor, update doctor profile with this user id and account credentials
       if (createForm.role === 'DOCTOR' && createForm.doctorId) {
         await updateDoc(doc(db, 'doctors', createForm.doctorId), {
-          userId: newUid
+          userId: newUid,
+          email: createForm.email.trim().toLowerCase(),
+          accountPassword: createForm.tempPassword
         });
       }
 
@@ -416,6 +454,7 @@ export default function AdminUsersPage() {
               <tr>
                 <th className="px-4 py-3">Người dùng</th>
                 <th className="px-4 py-3">Liên hệ</th>
+                <th className="px-4 py-3">Mật khẩu (Admin)</th>
                 <th className="px-4 py-3">Vai trò</th>
                 <th className="px-4 py-3">Liên kết thực thể</th>
                 <th className="px-4 py-3">Trạng thái</th>
@@ -426,13 +465,13 @@ export default function AdminUsersPage() {
             <tbody className="divide-y divide-gray-100">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-12 text-center text-gray-400">
+                  <td colSpan={8} className="px-4 py-12 text-center text-gray-400">
                     Đang nạp danh sách tài khoản...
                   </td>
                 </tr>
               ) : filteredUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-12 text-center text-gray-400">
+                  <td colSpan={8} className="px-4 py-12 text-center text-gray-400">
                     Không tìm thấy tài khoản phù hợp với bộ lọc.
                   </td>
                 </tr>
@@ -460,6 +499,49 @@ export default function AdminUsersPage() {
                       <td className="px-4 py-3">
                         <div className="text-gray-900">{u.email}</div>
                         <div className="text-[11px] text-gray-400">{u.phone || 'Chưa cập nhật SĐT'}</div>
+                      </td>
+                      {/* Mật khẩu (Chỉ Admin xem và quản lý) */}
+                      <td className="px-4 py-3">
+                        {isAdmin ? (
+                          (() => {
+                            const pass = u.password || u.tempPassword || linkedDoctor?.accountPassword || (u.role === 'DOCTOR' ? 'Doctor@123' : null);
+                            if (!pass) return <span className="text-gray-400 text-[11px]">—</span>;
+                            const isShown = showPasswords[u.id];
+
+                            return (
+                              <div className="flex items-center gap-1.5">
+                                <Key className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                                <span className="font-mono text-[11px] font-semibold text-slate-800 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded select-all">
+                                  {isShown ? pass : '••••••••'}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => toggleShowPassword(u.id)}
+                                  className="text-slate-400 hover:text-slate-700 p-0.5 rounded transition-colors"
+                                  title={isShown ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                                >
+                                  {isShown ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => copyToClipboard(pass, `${u.id}-pass`, 'mật khẩu')}
+                                  className="text-slate-400 hover:text-emerald-600 p-0.5 rounded transition-colors"
+                                  title="Sao chép mật khẩu"
+                                >
+                                  {copiedId === `${u.id}-pass` ? (
+                                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                                  ) : (
+                                    <Copy className="w-3.5 h-3.5" />
+                                  )}
+                                </button>
+                              </div>
+                            );
+                          })()
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-[10px] text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">
+                            <ShieldAlert className="w-3 h-3" /> Chỉ Admin
+                          </span>
+                        )}
                       </td>
                       <td className="px-4 py-3">{getRoleBadge(u.role)}</td>
                       <td className="px-4 py-3">

@@ -9,6 +9,8 @@ const DEMO_USERS: User[] = [
     role: 'PATIENT',
     avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
     status: 'active',
+    password: 'Patient@123',
+    tempPassword: 'Patient@123',
     createdAt: '2026-01-10T08:00:00Z'
   },
   {
@@ -21,7 +23,107 @@ const DEMO_USERS: User[] = [
     doctorId: 'bs-nguyen-van-an',
     facilityId: 'bv-medicare-saigon',
     status: 'active',
+    password: 'Doctor@123',
+    tempPassword: 'Doctor@123',
     createdAt: '2026-01-05T08:00:00Z'
+  },
+  {
+    id: 'user-doc-maihuong',
+    email: 'bs.maihuong@medibook.vn',
+    name: 'TS. BS Trần Thị Mai Hương',
+    phone: '0981112233',
+    role: 'DOCTOR',
+    avatar: 'https://images.unsplash.com/photo-1594824813637-881b7e4368dd?w=150&auto=format&fit=crop&q=80',
+    doctorId: 'bs-tran-thi-mai-huong',
+    facilityId: 'bv-medicare-saigon',
+    status: 'active',
+    password: 'Doctor@123',
+    tempPassword: 'Doctor@123',
+    createdAt: '2026-01-06T08:00:00Z'
+  },
+  {
+    id: 'user-doc-hoangminh',
+    email: 'bs.hoangminh@medibook.vn',
+    name: 'BS. CKII Lê Hoàng Minh',
+    phone: '0982223344',
+    role: 'DOCTOR',
+    avatar: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=150&auto=format&fit=crop&q=80',
+    doctorId: 'bs-le-hoang-minh',
+    facilityId: 'bv-minh-tam',
+    status: 'active',
+    password: 'Doctor@123',
+    tempPassword: 'Doctor@123',
+    createdAt: '2026-01-07T08:00:00Z'
+  },
+  {
+    id: 'user-doc-ngocanh',
+    email: 'bs.ngocanh@medibook.vn',
+    name: 'ThS. BS Phạm Thị Ngọc Ánh',
+    phone: '0983334455',
+    role: 'DOCTOR',
+    avatar: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=150&auto=format&fit=crop&q=80',
+    doctorId: 'bs-pham-thi-ngoc-anh',
+    facilityId: 'bv-medicare-saigon',
+    status: 'active',
+    password: 'Doctor@123',
+    tempPassword: 'Doctor@123',
+    createdAt: '2026-01-08T08:00:00Z'
+  },
+  {
+    id: 'user-doc-quoctuan',
+    email: 'bs.quoctuan@medibook.vn',
+    name: 'PGS. TS. BS Võ Quốc Tuấn',
+    phone: '0984445566',
+    role: 'DOCTOR',
+    avatar: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=150&auto=format&fit=crop&q=80',
+    doctorId: 'bs-vo-quoc-tuan',
+    facilityId: 'bv-minh-tam',
+    status: 'active',
+    password: 'Doctor@123',
+    tempPassword: 'Doctor@123',
+    createdAt: '2026-01-09T08:00:00Z'
+  },
+  {
+    id: 'user-doc-dinhhai',
+    email: 'bs.dinhhai@medibook.vn',
+    name: 'TS. BS Vũ Đình Hải',
+    phone: '0985556677',
+    role: 'DOCTOR',
+    avatar: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=150&auto=format&fit=crop&q=80',
+    doctorId: 'bs-vu-dinh-hai',
+    facilityId: 'pk-co-xuong-khop-drknee',
+    status: 'active',
+    password: 'Doctor@123',
+    tempPassword: 'Doctor@123',
+    createdAt: '2026-01-10T08:00:00Z'
+  },
+  {
+    id: 'user-doc-thuthao',
+    email: 'bs.thuthao@medibook.vn',
+    name: 'BS. CKI Đặng Thu Thảo',
+    phone: '0986667788',
+    role: 'DOCTOR',
+    avatar: 'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=150&auto=format&fit=crop&q=80',
+    doctorId: 'bs-dang-thu-thao',
+    facilityId: 'pk-tai-mui-hong-achau',
+    status: 'active',
+    password: 'Doctor@123',
+    tempPassword: 'Doctor@123',
+    createdAt: '2026-01-11T08:00:00Z'
+  },
+  {
+    id: 'user-doc-ducthang',
+    email: 'bs.ducthang@medibook.vn',
+    name: 'TS. BS Ngô Đức Thắng',
+    phone: '0987778899',
+    role: 'DOCTOR',
+    avatar: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=150&auto=format&fit=crop&q=80',
+    doctorId: 'bs-ngo-duc-thang',
+    facilityId: 'bv-bach-khoa',
+    status: 'active',
+    password: 'Doctor@123',
+    tempPassword: 'Doctor@123',
+    createdAt: '2026-01-12T08:00:00Z'
   },
   {
     id: 'user-facility-demo',
@@ -32,6 +134,8 @@ const DEMO_USERS: User[] = [
     avatar: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=150&auto=format&fit=crop&q=80',
     facilityId: 'bv-medicare-saigon',
     status: 'active',
+    password: 'Coso@123',
+    tempPassword: 'Coso@123',
     createdAt: '2026-01-02T08:00:00Z'
   },
   {
@@ -42,6 +146,8 @@ const DEMO_USERS: User[] = [
     role: 'EDITOR',
     avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
     status: 'active',
+    password: 'Editor@123',
+    tempPassword: 'Editor@123',
     createdAt: '2026-01-08T08:00:00Z'
   },
   {
@@ -52,6 +158,8 @@ const DEMO_USERS: User[] = [
     role: 'SUPER_ADMIN',
     avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
     status: 'active',
+    password: 'Admin@123',
+    tempPassword: 'Admin@123',
     createdAt: '2025-12-01T08:00:00Z'
   }
 ];
