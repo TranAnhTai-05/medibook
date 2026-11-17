@@ -13,17 +13,19 @@ import {
   MessageCircle
 } from 'lucide-react';
 import { Facility, Doctor } from '../types';
-import { FacilityService, DoctorService } from '../services/api';
+import { FacilityService, DoctorService, FavoriteService } from '../services/api';
 import { ImageWithFallback } from '../components/ui/ImageWithFallback';
 import { DoctorAvatar } from '../components/ui/DoctorAvatar';
 import { Button } from '../components/ui/Button';
 import { Modal } from '../components/ui/Modal';
+import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { ROUTES } from '../lib/routes';
 
 export const FacilityDetailPage: React.FC = () => {
   const { loai = 'benh-vien', slug } = useParams<{ loai: string; slug: string }>();
   const navigate = useNavigate();
+  const { user, isAuthenticated } = useAuth();
   const { showToast } = useToast();
 
   const [facility, setFacility] = useState<Facility | null>(null);
@@ -58,6 +60,16 @@ export const FacilityDetailPage: React.FC = () => {
     window.addEventListener('medibook:storage_updated', handleStorageUpdate);
     return () => window.removeEventListener('medibook:storage_updated', handleStorageUpdate);
   }, [slug]);
+
+  useEffect(() => {
+    if (facility && user?.id) {
+      FavoriteService.getFavorites(user.id).then(({ facilityIds }) => {
+        setIsLiked(facilityIds.includes(facility.id));
+      });
+    } else {
+      setIsLiked(false);
+    }
+  }, [facility?.id, user?.id]);
 
   if (isLoading) {
     return (
@@ -187,9 +199,14 @@ export const FacilityDetailPage: React.FC = () => {
               </a>
 
               <button
-                onClick={() => {
-                  setIsLiked(!isLiked);
-                  showToast(isLiked ? 'Đã bỏ yêu thích cơ sở' : 'Đã lưu cơ sở y tế vào mục yêu thích', 'info');
+                onClick={async () => {
+                  if (!isAuthenticated || !user?.id) {
+                    showToast('Vui lòng đăng nhập để lưu cơ sở y tế yêu thích', 'warning');
+                    return;
+                  }
+                  const added = await FavoriteService.toggleFavorite(user.id, 'FACILITY', facility.id);
+                  setIsLiked(added);
+                  showToast(added ? 'Đã lưu cơ sở y tế vào mục yêu thích' : 'Đã bỏ yêu thích cơ sở', 'info');
                 }}
                 className={`p-2.5 rounded-full border cursor-pointer ${
                   isLiked ? 'bg-rose-50 border-rose-200 text-rose-600' : 'bg-white border-slate-200 text-slate-400'

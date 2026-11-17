@@ -26,34 +26,68 @@ export default function AdminSpecialtiesPage() {
     load();
   }, []);
 
-  const moveUp = (index: number) => {
-    if (index === 0) return;
+  // Khóa cuộn trang nền khi mở modal để chống giật trang
+  useEffect(() => {
+    if (editingSpecialty) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [editingSpecialty]);
+
+  const moveUp = async (id: string) => {
+    const index = specialties.findIndex(s => s.id === id);
+    if (index <= 0) return;
     const items = [...specialties];
     const temp = items[index];
     items[index] = items[index - 1];
     items[index - 1] = temp;
-    setSpecialties(items);
-    showToast('success', 'Đã đổi thứ tự hiển thị chuyên khoa');
+    const reordered = items.map((s, idx) => ({ ...s, order: idx + 1 }));
+    setSpecialties(reordered);
+    try {
+      await Promise.all([
+        specialtyService.update(reordered[index - 1].id, { order: reordered[index - 1].order }),
+        specialtyService.update(reordered[index].id, { order: reordered[index].order })
+      ]);
+      showToast('success', 'Đã đổi thứ tự hiển thị chuyên khoa');
+    } catch {
+      showToast('error', 'Không thể lưu thứ tự chuyên khoa');
+    }
   };
 
-  const moveDown = (index: number) => {
-    if (index === specialties.length - 1) return;
+  const moveDown = async (id: string) => {
+    const index = specialties.findIndex(s => s.id === id);
+    if (index < 0 || index >= specialties.length - 1) return;
     const items = [...specialties];
     const temp = items[index];
     items[index] = items[index + 1];
     items[index + 1] = temp;
-    setSpecialties(items);
-    showToast('success', 'Đã đổi thứ tự hiển thị chuyên khoa');
+    const reordered = items.map((s, idx) => ({ ...s, order: idx + 1 }));
+    setSpecialties(reordered);
+    try {
+      await Promise.all([
+        specialtyService.update(reordered[index].id, { order: reordered[index].order }),
+        specialtyService.update(reordered[index + 1].id, { order: reordered[index + 1].order })
+      ]);
+      showToast('success', 'Đã đổi thứ tự hiển thị chuyên khoa');
+    } catch {
+      showToast('error', 'Không thể lưu thứ tự chuyên khoa');
+    }
   };
 
-  const toggleHome = (id: string) => {
-    setSpecialties(prev => prev.map(s => {
-      if (s.id === id) {
-        return { ...s, showHome: !s.showHome };
-      }
-      return s;
-    }));
-    showToast('success', 'Đã cập nhật trạng thái hiển thị chuyên khoa');
+  const toggleHome = async (id: string) => {
+    const target = specialties.find(s => s.id === id);
+    if (!target) return;
+    const nextShowHome = !target.showHome;
+    setSpecialties(prev => prev.map(s => s.id === id ? { ...s, showHome: nextShowHome } : s));
+    try {
+      await specialtyService.update(id, { showHome: nextShowHome });
+      showToast('success', 'Đã cập nhật trạng thái hiển thị chuyên khoa');
+    } catch {
+      showToast('error', 'Không thể cập nhật trạng thái chuyên khoa');
+    }
   };
 
   const handleEdit = (sp: Specialty) => {
@@ -61,11 +95,16 @@ export default function AdminSpecialtiesPage() {
     setNameInput(sp.name);
   };
 
-  const handleSaveEdit = () => {
+  const handleSaveEdit = async () => {
     if (!editingSpecialty) return;
-    setSpecialties(prev => prev.map(s => s.id === editingSpecialty.id ? { ...s, name: nameInput } : s));
-    setEditingSpecialty(null);
-    showToast('success', 'Đã lưu tên chuyên khoa thành công');
+    try {
+      await specialtyService.update(editingSpecialty.id, { name: nameInput });
+      setSpecialties(prev => prev.map(s => s.id === editingSpecialty.id ? { ...s, name: nameInput } : s));
+      setEditingSpecialty(null);
+      showToast('success', 'Đã lưu tên chuyên khoa thành công');
+    } catch {
+      showToast('error', 'Không thể lưu tên chuyên khoa');
+    }
   };
 
   const filtered = specialties.filter(s => s.name.toLowerCase().includes(search.toLowerCase()));
@@ -146,16 +185,16 @@ export default function AdminSpecialtiesPage() {
                     </td>
                     <td className="px-4 py-3.5 text-center space-x-1">
                       <button
-                        onClick={() => moveUp(index)}
-                        disabled={index === 0}
+                        onClick={() => moveUp(item.id)}
+                        disabled={specialties.findIndex(s => s.id === item.id) === 0}
                         className="p-1 rounded text-gray-400 hover:text-gray-700 disabled:opacity-30"
                         title="Đẩy lên"
                       >
                         <ArrowUp className="w-4 h-4" />
                       </button>
                       <button
-                        onClick={() => moveDown(index)}
-                        disabled={index === specialties.length - 1}
+                        onClick={() => moveDown(item.id)}
+                        disabled={specialties.findIndex(s => s.id === item.id) === specialties.length - 1}
                         className="p-1 rounded text-gray-400 hover:text-gray-700 disabled:opacity-30"
                         title="Đẩy xuống"
                       >
@@ -180,12 +219,16 @@ export default function AdminSpecialtiesPage() {
 
       {/* Edit Specialty Modal */}
       {editingSpecialty && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overscroll-contain">
+          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl overscroll-contain animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
               <h3 className="font-bold text-gray-900 text-sm">Chỉnh sửa chuyên khoa</h3>
-              <button onClick={() => setEditingSpecialty(null)}>
-                <X className="w-4 h-4 text-gray-400" />
+              <button
+                type="button"
+                onClick={() => setEditingSpecialty(null)}
+                className="cursor-pointer p-1 text-gray-400 hover:text-gray-600"
+              >
+                <X className="w-4 h-4" />
               </button>
             </div>
 
@@ -202,8 +245,8 @@ export default function AdminSpecialtiesPage() {
             </div>
 
             <div className="mt-5 flex justify-end gap-2">
-              <Button variant="ghost" size="sm" onClick={() => setEditingSpecialty(null)}>Hủy</Button>
-              <Button size="sm" onClick={handleSaveEdit}>Lưu</Button>
+              <Button type="button" variant="ghost" size="sm" onClick={() => setEditingSpecialty(null)}>Hủy</Button>
+              <Button type="button" size="sm" onClick={handleSaveEdit}>Lưu</Button>
             </div>
           </div>
         </div>

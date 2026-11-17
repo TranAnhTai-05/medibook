@@ -7,8 +7,12 @@ export interface User {
   phone: string;
   role: UserRole;
   avatar: string;
+  status?: 'active' | 'locked';
   facilityId?: string; // If FACILITY_ADMIN
   doctorId?: string; // If DOCTOR
+  password?: string;
+  tempPassword?: string;
+  mustChangePassword?: boolean;
   createdAt: string;
 }
 
@@ -104,6 +108,10 @@ export interface Doctor {
   position: string;
   workplace: string;
   facilityId?: string;
+  userId?: string;
+  email?: string;
+  accountPassword?: string;
+  tempPassword?: string;
   clinicAddress: string;
   specialtyIds: string[];
   diseasesTreated: string[];

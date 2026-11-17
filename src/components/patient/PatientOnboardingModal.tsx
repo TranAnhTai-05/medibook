@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, User, Calendar, MapPin, Heart, ArrowRight, Check } from 'lucide-react';
 import { collection, getDocs, doc, setDoc } from 'firebase/firestore';
-import { db } from '../../lib/firebase';
+import { db, auth } from '../../lib/firebase';
 import { useAuth } from '../../context/AuthContext';
 import { PatientProfileService } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
@@ -41,8 +41,8 @@ export const PatientOnboardingModal: React.FC = () => {
   const [selectedSpecialties, setSelectedSpecialties] = useState<string[]>([]);
 
   useEffect(() => {
-    // Only check for logged-in PATIENT
-    if (!isAuthenticated || !user || user.role !== 'PATIENT') {
+    // Only check for logged-in Firebase PATIENT (demo mode already ships with sample profiles)
+    if (!isAuthenticated || !user || user.role !== 'PATIENT' || !auth.currentUser) {
       setIsOpen(false);
       return;
     }

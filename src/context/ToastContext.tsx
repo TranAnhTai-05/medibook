@@ -1,30 +1,34 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 
+type ToastType = 'success' | 'error' | 'info' | 'warning';
+
 interface Toast {
   id: string;
   message: string;
-  type: 'success' | 'error' | 'info';
+  type: ToastType;
 }
 
 interface ToastContextType {
-  showToast: (arg1: string, arg2?: 'success' | 'error' | 'info' | string) => void;
+  showToast: (arg1: string, arg2?: ToastType | string) => void;
 }
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
+const VALID_TOAST_TYPES: ToastType[] = ['success', 'error', 'info', 'warning'];
+
 export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [toasts, setToasts] = useState<Toast[]>([]);
 
-  const showToast = useCallback((arg1: string, arg2?: 'success' | 'error' | 'info' | string) => {
+  const showToast = useCallback((arg1: string, arg2?: ToastType | string) => {
     let message = arg1;
-    let type: 'success' | 'error' | 'info' = 'success';
+    let type: ToastType = 'success';
 
-    if (arg1 === 'success' || arg1 === 'error' || arg1 === 'info') {
-      type = arg1 as 'success' | 'error' | 'info';
+    if (VALID_TOAST_TYPES.includes(arg1 as ToastType)) {
+      type = arg1 as ToastType;
       message = arg2 || '';
-    } else if (arg2 === 'success' || arg2 === 'error' || arg2 === 'info') {
-      type = arg2 as 'success' | 'error' | 'info';
+    } else if (arg2 && VALID_TOAST_TYPES.includes(arg2 as ToastType)) {
+      type = arg2 as ToastType;
       message = arg1;
     }
 
@@ -53,18 +57,22 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 ? 'bg-white border-emerald-200 text-slate-800 shadow-emerald-500/10'
                 : toast.type === 'error'
                 ? 'bg-white border-rose-200 text-slate-800 shadow-rose-500/10'
+                : toast.type === 'warning'
+                ? 'bg-white border-amber-200 text-slate-800 shadow-amber-500/10'
                 : 'bg-white border-blue-200 text-slate-800 shadow-blue-500/10'
             }`}
           >
             <div className="flex items-center gap-2.5">
               {toast.type === 'success' && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
               {toast.type === 'error' && <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />}
+              {toast.type === 'warning' && <AlertCircle className="w-5 h-5 text-amber-500 shrink-0" />}
               {toast.type === 'info' && <Info className="w-5 h-5 text-blue-600 shrink-0" />}
               <span className="font-medium">{toast.message}</span>
             </div>
             <button
+              type="button"
               onClick={() => removeToast(toast.id)}
-              className="text-slate-400 hover:text-slate-600 p-1 rounded-md transition-colors"
+              className="text-slate-400 hover:text-slate-600 p-1 rounded-md transition-colors cursor-pointer"
               aria-label="Đóng"
             >
               <X className="w-4 h-4" />

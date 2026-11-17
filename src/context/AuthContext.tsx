@@ -441,21 +441,33 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const updateUserProfile = async (updates: Partial<User>) => {
-    if (!auth.currentUser) throw new Error('Chưa đăng nhập');
-    const userRef = doc(db, 'users', auth.currentUser.uid);
-    const allowedUpdates: any = {};
+    const allowedUpdates: Partial<User> = {};
     if (updates.name !== undefined) allowedUpdates.name = updates.name;
     if (updates.phone !== undefined) allowedUpdates.phone = updates.phone;
     if (updates.avatar !== undefined) allowedUpdates.avatar = updates.avatar;
 
-    await updateDoc(userRef, allowedUpdates);
+    if (!auth.currentUser) {
+      if (!user) throw new Error('Chưa đăng nhập');
+      const nextUser = { ...user, ...allowedUpdates };
+      setUser(nextUser);
+      localStorage.setItem('medibook_demo_user', JSON.stringify(nextUser));
+      return;
+    }
+
+    const userRef = doc(db, 'users', auth.currentUser.uid);
+    await updateDoc(userRef, allowedUpdates as Record<string, any>);
     if (user) {
       setUser({ ...user, ...allowedUpdates });
     }
   };
 
   const changePassword = async (newPass: string) => {
-    if (!auth.currentUser) return { success: false, message: 'Chưa đăng nhập' };
+    if (!auth.currentUser) {
+      if (user) {
+        return { success: false, message: 'Tài khoản demo không hỗ trợ đổi mật khẩu Firebase. Vui lòng đăng ký tài khoản thật.' };
+      }
+      return { success: false, message: 'Chưa đăng nhập' };
+    }
     try {
       await updatePassword(auth.currentUser, newPass);
       await updateDoc(doc(db, 'users', auth.currentUser.uid), {

@@ -14,18 +14,20 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import { Doctor, Review } from '../types';
-import { DoctorService, ReviewService } from '../services/api';
+import { DoctorService, ReviewService, FavoriteService } from '../services/api';
 import { ImageWithFallback } from '../components/ui/ImageWithFallback';
 import { DoctorAvatar } from '../components/ui/DoctorAvatar';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { DateStrip } from '../components/ui/DateStrip';
+import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { ROUTES } from '../lib/routes';
 
 export const DoctorDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  const { user, isAuthenticated } = useAuth();
   const { showToast } = useToast();
 
   const [doctor, setDoctor] = useState<Doctor | null>(null);
@@ -76,6 +78,16 @@ export const DoctorDetailPage: React.FC = () => {
       setSelectedSlot('');
     }
   }, [doctor, selectedDate]);
+
+  useEffect(() => {
+    if (doctor && user?.id) {
+      FavoriteService.getFavorites(user.id).then(({ doctorIds }) => {
+        setIsLiked(doctorIds.includes(doctor.id));
+      });
+    } else {
+      setIsLiked(false);
+    }
+  }, [doctor?.id, user?.id]);
 
   if (isLoading) {
     return (
@@ -172,9 +184,14 @@ export const DoctorDetailPage: React.FC = () => {
           {/* Top Right Action: Like & Share */}
           <div className="flex sm:flex-col gap-2 self-center sm:self-start">
             <button
-              onClick={() => {
-                setIsLiked(!isLiked);
-                showToast(isLiked ? 'Đã bỏ yêu thích bác sĩ' : 'Đã thêm bác sĩ vào mục yêu thích', 'info');
+              onClick={async () => {
+                if (!isAuthenticated || !user?.id) {
+                  showToast('Vui lòng đăng nhập để lưu bác sĩ yêu thích', 'warning');
+                  return;
+                }
+                const added = await FavoriteService.toggleFavorite(user.id, 'DOCTOR', doctor.id);
+                setIsLiked(added);
+                showToast(added ? 'Đã thêm bác sĩ vào mục yêu thích' : 'Đã bỏ yêu thích bác sĩ', 'info');
               }}
               className={`p-2.5 rounded-full border transition-colors cursor-pointer ${
                 isLiked

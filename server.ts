@@ -108,6 +108,11 @@ app.get('/api/sql/doctors', async (req: Request, res: Response) => {
 // SQL API: Doctor Detail
 app.get('/api/sql/doctors/:slug', async (req: Request, res: Response) => {
   try {
+    const { getSqlPool } = await import('./server/db/mssql.js');
+    const pool = await getSqlPool();
+    if (!pool) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
     const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
     const doctor = await SqlRepository.getDoctorBySlug(req.params.slug);
     if (!doctor) {
@@ -171,6 +176,9 @@ app.post('/api/sql/appointments', async (req: Request, res: Response) => {
   try {
     const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
     const created = await SqlRepository.createAppointment(req.body);
+    if (!created) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
     res.json({ success: true, data: created });
   } catch (err: any) {
     res.status(500).json({ error: 'SQL_ERROR', message: err?.message });

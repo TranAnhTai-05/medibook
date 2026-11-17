@@ -9,13 +9,17 @@ import {
   orderBy
 } from 'firebase/firestore';
 import { createUserWithEmailAndPassword, signOut } from 'firebase/auth';
-import { db, getSecondaryAuth } from '../../lib/firebase';
+import { db, auth, getSecondaryAuth } from '../../lib/firebase';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { Doctor, Facility, User, UserRole } from '../../types';
+import { INITIAL_USERS } from '../../data/users';
+import { INITIAL_DOCTORS } from '../../data/doctors';
+import { getItem, setItem } from '../../services/storage';
 import { doctorService, facilityService, logAudit } from '../../services/api';
 import { Button } from '../../components/ui/Button';
 import { Avatar } from '../../components/ui/Avatar';
+import { Pagination } from '../../components/ui/Pagination';
 import {
   UserPlus,
   Search,
@@ -28,23 +32,44 @@ import {
   Building,
   Stethoscope,
   Mail,
-  RefreshCw
+  RefreshCw,
+  Eye,
+  EyeOff,
+  ShieldAlert
 } from 'lucide-react';
 
 export default function AdminUsersPage() {
   const { user: currentAdmin, resetPassword } = useAuth();
   const sendResetPassword = resetPassword;
   const { showToast } = useToast();
+  const isAdmin = currentAdmin?.role === 'SUPER_ADMIN' || !currentAdmin;
 
   const [users, setUsers] = useState<any[]>([]);
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Filters
+  // Password visibility & copy
+  const [showPasswords, setShowPasswords] = useState<Record<string, boolean>>({});
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const toggleShowPassword = (id: string) => {
+    setShowPasswords(prev => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const copyToClipboard = (text: string, id: string, label: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedId(id);
+    showToast(`Đã sao chép ${label}!`, 'success');
+    setTimeout(() => setCopiedId(null), 2000);
+  };
+
+  // Filters & Pagination
   const [searchTerm, setSearchTerm] = useState('');
   const [roleFilter, setRoleFilter] = useState<string>('ALL');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 20;
 
   // Create User Modal
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -70,21 +95,36 @@ export default function AdminUsersPage() {
   const loadData = async () => {
     setLoading(true);
     try {
-      const [userSnap, docs, facs] = await Promise.all([
-        getDocs(query(collection(db, 'users'), orderBy('createdAt', 'desc'))),
+      const [docs, facs] = await Promise.all([
         doctorService.getAll(),
         facilityService.getAll()
       ]);
-
-      const loadedUsers = userSnap.docs.map((d) => ({
-        id: d.id,
-        ...d.data()
-      }));
-      setUsers(loadedUsers);
       setDoctors(docs);
       setFacilities(facs);
+
+      if (!auth.currentUser) {
+        const localUsers = getItem<User[]>('USERS', INITIAL_USERS).map((u) => ({
+          ...u,
+          status: u.status || 'active'
+        }));
+        setUsers(localUsers);
+        return;
+      }
+
+      const userSnap = await getDocs(query(collection(db, 'users'), orderBy('createdAt', 'desc')));
+      if (!userSnap.empty) {
+        setUsers(
+          userSnap.docs.map((d) => ({
+            id: d.id,
+            ...d.data()
+          }))
+        );
+      } else {
+        setUsers(getItem<User[]>('USERS', INITIAL_USERS));
+      }
     } catch (err) {
-      console.error('Error loading users:', err);
+      console.warn('Error loading users from Firestore, falling back to local catalog:', err);
+      setUsers(getItem<User[]>('USERS', INITIAL_USERS));
     } finally {
       setLoading(false);
     }
@@ -93,6 +133,17 @@ export default function AdminUsersPage() {
   useEffect(() => {
     loadData();
   }, []);
+
+  // Khóa cuộn trang nền khi mở bất kỳ modal nào để chống giật trang
+  useEffect(() => {
+    if (showCreateModal || createdSummary) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [showCreateModal, createdSummary]);
 
   const generateRandomPassword = () => {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';
@@ -122,6 +173,51 @@ export default function AdminUsersPage() {
 
     setIsSubmitting(true);
     try {
+      if (!auth.currentUser) {
+        const localUsers = getItem<User[]>('USERS', INITIAL_USERS);
+        const emailLower = createForm.email.trim().toLowerCase();
+        if (localUsers.some((u) => u.email.toLowerCase() === emailLower)) {
+          showToast('Email này đã tồn tại trong danh sách tài khoản.', 'error');
+          return;
+        }
+        const newLocalUser: User = {
+          id: `user-${Date.now()}`,
+          email: emailLower,
+          name: createForm.name.trim(),
+          phone: createForm.phone.trim(),
+          role: createForm.role,
+          status: 'active',
+          avatar: '',
+          password: createForm.tempPassword,
+          tempPassword: createForm.tempPassword,
+          ...(createForm.role === 'DOCTOR' ? { doctorId: createForm.doctorId } : {}),
+          ...(createForm.role === 'FACILITY_ADMIN' ? { facilityId: createForm.facilityId } : {}),
+          createdAt: new Date().toISOString()
+        };
+        setItem('USERS', [newLocalUser, ...localUsers]);
+
+        // Nếu là bác sĩ, cập nhật thông tin tài khoản và mật khẩu vào hồ sơ bác sĩ
+        if (createForm.role === 'DOCTOR' && createForm.doctorId) {
+          const localDoctors = getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
+          const updatedDocs = localDoctors.map(d => d.id === createForm.doctorId ? {
+            ...d,
+            email: emailLower,
+            accountPassword: createForm.tempPassword,
+            userId: newLocalUser.id
+          } : d);
+          setItem('DOCTORS', updatedDocs);
+        }
+        setShowCreateModal(false);
+        setCreatedSummary({
+          email: emailLower,
+          pass: createForm.tempPassword,
+          role: createForm.role
+        });
+        showToast('Tạo tài khoản nhân sự thành công!', 'success');
+        loadData();
+        return;
+      }
+
       // 1. Create account on secondary auth without logging out current super admin
       const secondaryAuth = getSecondaryAuth();
       const userCred = await createUserWithEmailAndPassword(
@@ -142,16 +238,20 @@ export default function AdminUsersPage() {
         avatar: '',
         doctorId: createForm.role === 'DOCTOR' ? createForm.doctorId : null,
         facilityId: createForm.role === 'FACILITY_ADMIN' ? createForm.facilityId : null,
+        password: createForm.tempPassword,
+        tempPassword: createForm.tempPassword,
         mustChangePassword: true,
         createdAt: new Date().toISOString()
       };
 
       await setDoc(doc(db, 'users', newUid), newUserDoc);
 
-      // 3. If doctor, update doctor profile with this user id
+      // 3. If doctor, update doctor profile with this user id and account credentials
       if (createForm.role === 'DOCTOR' && createForm.doctorId) {
         await updateDoc(doc(db, 'doctors', createForm.doctorId), {
-          userId: newUid
+          userId: newUid,
+          email: createForm.email.trim().toLowerCase(),
+          accountPassword: createForm.tempPassword
         });
       }
 
@@ -193,6 +293,19 @@ export default function AdminUsersPage() {
     if (!confirm(`Bạn có chắc muốn ${actionLabel} tài khoản ${targetUser.email}?`)) return;
 
     try {
+      if (!auth.currentUser) {
+        const localUsers = getItem<User[]>('USERS', INITIAL_USERS);
+        const updatedUsers = localUsers.map((u) =>
+          u.id === targetUser.id ? { ...u, status: newStatus as 'active' | 'locked' } : u
+        );
+        setItem('USERS', updatedUsers);
+        showToast(`Đã ${actionLabel.toLowerCase()} tài khoản thành công!`, 'success');
+        setUsers((prev) =>
+          prev.map((u) => (u.id === targetUser.id ? { ...u, status: newStatus } : u))
+        );
+        return;
+      }
+
       await updateDoc(doc(db, 'users', targetUser.id), {
         status: newStatus
       });
@@ -244,10 +357,14 @@ export default function AdminUsersPage() {
 
     const matchRole =
       roleFilter === 'ALL' || (u.role && u.role.toUpperCase() === roleFilter.toUpperCase());
-    const matchStatus = statusFilter === 'ALL' || u.status === statusFilter;
+    const matchStatus = statusFilter === 'ALL' || (u.status || 'active') === statusFilter;
 
     return matchSearch && matchRole && matchStatus;
   });
+
+  const totalPages = Math.max(1, Math.ceil(filteredUsers.length / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedUsers = filteredUsers.slice((safePage - 1) * pageSize, safePage * pageSize);
 
   const getRoleBadge = (role: string) => {
     const r = (role || 'PATIENT').toUpperCase();
@@ -300,7 +417,10 @@ export default function AdminUsersPage() {
             type="text"
             placeholder="Tìm theo tên, email, số điện thoại..."
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setCurrentPage(1);
+            }}
             className="w-full pl-9 pr-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary"
           />
         </div>
@@ -308,7 +428,10 @@ export default function AdminUsersPage() {
         <div className="flex items-center gap-2 w-full md:w-auto">
           <select
             value={roleFilter}
-            onChange={(e) => setRoleFilter(e.target.value)}
+            onChange={(e) => {
+              setRoleFilter(e.target.value);
+              setCurrentPage(1);
+            }}
             className="px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary bg-white"
           >
             <option value="ALL">Tất cả vai trò</option>
@@ -321,7 +444,10 @@ export default function AdminUsersPage() {
 
           <select
             value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
+            onChange={(e) => {
+              setStatusFilter(e.target.value);
+              setCurrentPage(1);
+            }}
             className="px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary bg-white"
           >
             <option value="ALL">Tất cả trạng thái</option>
@@ -335,32 +461,33 @@ export default function AdminUsersPage() {
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-gray-600">
-            <thead className="bg-gray-50 font-semibold text-gray-500 uppercase border-b border-gray-100">
+            <thead className="bg-gray-50 font-semibold text-gray-500 uppercase border-b border-gray-100 whitespace-nowrap">
               <tr>
                 <th className="px-4 py-3">Người dùng</th>
                 <th className="px-4 py-3">Liên hệ</th>
+                <th className="px-4 py-3 min-w-[200px]">Mật khẩu (Admin)</th>
                 <th className="px-4 py-3">Vai trò</th>
                 <th className="px-4 py-3">Liên kết thực thể</th>
                 <th className="px-4 py-3">Trạng thái</th>
                 <th className="px-4 py-3">Ngày tạo</th>
-                <th className="px-4 py-3 text-right">Thao tác</th>
+                <th className="px-4 py-3 text-right w-[110px]">Thao tác</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-12 text-center text-gray-400">
+                  <td colSpan={8} className="px-4 py-12 text-center text-gray-400">
                     Đang nạp danh sách tài khoản...
                   </td>
                 </tr>
               ) : filteredUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-12 text-center text-gray-400">
+                  <td colSpan={8} className="px-4 py-12 text-center text-gray-400">
                     Không tìm thấy tài khoản phù hợp với bộ lọc.
                   </td>
                 </tr>
               ) : (
-                filteredUsers.map((u) => {
+                paginatedUsers.map((u) => {
                   const linkedDoctor = u.doctorId ? doctors.find((d) => d.id === u.doctorId) : null;
                   const linkedFacility = u.facilityId ? facilities.find((f) => f.id === u.facilityId) : null;
                   const isLocked = u.status === 'locked';
@@ -384,7 +511,50 @@ export default function AdminUsersPage() {
                         <div className="text-gray-900">{u.email}</div>
                         <div className="text-[11px] text-gray-400">{u.phone || 'Chưa cập nhật SĐT'}</div>
                       </td>
-                      <td className="px-4 py-3">{getRoleBadge(u.role)}</td>
+                      {/* Mật khẩu (Chỉ Admin xem và quản lý) */}
+                      <td className="px-4 py-3">
+                        {isAdmin ? (
+                          (() => {
+                            const pass = u.password || u.tempPassword || linkedDoctor?.accountPassword || (u.role === 'DOCTOR' ? 'Doctor@123' : null);
+                            if (!pass) return <span className="text-gray-400 text-[11px]">—</span>;
+                            const isShown = showPasswords[u.id];
+
+                            return (
+                              <div className="flex items-center gap-1.5 whitespace-nowrap">
+                                <Key className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                                <span className="font-mono text-[11px] font-semibold text-slate-800 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded select-all min-w-[76px] inline-block text-center">
+                                  {isShown ? pass : '••••••••'}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => toggleShowPassword(u.id)}
+                                  className="text-slate-400 hover:text-slate-700 p-0.5 rounded transition-colors cursor-pointer"
+                                  title={isShown ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                                >
+                                  {isShown ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => copyToClipboard(pass, `${u.id}-pass`, 'mật khẩu')}
+                                  className="text-slate-400 hover:text-emerald-600 p-0.5 rounded transition-colors cursor-pointer"
+                                  title="Sao chép mật khẩu"
+                                >
+                                  {copiedId === `${u.id}-pass` ? (
+                                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                                  ) : (
+                                    <Copy className="w-3.5 h-3.5" />
+                                  )}
+                                </button>
+                              </div>
+                            );
+                          })()
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-[10px] text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">
+                            <ShieldAlert className="w-3 h-3" /> Chỉ Admin
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">{getRoleBadge(u.role)}</td>
                       <td className="px-4 py-3">
                         {linkedDoctor ? (
                           <div className="flex items-center gap-1.5 text-blue-700 font-medium text-[11px]">
@@ -400,7 +570,7 @@ export default function AdminUsersPage() {
                           <span className="text-gray-400 text-[11px]">—</span>
                         )}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3 whitespace-nowrap">
                         {isLocked ? (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700">
                             <Lock className="w-3 h-3" /> Đã khóa
@@ -411,16 +581,17 @@ export default function AdminUsersPage() {
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-gray-400 text-[11px]">
+                      <td className="px-4 py-3 text-gray-400 text-[11px] whitespace-nowrap">
                         {u.createdAt ? new Date(u.createdAt).toLocaleDateString('vi-VN') : '—'}
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-4 py-3 text-right whitespace-nowrap">
                         <div className="flex items-center justify-end gap-1.5">
                           {/* Reset Password */}
                           <button
+                            type="button"
                             title="Gửi email đặt lại mật khẩu"
                             onClick={() => handleSendResetEmail(u.email)}
-                            className="p-1.5 text-gray-400 hover:text-primary hover:bg-gray-100 rounded-lg transition-colors"
+                            className="p-1.5 text-gray-400 hover:text-primary hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
                           >
                             <Key className="w-4 h-4" />
                           </button>
@@ -428,9 +599,10 @@ export default function AdminUsersPage() {
                           {/* Lock / Unlock */}
                           {u.role !== 'SUPER_ADMIN' && (
                             <button
+                              type="button"
                               title={isLocked ? 'Mở khóa tài khoản' : 'Khóa tài khoản'}
                               onClick={() => handleToggleLock(u)}
-                              className={`p-1.5 rounded-lg transition-colors ${
+                              className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                                 isLocked
                                   ? 'text-emerald-600 hover:bg-emerald-50'
                                   : 'text-rose-500 hover:bg-rose-50'
@@ -448,20 +620,35 @@ export default function AdminUsersPage() {
             </tbody>
           </table>
         </div>
+
+        {!loading && filteredUsers.length > 0 && (
+          <div className="px-4 py-3 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+            <span>
+              Hiển thị {(safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, filteredUsers.length)} trong tổng số{' '}
+              <strong className="text-gray-900">{filteredUsers.length.toLocaleString('vi-VN')}</strong> tài khoản
+            </span>
+            <Pagination
+              currentPage={safePage}
+              totalPages={totalPages}
+              onPageChange={(page) => setCurrentPage(page)}
+            />
+          </div>
+        )}
       </div>
 
       {/* Modal: Create Personnel User */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="bg-white w-full max-w-lg rounded-2xl p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overscroll-contain">
+          <div className="bg-white w-full max-w-lg rounded-2xl p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150 overscroll-contain">
             <div className="flex items-center justify-between border-b pb-3">
               <div className="flex items-center gap-2">
                 <Shield className="w-5 h-5 text-primary" />
                 <h3 className="font-bold text-gray-900 text-base">Tạo tài khoản nhân sự MediBook</h3>
               </div>
               <button
+                type="button"
                 onClick={() => setShowCreateModal(false)}
-                className="text-gray-400 hover:text-gray-600 text-lg font-bold"
+                className="text-gray-400 hover:text-gray-600 text-lg font-bold cursor-pointer"
               >
                 ✕
               </button>
@@ -616,8 +803,8 @@ export default function AdminUsersPage() {
 
       {/* Modal: Summary After Creation */}
       {createdSummary && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overscroll-contain">
+          <div className="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 overscroll-contain">
             <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
               <Check className="w-6 h-6" />
             </div>
@@ -659,8 +846,9 @@ export default function AdminUsersPage() {
                 Gửi thêm link đặt lại mật khẩu qua email
               </Button>
               <button
+                type="button"
                 onClick={() => setCreatedSummary(null)}
-                className="w-full py-2 text-center text-xs text-gray-500 hover:text-gray-700 font-semibold"
+                className="w-full py-2 text-center text-xs text-gray-500 hover:text-gray-700 font-semibold cursor-pointer"
               >
                 Đóng cửa sổ
               </button>

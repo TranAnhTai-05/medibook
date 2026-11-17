@@ -95,7 +95,7 @@ export default function AdminLayout() {
     <div className="min-h-screen bg-[#F5F8FC] flex text-gray-800">
       {/* Sidebar */}
       <aside
-        className={`bg-white border-r border-gray-200 transition-all duration-300 flex flex-col fixed inset-y-0 left-0 z-30 ${
+        className={`bg-white border-r border-gray-200 transition-[width] duration-300 flex flex-col fixed inset-y-0 left-0 z-30 ${
           collapsed ? 'w-20' : 'w-64'
         }`}
       >
@@ -190,7 +190,7 @@ export default function AdminLayout() {
       </aside>
 
       {/* Main Content Area */}
-      <div className={`flex-1 flex flex-col min-h-screen transition-all duration-300 ${collapsed ? 'pl-20' : 'pl-64'}`}>
+      <div className={`flex-1 flex flex-col min-h-screen transition-[padding] duration-300 ${collapsed ? 'pl-20' : 'pl-64'}`}>
         {/* Top Header */}
         <header className="h-16 bg-white border-b border-gray-200 sticky top-0 z-20 px-6 flex items-center justify-between">
           <div className="flex items-center gap-3">

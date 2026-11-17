@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Bell, CheckCheck, Calendar, MessageSquare, FileText, AlertCircle, Trash2, ArrowLeft } from 'lucide-react';
 import { collection, query, where, onSnapshot } from 'firebase/firestore';
-import { db } from '../lib/firebase';
+import { db, auth } from '../lib/firebase';
 import { useAuth } from '../context/AuthContext';
 import { NotificationService } from '../services/api';
 import { AppNotification } from '../types';
@@ -15,7 +15,10 @@ export const NotificationsPage: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!isAuthenticated || !user?.id) return;
+    if (!isAuthenticated || !user?.id || !auth.currentUser) {
+      setNotifications([]);
+      return;
+    }
 
     const q = query(
       collection(db, 'notifications'),

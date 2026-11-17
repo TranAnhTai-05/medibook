@@ -61,6 +61,17 @@ export default function AdminFacilitiesPage() {
     return () => window.removeEventListener('medibook:storage_updated', handleStorageUpdate);
   }, []);
 
+  // Khóa cuộn trang nền khi mở bất kỳ modal nào để chống giật trang
+  useEffect(() => {
+    if (isModalOpen || quickMediaFacility) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [isModalOpen, quickMediaFacility]);
+
   const filtered = facilities.filter(f => {
     const matchType = activeType === 'ALL' || f.type === activeType;
     const matchSearch = f.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -355,16 +366,17 @@ export default function AdminFacilitiesPage() {
 
       {/* Quick Media Manager Modal */}
       {quickMediaFacility && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-2xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in duration-150 max-h-[92vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-2xs flex items-center justify-center p-4 overscroll-contain">
+          <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in duration-150 max-h-[92vh] overflow-y-auto overscroll-contain">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <div>
                 <h3 className="font-bold text-gray-900 text-base">Quản lý Hình ảnh Cơ sở Y tế</h3>
                 <p className="text-xs text-slate-500">{quickMediaFacility.name}</p>
               </div>
               <button
+                type="button"
                 onClick={() => setQuickMediaFacility(null)}
-                className="text-gray-400 hover:text-gray-600 p-1 rounded-lg"
+                className="text-gray-400 hover:text-gray-600 p-1 rounded-lg cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -408,8 +420,8 @@ export default function AdminFacilitiesPage() {
 
       {/* Modal Add / Edit Facility */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-2xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl max-h-[92vh] overflow-y-auto border border-slate-200">
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-2xs flex items-center justify-center p-4 overscroll-contain">
+          <div className="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl max-h-[92vh] overflow-y-auto overscroll-contain border border-slate-200">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
               <div>
                 <h3 className="font-bold text-gray-900 text-base">
@@ -417,7 +429,11 @@ export default function AdminFacilitiesPage() {
                 </h3>
                 <p className="text-xs text-slate-500">Cập nhật thông tin địa chỉ, dịch vụ và bộ sưu tập ảnh</p>
               </div>
-              <button onClick={() => setIsModalOpen(false)} className="text-gray-400 hover:text-gray-600 p-1">
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="text-gray-400 hover:text-gray-600 p-1 cursor-pointer"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>

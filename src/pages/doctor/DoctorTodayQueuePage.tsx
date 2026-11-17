@@ -40,7 +40,7 @@ export const DoctorTodayQueuePage: React.FC = () => {
       setAppointments(docApts);
 
       const inConsult = docApts.find((a) => a.status === 'IN_CONSULTATION');
-      if (inConsult) setCurrentCallingApt(inConsult);
+      setCurrentCallingApt(inConsult || null);
     });
   };
 
@@ -78,7 +78,10 @@ export const DoctorTodayQueuePage: React.FC = () => {
     e.preventDefault();
     if (!examiningApt) return;
     try {
-      await AppointmentService.updateStatus(examiningApt.id, 'COMPLETED');
+      await AppointmentService.completeConsultation(examiningApt.id, {
+        diagnosis: diagnosis.trim() || 'Khám lâm sàng',
+        prescriptionSummary: prescription.trim()
+      });
       showToast(`Đã hoàn tất ca khám cho bệnh nhân ${examiningApt.patientProfile.fullName}!`, 'success');
       setExaminingApt(null);
       setDiagnosis('');

@@ -35,13 +35,18 @@ export const BookingSuccessPage: React.FC = () => {
       return;
     }
     setIsLoading(true);
-    AppointmentService.getById(code).then((apt) => {
-      setAppointment(apt);
-      setIsLoading(false);
-      if (apt) {
-        window.document.title = `Phiếu khám ${apt.bookingCode} — MediBook`;
+    (async () => {
+      try {
+        const byCode = await AppointmentService.getByCode(code);
+        const apt = byCode || (await AppointmentService.getById(code));
+        setAppointment(apt);
+        if (apt) {
+          window.document.title = `Phiếu khám ${apt.bookingCode} — MediBook`;
+        }
+      } finally {
+        setIsLoading(false);
       }
-    });
+    })();
   }, [code]);
 
   const handleCopyCode = () => {

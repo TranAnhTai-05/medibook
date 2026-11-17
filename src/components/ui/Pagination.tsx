@@ -36,6 +36,7 @@ export const Pagination: React.FC<PaginationProps> = ({
   return (
     <div className="flex items-center justify-center gap-1.5 py-4">
       <button
+        type="button"
         onClick={() => onPageChange(Math.max(1, safeCurrentPage - 1))}
         disabled={safeCurrentPage <= 1}
         className="p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
@@ -56,6 +57,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         return (
           <button
             key={`page-${page}-${idx}`}
+            type="button"
             onClick={() => onPageChange(page as number)}
             className={`min-w-[36px] h-9 px-2 text-sm font-medium rounded-lg transition-colors cursor-pointer ${
               isCurrent
@@ -69,6 +71,7 @@ export const Pagination: React.FC<PaginationProps> = ({
       })}
 
       <button
+        type="button"
         onClick={() => onPageChange(Math.min(safeTotalPages, safeCurrentPage + 1))}
         disabled={safeCurrentPage >= safeTotalPages}
         className="p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
