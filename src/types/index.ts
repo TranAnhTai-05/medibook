@@ -169,6 +169,9 @@ export interface Appointment {
   timeSlot: string; // e.g. "08:00 - 08:30"
   shift: 'MORNING' | 'AFTERNOON';
   roomName: string;
+  facilityName?: string;
+  clinicAddress?: string;
+  doctorName?: string;
   symptomReason: string;
   attachmentUrls?: string[];
   consultationFee: number;

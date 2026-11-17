@@ -24,6 +24,13 @@ const accounts = [
     phone: '0909999999'
   },
   {
+    email: 'editor@medibook.vn',
+    password: 'Editor@123456',
+    role: 'EDITOR',
+    name: 'Biên Tập Viên Y Khoa (Editor)',
+    phone: '0933445566'
+  },
+  {
     email: 'bacsi@medibook.vn',
     password: 'Bacsi@123456',
     role: 'DOCTOR',

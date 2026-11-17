@@ -75,8 +75,13 @@ export default function AdminAppointmentsPage() {
     return matchSearch && matchStatus && matchFacility && matchDate;
   });
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search, statusFilter, facilityFilter, dateRange]);
+
   const totalPages = Math.ceil(filtered.length / pageSize) || 1;
-  const paginated = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const safeCurrentPage = Math.min(Math.max(1, currentPage), totalPages);
+  const paginated = filtered.slice((safeCurrentPage - 1) * pageSize, safeCurrentPage * pageSize);
 
   const handleUpdateStatus = async () => {
     if (!statusModalApt) return;
@@ -282,24 +287,26 @@ export default function AdminAppointmentsPage() {
           {/* Pagination */}
           <div className="p-4 border-t border-gray-100 flex items-center justify-between">
             <span className="text-xs text-gray-500">
-              Hiển thị {(currentPage - 1) * pageSize + 1} - {Math.min(currentPage * pageSize, filtered.length)} của {filtered.length} kết quả
+              {filtered.length === 0
+                ? 'Không có kết quả nào'
+                : `Hiển thị ${(safeCurrentPage - 1) * pageSize + 1} - ${Math.min(safeCurrentPage * pageSize, filtered.length)} của ${filtered.length} kết quả`}
             </span>
             <div className="flex items-center gap-1">
               <Button
                 variant="outline"
                 size="sm"
-                disabled={currentPage === 1}
+                disabled={safeCurrentPage <= 1}
                 onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
               >
                 <ChevronLeft className="w-4 h-4" />
               </Button>
               <span className="px-3 text-xs font-semibold text-gray-700">
-                {currentPage} / {totalPages}
+                {safeCurrentPage} / {totalPages}
               </span>
               <Button
                 variant="outline"
                 size="sm"
-                disabled={currentPage === totalPages}
+                disabled={safeCurrentPage >= totalPages}
                 onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
               >
                 <ChevronRight className="w-4 h-4" />

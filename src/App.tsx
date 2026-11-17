@@ -68,7 +68,7 @@ import AdminSystemCheckPage from './pages/admin/AdminSystemCheckPage';
 
 // Route Guards
 function RequireAuth({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isLoading, user, firebaseUser } = useAuth();
   const location = useLocation();
 
   if (isLoading) {
@@ -79,7 +79,7 @@ function RequireAuth({ children }: { children: React.ReactNode }) {
     );
   }
 
-  if (!isAuthenticated) {
+  if (!isAuthenticated && !user && !firebaseUser) {
     return <Navigate to="/dang-nhap" state={{ from: location }} replace />;
   }
   return <>{children}</>;

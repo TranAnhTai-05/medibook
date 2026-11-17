@@ -10,7 +10,9 @@ import {
   Copy,
   ChevronRight,
   Home,
-  AlertCircle
+  AlertCircle,
+  Building,
+  Stethoscope
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { Appointment } from '../types';
@@ -150,16 +152,32 @@ export const BookingSuccessPage: React.FC = () => {
 
           {/* Ticket Information Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div className="p-4 bg-white rounded-2xl space-y-1.5 border border-slate-100">
-              <p className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">Tiếp nhận thăm khám</p>
-              <p className="font-bold text-slate-900 text-sm">{appointment.serviceName}</p>
-              <p className="text-slate-600">{appointment.roomName}</p>
+            <div className="p-4 bg-white rounded-2xl space-y-2 border border-slate-100 shadow-2xs">
+              <p className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">Cơ sở y tế & Phòng khám</p>
+              <p className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                <Building className="w-4 h-4 text-[#1A73E8] shrink-0" />
+                <span>{appointment.facilityName || 'Bệnh viện Đa khoa Quốc tế MediCare Sài Gòn'}</span>
+              </p>
+              <div className="p-2.5 bg-blue-50/70 border border-blue-100 rounded-xl space-y-1">
+                <p className="font-bold text-[#1A73E8] flex items-center gap-1.5">
+                  <Stethoscope className="w-3.5 h-3.5 shrink-0" />
+                  <span>{appointment.roomName || 'Phòng khám chuyên khoa'}</span>
+                </p>
+                <p className="text-slate-600 text-[11px] flex items-center gap-1">
+                  <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <span>{appointment.clinicAddress || '182 Nguyễn Đình Chiểu, P. Võ Thị Sáu, Q.3, TP.HCM'}</span>
+                </p>
+              </div>
+              <p className="text-slate-500 pt-1">
+                Dịch vụ:{' '}
+                <span className="font-semibold text-slate-800">{appointment.serviceName}</span>
+              </p>
             </div>
 
-            <div className="p-4 bg-white rounded-2xl space-y-1.5 border border-slate-100">
+            <div className="p-4 bg-white rounded-2xl space-y-2 border border-slate-100 shadow-2xs">
               <p className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">Hồ sơ người khám</p>
               <p className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-                <User className="w-3.5 h-3.5 text-slate-400" />
+                <User className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span>{appointment.patientProfile.fullName}</span>
               </p>
               <p className="text-slate-500">
@@ -169,6 +187,12 @@ export const BookingSuccessPage: React.FC = () => {
                 <p className="text-emerald-700 font-semibold">
                   Mã thẻ BHYT: {appointment.patientProfile.healthInsuranceCode}
                 </p>
+              )}
+              {appointment.symptomReason && (
+                <div className="pt-1 border-t border-slate-50">
+                  <span className="text-slate-400 text-[11px]">Lý do khám:</span>
+                  <p className="text-slate-700 italic text-[11px] mt-0.5">&ldquo;{appointment.symptomReason}&rdquo;</p>
+                </div>
               )}
             </div>
           </div>

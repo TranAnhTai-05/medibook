@@ -112,13 +112,18 @@ export const SearchPage: React.FC = () => {
     s.name.toLowerCase().includes(specialtySearchQuery.toLowerCase())
   );
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [keyword, specialtyParam, minPriceParam, maxPriceParam, onlineOnlyParam, minRatingParam, sortParam, provinceParam, loai]);
+
   // Pagination slice
   const currentList = loai === 'bac-si' ? doctorsList : facilitiesList;
   const totalItems = currentList.length;
-  const totalPages = Math.ceil(totalItems / itemsPerPage);
+  const totalPages = Math.ceil(totalItems / itemsPerPage) || 1;
+  const safeCurrentPage = Math.min(Math.max(1, currentPage), totalPages);
   const paginatedItems = currentList.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
+    (safeCurrentPage - 1) * itemsPerPage,
+    safeCurrentPage * itemsPerPage
   );
 
   const sampleAvailableSlots = ['08:00', '08:30', '09:00', '14:00', '15:30'];
@@ -490,9 +495,12 @@ export const SearchPage: React.FC = () => {
 
           {/* Pagination */}
           <Pagination
-            currentPage={currentPage}
+            currentPage={safeCurrentPage}
             totalPages={totalPages}
-            onPageChange={(p) => setCurrentPage(p)}
+            onPageChange={(p) => {
+              setCurrentPage(p);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           />
         </div>
       </div>

@@ -29,10 +29,10 @@ interface AuthContextType {
   isLoading: boolean;
   lockedError: string | null;
   mustChangePassword: boolean;
-  login: (email: string, pass: string) => Promise<{ success: boolean; message?: string }>;
+  login: (email: string, pass: string) => Promise<{ success: boolean; message?: string; user?: User }>;
   loginWithGoogle: () => Promise<{ success: boolean; message?: string }>;
-  registerPatient: (data: { email: string; pass: string; name: string; phone: string }) => Promise<{ success: boolean; message?: string }>;
-  register: (email: string, pass: string, name: string) => Promise<{ success: boolean; message?: string }>;
+  registerPatient: (data: { email: string; pass: string; name: string; phone: string }) => Promise<{ success: boolean; message?: string; user?: User }>;
+  register: (email: string, pass: string, name: string) => Promise<{ success: boolean; message?: string; user?: User }>;
   logout: () => Promise<void>;
   updateUserProfile: (updates: Partial<User>) => Promise<void>;
   changePassword: (newPass: string) => Promise<{ success: boolean; message?: string }>;
@@ -243,7 +243,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.setItem('medibook_demo_user', JSON.stringify(mockUser));
   };
 
-  const login = async (email: string, pass: string) => {
+  const login = async (email: string, pass: string): Promise<{ success: boolean; message?: string; user?: User }> => {
     const cleanEmail = email.trim().toLowerCase();
     if (cleanEmail === 'admin@demo.vn') {
       quickLogin('SUPER_ADMIN');
@@ -264,10 +264,61 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     try {
       setLockedError(null);
-      await signInWithEmailAndPassword(auth, email.trim(), pass);
+      setIsLoading(true);
+      const cred = await signInWithEmailAndPassword(auth, email.trim(), pass);
       localStorage.removeItem('medibook_demo_user');
-      return { success: true };
+      setFirebaseUser(cred.user);
+
+      // Immediately fetch user doc so user state is available before login() resolves
+      const userDocRef = doc(db, 'users', cred.user.uid);
+      const snap = await getDoc(userDocRef);
+      let targetUser: User;
+
+      if (snap.exists()) {
+        const data = snap.data();
+        if (data.status === 'locked') {
+          setLockedError('Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên hoặc hotline MediBook.');
+          await signOut(auth);
+          setUser(null);
+          setIsLoading(false);
+          return { success: false, message: 'Tài khoản của bạn đã bị khóa.' };
+        }
+
+        targetUser = {
+          id: cred.user.uid,
+          email: data.email || cred.user.email || '',
+          name: data.name || data.displayName || cred.user.displayName || 'Người dùng',
+          phone: data.phone || '',
+          role: (data.role?.toUpperCase() || 'PATIENT') as UserRole,
+          avatar: data.avatar || data.avatarUrl || cred.user.photoURL || '',
+          facilityId: data.facilityId,
+          doctorId: data.doctorId,
+          createdAt: data.createdAt || new Date().toISOString()
+        };
+      } else {
+        const isBootstrapAdmin = BOOTSTRAP_ADMIN_EMAILS.some((adminEmail) => adminEmail.toLowerCase() === cleanEmail);
+        const initialRole: UserRole = isBootstrapAdmin ? 'SUPER_ADMIN' : 'PATIENT';
+        targetUser = {
+          id: cred.user.uid,
+          email: cred.user.email || email.trim(),
+          name: cred.user.displayName || email.split('@')[0] || 'Người dùng',
+          phone: cred.user.phoneNumber || '',
+          role: initialRole,
+          avatar: cred.user.photoURL || '',
+          createdAt: new Date().toISOString()
+        };
+        await setDoc(userDocRef, {
+          ...targetUser,
+          status: 'active',
+          mustChangePassword: false
+        });
+      }
+
+      setUser(targetUser);
+      setIsLoading(false);
+      return { success: true, user: targetUser };
     } catch (error: any) {
+      setIsLoading(false);
       console.error('Firebase login error:', error);
       let message = 'Đăng nhập không thành công. Vui lòng kiểm tra lại email hoặc mật khẩu.';
       if (
@@ -297,15 +348,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const registerPatient = async (data: { email: string; pass: string; name: string; phone: string }) => {
+  const registerPatient = async (data: { email: string; pass: string; name: string; phone: string }): Promise<{ success: boolean; message?: string; user?: User }> => {
     try {
       setLockedError(null);
+      setIsLoading(true);
       const res = await createUserWithEmailAndPassword(auth, data.email.trim(), data.pass);
       const uid = res.user.uid;
+      localStorage.removeItem('medibook_demo_user');
+      setFirebaseUser(res.user);
 
       const newUser: User = {
         id: uid,
-        email: data.email.trim(),
+        email: data.email.trim().toLowerCase(),
         name: data.name.trim(),
         phone: data.phone.trim(),
         role: 'PATIENT',
@@ -319,20 +373,48 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         mustChangePassword: false
       });
 
-      // Send initial welcome notification
-      await addDoc(collection(db, 'notifications'), {
-        toUid: uid,
-        type: 'WELCOME',
-        title: 'Chào mừng bạn đến với MediBook!',
-        body: 'Tài khoản của bạn đã được khởi tạo thành công. Hãy bắt đầu bằng việc đặt lịch khám hoặc tìm bác sĩ phù hợp.',
-        link: '/tai-khoan/ho-so',
-        read: false,
-        createdAt: new Date().toISOString()
-      });
+      // Default personal profile creation so patient can immediately book
+      try {
+        await addDoc(collection(db, 'users', uid, 'patientProfiles'), {
+          userId: uid,
+          fullName: data.name.trim(),
+          phone: data.phone.trim(),
+          dob: '1995-01-01',
+          gender: 'NAM',
+          relationship: 'BAN_THAN',
+          address: {
+            province: 'TP. Hồ Chí Minh',
+            district: 'Quận 1',
+            ward: 'Phường Bến Nghé',
+            street: 'Tại nhà'
+          },
+          weight: 60,
+          height: 165
+        });
+      } catch (profErr) {
+        console.warn('Initial profile creation warning:', profErr);
+      }
+
+      // Send initial welcome notification safely
+      try {
+        await addDoc(collection(db, 'notifications'), {
+          toUid: uid,
+          type: 'WELCOME',
+          title: 'Chào mừng bạn đến với MediBook!',
+          body: 'Tài khoản của bạn đã được khởi tạo thành công. Hãy bắt đầu bằng việc đặt lịch khám hoặc tìm bác sĩ phù hợp.',
+          link: '/tai-khoan/ho-so',
+          read: false,
+          createdAt: new Date().toISOString()
+        });
+      } catch (notifErr) {
+        console.warn('Welcome notification warning:', notifErr);
+      }
 
       setUser(newUser);
-      return { success: true };
+      setIsLoading(false);
+      return { success: true, user: newUser };
     } catch (error: any) {
+      setIsLoading(false);
       console.error('Register patient error:', error);
       let message = 'Đăng ký không thành công. Vui lòng thử lại.';
       if (error.code === 'auth/email-already-in-use') {

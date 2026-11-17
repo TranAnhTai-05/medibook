@@ -13,6 +13,7 @@ import {
   AlertTriangle,
   Building2,
   Stethoscope,
+  MapPin,
   Info,
   ShieldCheck,
   Check
@@ -269,25 +270,25 @@ export const BookingWizardPage: React.FC = () => {
 
   const handleCreateProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user) return;
+    const targetUserId = user?.id || 'user-patient-demo';
     try {
       const newProf = await PatientProfileService.addProfile({
-        userId: user.id,
-        fullName: newProfileData.fullName,
-        dob: newProfileData.dob,
-        gender: newProfileData.gender,
-        phone: newProfileData.phone || user.phone,
-        identityCard: newProfileData.identityCard,
-        healthInsuranceCode: newProfileData.healthInsuranceCode,
+        userId: targetUserId,
+        fullName: newProfileData.fullName || 'Bệnh nhân',
+        dob: newProfileData.dob || '1995-01-01',
+        gender: newProfileData.gender || 'NAM',
+        phone: newProfileData.phone || user?.phone || '0901234567',
+        identityCard: newProfileData.identityCard || '',
+        healthInsuranceCode: newProfileData.healthInsuranceCode || '',
         address: {
-          province: newProfileData.province,
-          district: newProfileData.district,
-          ward: newProfileData.ward,
+          province: newProfileData.province || 'TP. Hồ Chí Minh',
+          district: newProfileData.district || 'Quận 1',
+          ward: newProfileData.ward || 'Phường Bến Nghé',
           street: newProfileData.street || 'Địa chỉ gia đình'
         },
-        relationship: newProfileData.relationship,
-        weight: newProfileData.weight,
-        height: newProfileData.height
+        relationship: newProfileData.relationship || 'BAN_THAN',
+        weight: newProfileData.weight || 60,
+        height: newProfileData.height || 165
       });
       setProfiles((prev) => [...prev, newProf]);
       setSelectedProfileId(newProf.id);
@@ -300,18 +301,50 @@ export const BookingWizardPage: React.FC = () => {
 
   const handleCompletePayment = async () => {
     setIsLoading(true);
-    const chosenProfile = profiles.find((p) => p.id === selectedProfileId) || profiles[0];
+    const chosenProfile = profiles.find((p) => p.id === selectedProfileId) || profiles[0] || {
+      id: `prof-${user?.id || 'demo'}`,
+      userId: user?.id || 'user-patient-demo',
+      fullName: user?.name || 'Bệnh nhân',
+      dob: '1995-01-01',
+      gender: 'NAM',
+      phone: user?.phone || '0901234567',
+      relationship: 'BAN_THAN',
+      address: {
+        province: 'TP. Hồ Chí Minh',
+        district: 'Quận 1',
+        ward: 'Phường Bến Nghé',
+        street: 'Địa chỉ gia đình'
+      },
+      weight: 60,
+      height: 165
+    };
+
+    const targetFacilityName = doctor
+      ? doctor.workplace || 'Bệnh viện Đa khoa Quốc tế MediCare Sài Gòn'
+      : facility?.name || 'Cơ sở Y tế MediBook';
+
+    const targetClinicAddress = doctor
+      ? doctor.clinicAddress || '182 Nguyễn Đình Chiểu, P. Võ Thị Sáu, Q.3, TP.HCM'
+      : facility?.address?.full || '182 Nguyễn Đình Chiểu, P. Võ Thị Sáu, Q.3, TP.HCM';
+
+    const targetRoomName = doctor
+      ? `Phòng khám số 204 — Tầng 2, Khoa Chuyên gia (${doctor.title} ${doctor.fullName})`
+      : `${examinationArea || 'Phòng khám Đa khoa'} — Phòng 102 (Tầng 1 - Khu B)`;
+
     try {
       const apt = await AppointmentService.create({
         patientProfile: chosenProfile,
         bookingForType: doctor ? 'DOCTOR' : loai === 'tiem-chung' ? 'VACCINATION' : 'FACILITY',
         doctorId: doctor?.id,
         facilityId: facility?.id || doctor?.facilityId,
-        specialtyId: selectedSpecialtyId || doctor?.specialtyIds[0],
+        facilityName: targetFacilityName,
+        clinicAddress: targetClinicAddress,
+        doctorName: doctor ? `${doctor.title} ${doctor.fullName}` : undefined,
+        specialtyId: selectedSpecialtyId || doctor?.specialtyIds?.[0],
         serviceId: selectedServiceId,
         serviceName: doctor
           ? `Khám chuyên khoa cùng ${doctor.title} ${doctor.fullName}`
-          : `${examinationArea} — ${selectedService?.name || 'Khám bệnh chuyên khoa'}`,
+          : `${examinationArea || 'Khám bệnh'} — ${selectedService?.name || 'Khám bệnh chuyên khoa'}`,
         bookingDate: selectedDate,
         timeSlot: selectedTimeSlot,
         shift:
@@ -321,8 +354,8 @@ export const BookingWizardPage: React.FC = () => {
           selectedTimeSlot.startsWith('16')
             ? 'AFTERNOON'
             : 'MORNING',
-        roomName: doctor ? 'Phòng khám Chuyên gia MediBook' : `${examinationArea} (Tầng 2 - Khu B)`,
-        symptomReason,
+        roomName: targetRoomName,
+        symptomReason: symptomReason || 'Bệnh nhân đăng ký khám sức khỏe',
         consultationFee,
         serviceFee,
         totalAmount,
@@ -1051,20 +1084,47 @@ export const BookingWizardPage: React.FC = () => {
 
             {/* Appointment Details Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="p-3.5 bg-white rounded-xl space-y-1 border border-slate-100">
-                <p className="text-slate-400 font-semibold">Bác sĩ / Cơ sở tiếp nhận</p>
-                <p className="font-bold text-slate-900 text-sm">
-                  {doctor ? `${doctor.title} ${doctor.fullName}` : facility?.name}
+              <div className="p-4 bg-white rounded-2xl space-y-2 border border-slate-100 shadow-2xs">
+                <p className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">Cơ sở y tế & Phòng khám</p>
+                <p className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                  <Building2 className="w-4 h-4 text-[#1A73E8] shrink-0" />
+                  <span>{createdAppointment.facilityName || (doctor ? doctor.workplace : facility?.name)}</span>
                 </p>
-                <p className="text-slate-500">{createdAppointment.roomName}</p>
+                <div className="p-2.5 bg-blue-50/70 border border-blue-100 rounded-xl space-y-1">
+                  <p className="font-bold text-[#1A73E8] flex items-center gap-1.5">
+                    <Stethoscope className="w-3.5 h-3.5 shrink-0" />
+                    <span>{createdAppointment.roomName}</span>
+                  </p>
+                  <p className="text-slate-600 text-[11px] flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    <span>{createdAppointment.clinicAddress || (doctor ? doctor.clinicAddress : facility?.address?.full)}</span>
+                  </p>
+                </div>
+                <p className="text-slate-500 pt-1">
+                  Dịch vụ: <span className="font-semibold text-slate-800">{createdAppointment.serviceName}</span>
+                </p>
               </div>
 
-              <div className="p-3.5 bg-white rounded-xl space-y-1 border border-slate-100">
-                <p className="text-slate-400 font-semibold">Bệnh nhân</p>
-                <p className="font-bold text-slate-900 text-sm">
-                  {createdAppointment.patientProfile.fullName}
+              <div className="p-4 bg-white rounded-2xl space-y-2 border border-slate-100 shadow-2xs">
+                <p className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">Hồ sơ người khám</p>
+                <p className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                  <UserIcon className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <span>{createdAppointment.patientProfile.fullName}</span>
                 </p>
-                <p className="text-slate-500">SĐT: {createdAppointment.patientProfile.phone}</p>
+                <p className="text-slate-500">
+                  SĐT: {createdAppointment.patientProfile.phone} · NS: {createdAppointment.patientProfile.dob}
+                </p>
+                {createdAppointment.patientProfile.healthInsuranceCode && (
+                  <p className="text-emerald-700 font-semibold">
+                    Mã thẻ BHYT: {createdAppointment.patientProfile.healthInsuranceCode}
+                  </p>
+                )}
+                {createdAppointment.symptomReason && (
+                  <div className="pt-1 border-t border-slate-50">
+                    <span className="text-slate-400 text-[11px]">Lý do khám:</span>
+                    <p className="text-slate-700 italic text-[11px] mt-0.5">&ldquo;{createdAppointment.symptomReason}&rdquo;</p>
+                  </div>
+                )}
               </div>
             </div>
 

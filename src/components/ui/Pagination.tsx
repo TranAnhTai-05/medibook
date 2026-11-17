@@ -12,19 +12,22 @@ export const Pagination: React.FC<PaginationProps> = ({
   totalPages,
   onPageChange
 }) => {
-  if (totalPages <= 1) return null;
+  const safeTotalPages = Math.max(1, totalPages);
+  const safeCurrentPage = Math.min(Math.max(1, currentPage), safeTotalPages);
+
+  if (safeTotalPages <= 1 && safeCurrentPage === 1) return null;
 
   const getPages = () => {
     const pages: (number | string)[] = [];
-    if (totalPages <= 7) {
-      for (let i = 1; i <= totalPages; i++) pages.push(i);
+    if (safeTotalPages <= 7) {
+      for (let i = 1; i <= safeTotalPages; i++) pages.push(i);
     } else {
-      if (currentPage <= 4) {
-        pages.push(1, 2, 3, 4, 5, '...', totalPages);
-      } else if (currentPage >= totalPages - 3) {
-        pages.push(1, '...', totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
+      if (safeCurrentPage <= 4) {
+        pages.push(1, 2, 3, 4, 5, '...', safeTotalPages);
+      } else if (safeCurrentPage >= safeTotalPages - 3) {
+        pages.push(1, '...', safeTotalPages - 4, safeTotalPages - 3, safeTotalPages - 2, safeTotalPages - 1, safeTotalPages);
       } else {
-        pages.push(1, '...', currentPage - 1, currentPage, currentPage + 1, '...', totalPages);
+        pages.push(1, '...', safeCurrentPage - 1, safeCurrentPage, safeCurrentPage + 1, '...', safeTotalPages);
       }
     }
     return pages;
@@ -33,8 +36,8 @@ export const Pagination: React.FC<PaginationProps> = ({
   return (
     <div className="flex items-center justify-center gap-1.5 py-4">
       <button
-        onClick={() => onPageChange(currentPage - 1)}
-        disabled={currentPage === 1}
+        onClick={() => onPageChange(Math.max(1, safeCurrentPage - 1))}
+        disabled={safeCurrentPage <= 1}
         className="p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
         aria-label="Trang trước"
       >
@@ -49,10 +52,10 @@ export const Pagination: React.FC<PaginationProps> = ({
             </span>
           );
         }
-        const isCurrent = page === currentPage;
+        const isCurrent = page === safeCurrentPage;
         return (
           <button
-            key={`page-${page}`}
+            key={`page-${page}-${idx}`}
             onClick={() => onPageChange(page as number)}
             className={`min-w-[36px] h-9 px-2 text-sm font-medium rounded-lg transition-colors cursor-pointer ${
               isCurrent
@@ -66,8 +69,8 @@ export const Pagination: React.FC<PaginationProps> = ({
       })}
 
       <button
-        onClick={() => onPageChange(currentPage + 1)}
-        disabled={currentPage === totalPages}
+        onClick={() => onPageChange(Math.min(safeTotalPages, safeCurrentPage + 1))}
+        disabled={safeCurrentPage >= safeTotalPages}
         className="p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
         aria-label="Trang sau"
       >

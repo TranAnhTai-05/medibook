@@ -62,6 +62,12 @@ export default function AdminLayout() {
       roles: ['SUPER_ADMIN', 'FACILITY_ADMIN'],
     },
     {
+      label: 'Tài khoản & Phân quyền',
+      path: '/admin/tai-khoan',
+      icon: Shield,
+      roles: ['SUPER_ADMIN'],
+    },
+    {
       label: 'Cấu hình Trang chủ',
       path: '/admin/trang-chu',
       icon: Sliders,

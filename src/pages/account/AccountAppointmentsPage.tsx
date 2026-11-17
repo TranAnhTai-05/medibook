@@ -264,9 +264,19 @@ export const AccountAppointmentsPage: React.FC = () => {
                 <span className="font-bold text-slate-900">{selectedApt.serviceName}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Phòng khám:</span>
-                <span className="font-medium text-slate-800">{selectedApt.roomName}</span>
+                <span className="text-slate-500">Cơ sở y tế:</span>
+                <span className="font-bold text-slate-900">{selectedApt.facilityName || 'Bệnh viện Đa khoa Quốc tế MediCare Sài Gòn'}</span>
               </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Phòng khám:</span>
+                <span className="font-semibold text-primary">{selectedApt.roomName}</span>
+              </div>
+              {selectedApt.clinicAddress && (
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Địa chỉ khám:</span>
+                  <span className="text-slate-700 text-right max-w-xs">{selectedApt.clinicAddress}</span>
+                </div>
+              )}
               <div className="flex justify-between">
                 <span className="text-slate-500">Bệnh nhân:</span>
                 <span className="font-bold text-slate-900">{selectedApt.patientProfile.fullName}</span>
