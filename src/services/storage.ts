@@ -9,7 +9,7 @@ import { INITIAL_REVIEWS } from '../data/reviews';
 import { INITIAL_VACCINES } from '../data/vaccines';
 import { INITIAL_HOME_SECTIONS, INITIAL_SYSTEM_SETTINGS, INITIAL_FAQS, INITIAL_AUDIT_LOGS } from '../data/system';
 
-export const DATA_VERSION = 'medibook_v4_2025_unsplash';
+export const DATA_VERSION = 'medibook_v6_1000_patients';
 
 export const STORAGE_KEYS = {
   VERSION: 'medibook_data_version',

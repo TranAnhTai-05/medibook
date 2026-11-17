@@ -9,13 +9,16 @@ import {
   orderBy
 } from 'firebase/firestore';
 import { createUserWithEmailAndPassword, signOut } from 'firebase/auth';
-import { db, getSecondaryAuth } from '../../lib/firebase';
+import { db, auth, getSecondaryAuth } from '../../lib/firebase';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { Doctor, Facility, User, UserRole } from '../../types';
+import { INITIAL_USERS } from '../../data/users';
+import { getItem, setItem } from '../../services/storage';
 import { doctorService, facilityService, logAudit } from '../../services/api';
 import { Button } from '../../components/ui/Button';
 import { Avatar } from '../../components/ui/Avatar';
+import { Pagination } from '../../components/ui/Pagination';
 import {
   UserPlus,
   Search,
@@ -41,10 +44,12 @@ export default function AdminUsersPage() {
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Filters
+  // Filters & Pagination
   const [searchTerm, setSearchTerm] = useState('');
   const [roleFilter, setRoleFilter] = useState<string>('ALL');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 20;
 
   // Create User Modal
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -70,21 +75,36 @@ export default function AdminUsersPage() {
   const loadData = async () => {
     setLoading(true);
     try {
-      const [userSnap, docs, facs] = await Promise.all([
-        getDocs(query(collection(db, 'users'), orderBy('createdAt', 'desc'))),
+      const [docs, facs] = await Promise.all([
         doctorService.getAll(),
         facilityService.getAll()
       ]);
-
-      const loadedUsers = userSnap.docs.map((d) => ({
-        id: d.id,
-        ...d.data()
-      }));
-      setUsers(loadedUsers);
       setDoctors(docs);
       setFacilities(facs);
+
+      if (!auth.currentUser) {
+        const localUsers = getItem<User[]>('USERS', INITIAL_USERS).map((u) => ({
+          ...u,
+          status: u.status || 'active'
+        }));
+        setUsers(localUsers);
+        return;
+      }
+
+      const userSnap = await getDocs(query(collection(db, 'users'), orderBy('createdAt', 'desc')));
+      if (!userSnap.empty) {
+        setUsers(
+          userSnap.docs.map((d) => ({
+            id: d.id,
+            ...d.data()
+          }))
+        );
+      } else {
+        setUsers(getItem<User[]>('USERS', INITIAL_USERS));
+      }
     } catch (err) {
-      console.error('Error loading users:', err);
+      console.warn('Error loading users from Firestore, falling back to local catalog:', err);
+      setUsers(getItem<User[]>('USERS', INITIAL_USERS));
     } finally {
       setLoading(false);
     }
@@ -122,6 +142,37 @@ export default function AdminUsersPage() {
 
     setIsSubmitting(true);
     try {
+      if (!auth.currentUser) {
+        const localUsers = getItem<User[]>('USERS', INITIAL_USERS);
+        const emailLower = createForm.email.trim().toLowerCase();
+        if (localUsers.some((u) => u.email.toLowerCase() === emailLower)) {
+          showToast('Email này đã tồn tại trong danh sách tài khoản.', 'error');
+          return;
+        }
+        const newLocalUser: User = {
+          id: `user-${Date.now()}`,
+          email: emailLower,
+          name: createForm.name.trim(),
+          phone: createForm.phone.trim(),
+          role: createForm.role,
+          status: 'active',
+          avatar: '',
+          ...(createForm.role === 'DOCTOR' ? { doctorId: createForm.doctorId } : {}),
+          ...(createForm.role === 'FACILITY_ADMIN' ? { facilityId: createForm.facilityId } : {}),
+          createdAt: new Date().toISOString()
+        };
+        setItem('USERS', [newLocalUser, ...localUsers]);
+        setShowCreateModal(false);
+        setCreatedSummary({
+          email: emailLower,
+          pass: createForm.tempPassword,
+          role: createForm.role
+        });
+        showToast('Tạo tài khoản nhân sự thành công!', 'success');
+        loadData();
+        return;
+      }
+
       // 1. Create account on secondary auth without logging out current super admin
       const secondaryAuth = getSecondaryAuth();
       const userCred = await createUserWithEmailAndPassword(
@@ -193,6 +244,19 @@ export default function AdminUsersPage() {
     if (!confirm(`Bạn có chắc muốn ${actionLabel} tài khoản ${targetUser.email}?`)) return;
 
     try {
+      if (!auth.currentUser) {
+        const localUsers = getItem<User[]>('USERS', INITIAL_USERS);
+        const updatedUsers = localUsers.map((u) =>
+          u.id === targetUser.id ? { ...u, status: newStatus as 'active' | 'locked' } : u
+        );
+        setItem('USERS', updatedUsers);
+        showToast(`Đã ${actionLabel.toLowerCase()} tài khoản thành công!`, 'success');
+        setUsers((prev) =>
+          prev.map((u) => (u.id === targetUser.id ? { ...u, status: newStatus } : u))
+        );
+        return;
+      }
+
       await updateDoc(doc(db, 'users', targetUser.id), {
         status: newStatus
       });
@@ -244,10 +308,14 @@ export default function AdminUsersPage() {
 
     const matchRole =
       roleFilter === 'ALL' || (u.role && u.role.toUpperCase() === roleFilter.toUpperCase());
-    const matchStatus = statusFilter === 'ALL' || u.status === statusFilter;
+    const matchStatus = statusFilter === 'ALL' || (u.status || 'active') === statusFilter;
 
     return matchSearch && matchRole && matchStatus;
   });
+
+  const totalPages = Math.max(1, Math.ceil(filteredUsers.length / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedUsers = filteredUsers.slice((safePage - 1) * pageSize, safePage * pageSize);
 
   const getRoleBadge = (role: string) => {
     const r = (role || 'PATIENT').toUpperCase();
@@ -300,7 +368,10 @@ export default function AdminUsersPage() {
             type="text"
             placeholder="Tìm theo tên, email, số điện thoại..."
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setCurrentPage(1);
+            }}
             className="w-full pl-9 pr-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary"
           />
         </div>
@@ -308,7 +379,10 @@ export default function AdminUsersPage() {
         <div className="flex items-center gap-2 w-full md:w-auto">
           <select
             value={roleFilter}
-            onChange={(e) => setRoleFilter(e.target.value)}
+            onChange={(e) => {
+              setRoleFilter(e.target.value);
+              setCurrentPage(1);
+            }}
             className="px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary bg-white"
           >
             <option value="ALL">Tất cả vai trò</option>
@@ -321,7 +395,10 @@ export default function AdminUsersPage() {
 
           <select
             value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
+            onChange={(e) => {
+              setStatusFilter(e.target.value);
+              setCurrentPage(1);
+            }}
             className="px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary bg-white"
           >
             <option value="ALL">Tất cả trạng thái</option>
@@ -360,7 +437,7 @@ export default function AdminUsersPage() {
                   </td>
                 </tr>
               ) : (
-                filteredUsers.map((u) => {
+                paginatedUsers.map((u) => {
                   const linkedDoctor = u.doctorId ? doctors.find((d) => d.id === u.doctorId) : null;
                   const linkedFacility = u.facilityId ? facilities.find((f) => f.id === u.facilityId) : null;
                   const isLocked = u.status === 'locked';
@@ -448,6 +525,20 @@ export default function AdminUsersPage() {
             </tbody>
           </table>
         </div>
+
+        {!loading && filteredUsers.length > 0 && (
+          <div className="px-4 py-3 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+            <span>
+              Hiển thị {(safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, filteredUsers.length)} trong tổng số{' '}
+              <strong className="text-gray-900">{filteredUsers.length.toLocaleString('vi-VN')}</strong> tài khoản
+            </span>
+            <Pagination
+              currentPage={safePage}
+              totalPages={totalPages}
+              onPageChange={(page) => setCurrentPage(page)}
+            />
+          </div>
+        )}
       </div>
 
       {/* Modal: Create Personnel User */}
