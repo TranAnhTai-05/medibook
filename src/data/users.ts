@@ -1,6 +1,6 @@
 import { User, PatientProfile } from '../types';
 
-export const INITIAL_USERS: User[] = [
+const DEMO_USERS: User[] = [
   {
     id: 'user-patient-demo',
     email: 'benhnhan@demo.vn',
@@ -8,6 +8,7 @@ export const INITIAL_USERS: User[] = [
     phone: '0912345678',
     role: 'PATIENT',
     avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
+    status: 'active',
     createdAt: '2026-01-10T08:00:00Z'
   },
   {
@@ -19,6 +20,7 @@ export const INITIAL_USERS: User[] = [
     avatar: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=150&auto=format&fit=crop&q=80',
     doctorId: 'bs-nguyen-van-an',
     facilityId: 'bv-medicare-saigon',
+    status: 'active',
     createdAt: '2026-01-05T08:00:00Z'
   },
   {
@@ -29,6 +31,7 @@ export const INITIAL_USERS: User[] = [
     role: 'FACILITY_ADMIN',
     avatar: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=150&auto=format&fit=crop&q=80',
     facilityId: 'bv-medicare-saigon',
+    status: 'active',
     createdAt: '2026-01-02T08:00:00Z'
   },
   {
@@ -38,6 +41,7 @@ export const INITIAL_USERS: User[] = [
     phone: '0933445566',
     role: 'EDITOR',
     avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
+    status: 'active',
     createdAt: '2026-01-08T08:00:00Z'
   },
   {
@@ -47,9 +51,62 @@ export const INITIAL_USERS: User[] = [
     phone: '0909999999',
     role: 'SUPER_ADMIN',
     avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
+    status: 'active',
     createdAt: '2025-12-01T08:00:00Z'
   }
 ];
+
+const LAST_NAMES = [
+  'Nguyễn', 'Trần', 'Lê', 'Phạm', 'Hoàng', 'Huỳnh', 'Phan', 'Vũ',
+  'Võ', 'Đặng', 'Bùi', 'Đỗ', 'Hồ', 'Ngô', 'Dương', 'Lý'
+];
+
+const MIDDLE_NAMES = [
+  'Văn', 'Thị', 'Minh', 'Thanh', 'Quốc', 'Ngọc', 'Hoàng', 'Gia', 'Đức', 'Anh'
+];
+
+const FIRST_NAMES = [
+  'An', 'Bình', 'Châu', 'Dũng', 'Dương', 'Giang', 'Hà', 'Hải', 'Hân', 'Hiếu',
+  'Hòa', 'Hùng', 'Hương', 'Khang', 'Khánh', 'Khoa', 'Lan', 'Linh', 'Long', 'Mai',
+  'Minh', 'My', 'Nam', 'Nga', 'Ngọc', 'Nhi', 'Nhung', 'Phong', 'Phúc', 'Phương',
+  'Quân', 'Quang', 'Quỳnh', 'Sơn', 'Tài', 'Tâm', 'Tân', 'Thảo', 'Thắng', 'Thịnh',
+  'Thu', 'Thủy', 'Tiên', 'Toàn', 'Trang', 'Trí', 'Trinh', 'Trung', 'Tú', 'Tuấn',
+  'Tùng', 'Uyên', 'Vân', 'Việt', 'Vinh', 'Vy', 'Yến'
+];
+
+const PHONE_PREFIXES = ['090', '091', '093', '096', '097', '098', '032', '035', '070', '083'];
+
+function generateBulkUsers(count: number): User[] {
+  const list: User[] = [];
+  const baseTime = Date.UTC(2026, 0, 1, 8, 0, 0);
+
+  for (let i = 1; i <= count; i++) {
+    const padded = String(i).padStart(4, '0');
+    const lastName = LAST_NAMES[(i * 3) % LAST_NAMES.length];
+    const middleName = MIDDLE_NAMES[(i * 7) % MIDDLE_NAMES.length];
+    const firstName = FIRST_NAMES[(i * 11) % FIRST_NAMES.length];
+    const fullName = `${lastName} ${middleName} ${firstName}`;
+
+    const prefix = PHONE_PREFIXES[i % PHONE_PREFIXES.length];
+    const suffix = String(1000000 + i).slice(-7);
+    const createdAt = new Date(baseTime + i * 3600 * 1000).toISOString();
+
+    list.push({
+      id: `user-${padded}`,
+      email: `khachhang.${padded}@medibook.vn`,
+      name: fullName,
+      phone: `${prefix}${suffix}`,
+      role: 'PATIENT',
+      avatar: '',
+      status: i % 35 === 0 ? 'locked' : 'active',
+      createdAt
+    });
+  }
+
+  return list;
+}
+
+export const INITIAL_USERS: User[] = [...DEMO_USERS, ...generateBulkUsers(1000)];
 
 // Initial profiles linked to demo patient user
 export const INITIAL_PATIENT_PROFILES: PatientProfile[] = [

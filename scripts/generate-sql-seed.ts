@@ -53,7 +53,7 @@ for (const u of INITIAL_USERS) {
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Users] WHERE [Id] = ${esc(u.id)})
 BEGIN
     INSERT INTO [dbo].[Users] ([Id], [Email], [PasswordHash], [FullName], [Phone], [Role], [Avatar], [FacilityId], [DoctorId], [Status], [MustChangePassword], [CreatedAt])
-    VALUES (${esc(u.id)}, ${esc(u.email)}, NULL, ${esc(u.name)}, ${esc(u.phone)}, ${esc(u.role)}, ${esc(u.avatar)}, ${esc(u.facilityId)}, ${esc(u.doctorId)}, 'active', 0, ${esc(u.createdAt)});
+    VALUES (${esc(u.id)}, ${esc(u.email)}, NULL, ${esc(u.name)}, ${esc(u.phone)}, ${esc(u.role)}, ${esc(u.avatar)}, ${esc(u.facilityId)}, ${esc(u.doctorId)}, ${esc(u.status || 'active')}, 0, ${esc(u.createdAt)});
 END
 `;
 }

@@ -7,6 +7,7 @@ export interface User {
   phone: string;
   role: UserRole;
   avatar: string;
+  status?: 'active' | 'locked';
   facilityId?: string; // If FACILITY_ADMIN
   doctorId?: string; // If DOCTOR
   createdAt: string;
