@@ -1,15 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { appointmentService, facilityService, doctorService } from '../../services/api';
 import { Appointment, Facility, Doctor, AppointmentStatus } from '../../types';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import {
-  Search, Calendar, Download, Edit3, Eye, ChevronLeft, ChevronRight, Check
+  Search, Calendar, Download, Edit3, Eye, ChevronLeft, ChevronRight, Check, Building2, RefreshCw
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { useToast } from '../../context/ToastContext';
+import { useAuth } from '../../context/AuthContext';
 
 export default function AdminAppointmentsPage() {
+  const { user } = useAuth();
+  const isFacilityAdmin = user?.role === 'FACILITY_ADMIN' && Boolean(user?.facilityId);
+
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [doctors, setDoctors] = useState<Doctor[]>([]);
@@ -32,21 +36,42 @@ export default function AdminAppointmentsPage() {
   const [statusModalApt, setStatusModalApt] = useState<Appointment | null>(null);
   const [newStatus, setNewStatus] = useState<AppointmentStatus>('CONFIRMED');
 
+  const loadData = useCallback(async (showSpinner = true) => {
+    if (showSpinner) setLoading(true);
+    const [apts, facs, docs] = await Promise.all([
+      isFacilityAdmin && user?.facilityId
+        ? appointmentService.getByFacility(user.facilityId)
+        : appointmentService.getAll(),
+      facilityService.getAll(),
+      doctorService.getAll()
+    ]);
+    setAppointments(apts);
+    setFacilities(facs);
+    setDoctors(docs);
+    if (showSpinner) setLoading(false);
+  }, [isFacilityAdmin, user?.facilityId]);
+
   useEffect(() => {
-    async function load() {
-      setLoading(true);
-      const [apts, facs, docs] = await Promise.all([
-        appointmentService.getAll(),
-        facilityService.getAll(),
-        doctorService.getAll()
-      ]);
-      setAppointments(apts);
-      setFacilities(facs);
-      setDoctors(docs);
-      setLoading(false);
-    }
-    load();
-  }, []);
+    loadData(true);
+
+    const handleFocus = () => loadData(false);
+    const handleStorage = (e: Event) => {
+      const customEvt = e as CustomEvent;
+      if (customEvt.detail?.key === 'APPOINTMENTS') {
+        loadData(false);
+      }
+    };
+    window.addEventListener('focus', handleFocus);
+    window.addEventListener('medibook:storage_updated', handleStorage);
+    return () => {
+      window.removeEventListener('focus', handleFocus);
+      window.removeEventListener('medibook:storage_updated', handleStorage);
+    };
+  }, [loadData]);
+
+  const currentFacility = isFacilityAdmin
+    ? facilities.find(f => f.id === user?.facilityId)
+    : undefined;
 
   // Khóa cuộn trang nền khi mở bất kỳ modal nào để chống giật trang
   useEffect(() => {
@@ -74,14 +99,21 @@ export default function AdminAppointmentsPage() {
   const filtered = appointments.filter(a => {
     const pName = a.patientProfile?.fullName || '';
     const pPhone = a.patientProfile?.phone || '';
+    const doc = a.doctorId ? doctors.find(d => d.id === a.doctorId) : undefined;
     const docName = getDoctorName(a.doctorId);
+    const effectiveFacilityId = a.facilityId || doc?.facilityId;
+
+    if (isFacilityAdmin && user?.facilityId && effectiveFacilityId !== user.facilityId) {
+      return false;
+    }
+
     const matchSearch =
       pName.toLowerCase().includes(search.toLowerCase()) ||
       a.bookingCode.toLowerCase().includes(search.toLowerCase()) ||
       pPhone.includes(search) ||
       docName.toLowerCase().includes(search.toLowerCase());
     const matchStatus = statusFilter === 'ALL' || a.status === statusFilter;
-    const matchFacility = facilityFilter === 'ALL' || a.facilityId === facilityFilter;
+    const matchFacility = isFacilityAdmin || facilityFilter === 'ALL' || effectiveFacilityId === facilityFilter;
     const matchDate = !dateRange || a.bookingDate === dateRange;
     return matchSearch && matchStatus && matchFacility && matchDate;
   });
@@ -121,9 +153,20 @@ export default function AdminAppointmentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Quản lý Lịch khám</h1>
-          <p className="text-sm text-gray-500">Toàn bộ danh sách đăng ký khám bệnh viện, phòng khám và bác sĩ</p>
+          {isFacilityAdmin ? (
+            <p className="text-sm text-teal-700 font-medium flex items-center gap-1.5 mt-0.5">
+              <Building2 className="w-4 h-4 shrink-0" />
+              Cơ sở đang quản lý: {currentFacility?.name || user?.facilityId}
+            </p>
+          ) : (
+            <p className="text-sm text-gray-500">Toàn bộ danh sách đăng ký khám bệnh viện, phòng khám và bác sĩ</p>
+          )}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <Button variant="outline" size="sm" onClick={() => loadData(true)}>
+            <RefreshCw className="w-4 h-4 mr-1.5" />
+            Làm mới
+          </Button>
           <div className="flex bg-gray-100 p-1 rounded-xl">
             <button
               onClick={() => setViewMode('TABLE')}
@@ -173,16 +216,18 @@ export default function AdminAppointmentsPage() {
           <option value="CANCELLED">Đã hủy</option>
         </select>
 
-        <select
-          value={facilityFilter}
-          onChange={(e) => setFacilityFilter(e.target.value)}
-          className="px-3 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary max-w-[200px]"
-        >
-          <option value="ALL">Tất cả Cơ sở y tế</option>
-          {facilities.map(f => (
-            <option key={f.id} value={f.id}>{f.name}</option>
-          ))}
-        </select>
+        {!isFacilityAdmin && (
+          <select
+            value={facilityFilter}
+            onChange={(e) => setFacilityFilter(e.target.value)}
+            className="px-3 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary max-w-[200px]"
+          >
+            <option value="ALL">Tất cả Cơ sở y tế</option>
+            {facilities.map(f => (
+              <option key={f.id} value={f.id}>{f.name}</option>
+            ))}
+          </select>
+        )}
 
         <input
           type="date"

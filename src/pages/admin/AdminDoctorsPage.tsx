@@ -22,7 +22,8 @@ export default function AdminDoctorsPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { showToast } = useToast();
   const { user: currentUser } = useAuth();
-  const isAdmin = currentUser?.role === 'SUPER_ADMIN' || !currentUser;
+  const isFacilityAdmin = currentUser?.role === 'FACILITY_ADMIN' && Boolean(currentUser?.facilityId);
+  const isAdmin = currentUser?.role === 'SUPER_ADMIN' || currentUser?.role === 'FACILITY_ADMIN' || !currentUser;
 
   // Account visibility & copy state
   const [showPasswords, setShowPasswords] = useState<Record<string, boolean>>({});
@@ -41,6 +42,10 @@ export default function AdminDoctorsPage() {
   const [quickPhotoDoctor, setQuickPhotoDoctor] = useState<Doctor | null>(null);
   const [quickPhotoAvatar, setQuickPhotoAvatar] = useState<string>('');
 
+  // Delete Confirmation Modal
+  const [deletingDoctor, setDeletingDoctor] = useState<Doctor | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
   // Form State
   const [formData, setFormData] = useState({
     title: 'ThS. BS' as Doctor['title'],
@@ -55,6 +60,7 @@ export default function AdminDoctorsPage() {
     price: 300000,
     experienceYears: 10,
     intro: '',
+    isFeaturedHome: true,
   });
 
   const generateRandomPassword = () => {
@@ -146,7 +152,7 @@ export default function AdminDoctorsPage() {
     // Lắng nghe sự kiện lưu storage để cập nhật đồng bộ
     const handleStorageUpdate = (e: Event) => {
       const customEvt = e as CustomEvent;
-      if (customEvt.detail?.key === 'DOCTORS') {
+      if (customEvt.detail?.key === 'DOCTORS' || customEvt.detail?.key === 'DELETED_DOCTORS') {
         doctorService.getAll().then(docs => setDoctors(docs));
       }
     };
@@ -156,26 +162,34 @@ export default function AdminDoctorsPage() {
 
   // Khóa cuộn trang nền khi mở bất kỳ modal nào để chống giật trang
   useEffect(() => {
-    if (isModalOpen || quickPhotoDoctor) {
+    if (isModalOpen || quickPhotoDoctor || deletingDoctor) {
       const originalOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       return () => {
         document.body.style.overflow = originalOverflow;
       };
     }
-  }, [isModalOpen, quickPhotoDoctor]);
+  }, [isModalOpen, quickPhotoDoctor, deletingDoctor]);
+
+  const ownFacility = isFacilityAdmin
+    ? facilities.find(f => f.id === currentUser?.facilityId)
+    : undefined;
 
   const filtered = doctors.filter(doc => {
+    if (isFacilityAdmin && currentUser?.facilityId && doc.facilityId !== currentUser.facilityId) {
+      return false;
+    }
     const matchSearch = doc.fullName.toLowerCase().includes(search.toLowerCase()) ||
                         doc.title.toLowerCase().includes(search.toLowerCase()) ||
                         doc.workplace.toLowerCase().includes(search.toLowerCase());
-    const matchFacility = facilityFilter === 'ALL' || doc.facilityId === facilityFilter;
+    const matchFacility = isFacilityAdmin || facilityFilter === 'ALL' || doc.facilityId === facilityFilter;
     const matchSpecialty = specialtyFilter === 'ALL' || doc.specialtyIds?.includes(specialtyFilter);
     return matchSearch && matchFacility && matchSpecialty;
   });
 
   const handleOpenAdd = () => {
     setEditingDoctor(null);
+    const defaultFac = ownFacility || facilities[0];
     setFormData({
       title: 'ThS. BS',
       fullName: '',
@@ -183,12 +197,13 @@ export default function AdminDoctorsPage() {
       accountPassword: generateRandomPassword(),
       avatar: DOCTOR_PHOTOS_MALE[0],
       specialtyId: specialties[0]?.id || 'tim-mach',
-      facilityId: facilities[0]?.id || 'bv-medicare-saigon',
-      workplace: facilities[0]?.name || 'Bệnh viện Đa khoa Quốc tế MediCare Sài Gòn',
-      clinicAddress: facilities[0]?.address?.full || '182 Nguyễn Đình Chiểu, P. Võ Thị Sáu, Q.3, TP.HCM',
+      facilityId: (isFacilityAdmin && currentUser?.facilityId) || defaultFac?.id || 'bv-medicare-saigon',
+      workplace: defaultFac?.name || 'Bệnh viện Đa khoa Quốc tế MediCare Sài Gòn',
+      clinicAddress: defaultFac?.address?.full || '182 Nguyễn Đình Chiểu, P. Võ Thị Sáu, Q.3, TP.HCM',
       price: 300000,
       experienceYears: 10,
       intro: '',
+      isFeaturedHome: true,
     });
     setIsModalOpen(true);
   };
@@ -208,8 +223,20 @@ export default function AdminDoctorsPage() {
       price: doc.price,
       experienceYears: doc.experienceYears,
       intro: doc.intro || '',
+      isFeaturedHome: doc.isFeaturedHome,
     });
     setIsModalOpen(true);
+  };
+
+  const createDoctorSlug = (title: string, fullName: string) => {
+    const base = `${title} ${fullName}`
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return `${base || 'bac-si'}-${Date.now().toString(36).slice(-4)}`;
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -221,41 +248,53 @@ export default function AdminDoctorsPage() {
 
     const normalizedName = formData.fullName.toLowerCase()
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
       .replace(/[^a-z0-9]/g, '');
     const doctorEmail = formData.email.trim() || `bs.${normalizedName || 'bacsi'}@medibook.vn`;
     const doctorPassword = formData.accountPassword.trim() || 'Doctor@123';
+
+    const enforcedFacilityId = (isFacilityAdmin && currentUser?.facilityId)
+      ? currentUser.facilityId
+      : (formData.facilityId || editingDoctor?.facilityId || 'bv-medicare-saigon');
 
     try {
       setIsSubmitting(true);
       if (editingDoctor) {
         const updated = await doctorService.update(editingDoctor.id, {
           title: formData.title,
-          fullName: formData.fullName,
+          fullName: formData.fullName.trim(),
           avatar: formData.avatar,
           email: doctorEmail,
           accountPassword: doctorPassword,
+          specialtyIds: formData.specialtyId
+            ? [formData.specialtyId]
+            : (editingDoctor.specialtyIds?.length ? editingDoctor.specialtyIds : ['tim-mach']),
+          facilityId: enforcedFacilityId,
           price: Number(formData.price),
           experienceYears: Number(formData.experienceYears),
           workplace: formData.workplace,
           clinicAddress: formData.clinicAddress,
           intro: formData.intro,
+          isFeaturedHome: formData.isFeaturedHome,
+          status: editingDoctor.status || 'ACTIVE',
         });
         if (updated) {
           setDoctors(prev => prev.map(d => d.id === updated.id ? updated : d));
-          syncDoctorUser(editingDoctor.id, formData.fullName, formData.title, doctorEmail, doctorPassword, formData.facilityId, formData.avatar);
+          syncDoctorUser(editingDoctor.id, formData.fullName.trim(), formData.title, doctorEmail, doctorPassword, enforcedFacilityId, formData.avatar);
           showToast('success', `Đã cập nhật thông tin và tài khoản bác sĩ ${formData.fullName}`);
         }
       } else {
+        const nowIso = new Date().toISOString();
         const created = await doctorService.create({
           title: formData.title,
-          fullName: formData.fullName,
-          slug: formData.fullName.toLowerCase().replace(/\s+/g, '-'),
+          fullName: formData.fullName.trim(),
+          slug: createDoctorSlug(formData.title, formData.fullName.trim()),
           avatar: formData.avatar || DOCTOR_PHOTOS_MALE[0],
           gender: 'NAM',
           email: doctorEmail,
           accountPassword: doctorPassword,
           specialtyIds: [formData.specialtyId || 'tim-mach'],
-          facilityId: formData.facilityId || 'bv-medicare-saigon',
+          facilityId: enforcedFacilityId,
           workplace: formData.workplace,
           clinicAddress: formData.clinicAddress,
           experienceYears: Number(formData.experienceYears),
@@ -263,7 +302,7 @@ export default function AdminDoctorsPage() {
           diseasesTreated: ['Khám sức khỏe tổng quát', 'Nội khoa'],
           price: Number(formData.price),
           isVerified: true,
-          isFeaturedHome: false,
+          isFeaturedHome: formData.isFeaturedHome,
           isOnlineConsultAvailable: true,
           isOnlineNow: false,
           status: 'ACTIVE',
@@ -273,10 +312,12 @@ export default function AdminDoctorsPage() {
           consultationsCount: 0,
           training: [{ year: '2015', title: 'Bác sĩ Đa khoa', institution: 'Đại học Y Dược TP.HCM' }],
           experience: [{ period: '2015 - Nay', role: 'Bác sĩ chuyên khoa', workplace: formData.workplace }],
-          awards: []
+          awards: [],
+          createdAt: nowIso,
+          updatedAt: nowIso
         });
-        setDoctors(prev => [created, ...prev]);
-        syncDoctorUser(created.id, formData.fullName, formData.title, doctorEmail, doctorPassword, formData.facilityId, formData.avatar);
+        setDoctors(prev => [created, ...prev.filter(d => d.id !== created.id)]);
+        syncDoctorUser(created.id, formData.fullName.trim(), formData.title, doctorEmail, doctorPassword, enforcedFacilityId, formData.avatar);
         showToast('success', `Đã tạo bác sĩ và tài khoản đăng nhập cho ${formData.fullName}`);
       }
       setIsModalOpen(false);
@@ -285,7 +326,7 @@ export default function AdminDoctorsPage() {
       if (err.name === 'QuotaExceededError' || err.message?.includes('Bộ nhớ')) {
         showToast('error', 'Bộ nhớ trình duyệt đã đầy, hãy dùng link ảnh thay vì tải ảnh nặng.');
       } else {
-        showToast('error', 'Đã xảy ra lỗi khi lưu thông tin bác sĩ.');
+        showToast('error', err?.message || 'Đã xảy ra lỗi khi lưu thông tin bác sĩ.');
       }
     } finally {
       setIsSubmitting(false);
@@ -317,11 +358,21 @@ export default function AdminDoctorsPage() {
     }
   };
 
-  const handleDelete = async (id: string, name: string) => {
-    if (!confirm(`Bạn có chắc muốn xóa bác sĩ ${name}?`)) return;
-    await doctorService.delete(id);
-    setDoctors(prev => prev.filter(d => d.id !== id));
-    showToast('success', `Đã xóa bác sĩ ${name}`);
+  const handleConfirmDelete = async () => {
+    if (!deletingDoctor || isDeleting) return;
+    const target = deletingDoctor;
+    try {
+      setIsDeleting(true);
+      await doctorService.delete(target.id);
+      setDoctors(prev => prev.filter(d => d.id !== target.id));
+      setDeletingDoctor(null);
+      showToast('success', `Đã xóa bác sĩ ${target.fullName}`);
+    } catch (err: any) {
+      console.error('Error deleting doctor:', err);
+      showToast('error', err?.message || `Không thể xóa bác sĩ ${target.fullName}`);
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   return (
@@ -329,7 +380,11 @@ export default function AdminDoctorsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Quản lý Bác sĩ</h1>
-          <p className="text-xs text-gray-500 mt-1">Danh sách bác sĩ, chuyên khoa, lịch khám và cập nhật ảnh hồ sơ</p>
+          <p className="text-xs text-gray-500 mt-1">
+            {isFacilityAdmin
+              ? `Đội ngũ bác sĩ thuộc cơ sở: ${ownFacility?.name || currentUser?.facilityId}`
+              : 'Danh sách bác sĩ, chuyên khoa, lịch khám và cập nhật ảnh hồ sơ'}
+          </p>
         </div>
         <Button onClick={handleOpenAdd} className="flex items-center gap-1.5 self-start sm:self-auto bg-[#1A73E8] text-white">
           <Plus className="w-4 h-4" /> Thêm Bác sĩ
@@ -349,16 +404,18 @@ export default function AdminDoctorsPage() {
           />
         </div>
         <div className="flex gap-2 w-full sm:w-auto">
-          <select
-            value={facilityFilter}
-            onChange={(e) => setFacilityFilter(e.target.value)}
-            className="px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs font-medium text-gray-700"
-          >
-            <option value="ALL">Tất cả Cơ sở y tế</option>
-            {facilities.map(f => (
-              <option key={f.id} value={f.id}>{f.name}</option>
-            ))}
-          </select>
+          {!isFacilityAdmin && (
+            <select
+              value={facilityFilter}
+              onChange={(e) => setFacilityFilter(e.target.value)}
+              className="px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs font-medium text-gray-700"
+            >
+              <option value="ALL">Tất cả Cơ sở y tế</option>
+              {facilities.map(f => (
+                <option key={f.id} value={f.id}>{f.name}</option>
+              ))}
+            </select>
+          )}
           <select
             value={specialtyFilter}
             onChange={(e) => setSpecialtyFilter(e.target.value)}
@@ -528,7 +585,7 @@ export default function AdminDoctorsPage() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => handleDelete(doc.id, doc.fullName)}
+                          onClick={() => setDeletingDoctor(doc)}
                           className="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                           title="Xóa"
                         >
@@ -543,6 +600,54 @@ export default function AdminDoctorsPage() {
           </table>
         </div>
       </div>
+
+      {/* Delete Confirmation Modal */}
+      {deletingDoctor && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-2xs flex items-center justify-center p-4 overscroll-contain">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="font-bold text-gray-900 text-base">Xác nhận xóa bác sĩ</h3>
+                <p className="text-xs text-slate-500 mt-1">
+                  Bạn có chắc chắn muốn xóa bác sĩ{' '}
+                  <strong className="text-slate-800">{deletingDoctor.title} {deletingDoctor.fullName}</strong>?
+                  Hành động này sẽ gỡ bác sĩ khỏi danh sách hiển thị, trang chủ và cơ sở dữ liệu.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => !isDeleting && setDeletingDoctor(null)}
+                className="text-gray-400 hover:text-gray-600 p-1 rounded-lg cursor-pointer"
+                disabled={isDeleting}
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setDeletingDoctor(null)}
+                disabled={isDeleting}
+              >
+                Hủy bỏ
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                onClick={handleConfirmDelete}
+                isLoading={isDeleting}
+                disabled={isDeleting}
+                className="bg-rose-600 hover:bg-rose-700 text-white"
+              >
+                Xóa bác sĩ
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Quick Change Avatar Modal */}
       {quickPhotoDoctor && (
@@ -725,6 +830,7 @@ export default function AdminDoctorsPage() {
                   <label className="font-semibold text-gray-700 block mb-1">Cơ sở trực thuộc</label>
                   <select
                     value={formData.facilityId}
+                    disabled={isFacilityAdmin}
                     onChange={(e) => {
                       const fac = facilities.find(f => f.id === e.target.value);
                       setFormData({
@@ -734,7 +840,7 @@ export default function AdminDoctorsPage() {
                         clinicAddress: fac?.address?.full || formData.clinicAddress
                       });
                     }}
-                    className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs"
+                    className={`w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs ${isFacilityAdmin ? 'opacity-70 cursor-not-allowed' : ''}`}
                   >
                     {facilities.map(f => (
                       <option key={f.id} value={f.id}>{f.name}</option>
@@ -798,6 +904,16 @@ export default function AdminDoctorsPage() {
                   className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs"
                 />
               </div>
+
+              <label className="flex items-center gap-2 text-xs font-medium text-gray-700">
+                <input
+                  type="checkbox"
+                  checked={formData.isFeaturedHome}
+                  onChange={(e) => setFormData({ ...formData, isFeaturedHome: e.target.checked })}
+                  className="rounded border-gray-300 text-primary focus:ring-primary"
+                />
+                Hiển thị bác sĩ trong mục nổi bật ở trang chủ
+              </label>
 
               <div className="pt-3 border-t border-gray-100 flex justify-end gap-2">
                 <Button

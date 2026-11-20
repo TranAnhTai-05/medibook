@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { appointmentService } from '../../services/api';
+import { appointmentService, DoctorService } from '../../services/api';
 import { Appointment } from '../../types';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
@@ -18,14 +18,34 @@ export default function DoctorAppointmentsPage() {
   const [selectedApt, setSelectedApt] = useState<Appointment | null>(null);
 
   useEffect(() => {
+    let active = true;
     async function loadData() {
       setLoading(true);
-      const res = await appointmentService.getByDoctorId(user?.doctorId || 'bs-nguyen-van-an');
-      setAppointments(res);
-      setLoading(false);
+      let targetDoctorId = user?.doctorId || '';
+      if (!targetDoctorId && user) {
+        const docs = await DoctorService.getAll();
+        const emailLower = user.email?.trim().toLowerCase();
+        const matched = docs.find((d) =>
+          d.userId === user.id || (emailLower && d.email?.trim().toLowerCase() === emailLower)
+        );
+        targetDoctorId = matched?.id || '';
+      }
+      const res = targetDoctorId
+        ? await appointmentService.getByDoctorId(targetDoctorId)
+        : (user?.role === 'SUPER_ADMIN' ? await appointmentService.getAll() : []);
+      if (active) {
+        setAppointments(res);
+        setLoading(false);
+      }
     }
     loadData();
-  }, [user?.doctorId]);
+    const handleFocus = () => loadData();
+    window.addEventListener('focus', handleFocus);
+    return () => {
+      active = false;
+      window.removeEventListener('focus', handleFocus);
+    };
+  }, [user?.doctorId, user?.id, user?.email, user?.role]);
 
   const filtered = appointments.filter(apt => {
     const pName = apt.patientProfile?.fullName || '';

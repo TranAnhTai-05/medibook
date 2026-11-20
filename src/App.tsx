@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { ScrollManager } from './components/common/ScrollManager';
+import { DoctorService } from './services/api';
 
 // Layouts
 import { SiteLayout } from './layouts/SiteLayout';
@@ -110,6 +111,48 @@ function RequireAdmin({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+function DoctorProfileRedirect() {
+  const { user } = useAuth();
+  const [targetPath, setTargetPath] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    async function resolveDoctorProfile() {
+      const allDoctors = await DoctorService.getAll();
+      const emailLower = user?.email?.trim().toLowerCase();
+      const matched = allDoctors.find((d) =>
+        (user?.doctorId && d.id === user.doctorId) ||
+        (user?.id && d.userId === user.id) ||
+        (emailLower && d.email?.trim().toLowerCase() === emailLower)
+      );
+
+      if (!active) return;
+      if (matched) {
+        setTargetPath(`/dat-kham/bac-si/${matched.slug || matched.id}`);
+      } else if (user?.doctorId) {
+        setTargetPath(`/dat-kham/bac-si/${user.doctorId}`);
+      } else {
+        setTargetPath('/dat-kham/bac-si/tim-kiem');
+      }
+    }
+
+    resolveDoctorProfile();
+    return () => {
+      active = false;
+    };
+  }, [user?.doctorId, user?.id, user?.email]);
+
+  if (!targetPath) {
+    return (
+      <div className="py-16 text-center text-xs text-slate-500">
+        Đang mở hồ sơ bác sĩ...
+      </div>
+    );
+  }
+
+  return <Navigate to={targetPath} replace />;
+}
+
 export default function App() {
   return (
     <Router>
@@ -203,7 +246,7 @@ export default function App() {
               <Route path="lich-lam-viec" element={<DoctorSchedulePage />} />
               <Route path="tu-van" element={<DoctorConsultationPortalPage />} />
               <Route path="tin-nhan" element={<DoctorConsultationPortalPage />} />
-              <Route path="ho-so" element={<Navigate to="/dat-kham/bac-si/bs-nguyen-van-an" replace />} />
+              <Route path="ho-so" element={<DoctorProfileRedirect />} />
               <Route path="thong-ke" element={<DoctorStatsPage />} />
             </Route>
 

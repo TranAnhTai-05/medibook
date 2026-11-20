@@ -23,6 +23,11 @@ import { DateStrip } from '../components/ui/DateStrip';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { ROUTES } from '../lib/routes';
+import {
+  DoctorWeeklySchedule,
+  computeSlotsForDate,
+  findFirstAvailableDate
+} from '../utils/doctorSchedule';
 
 export const DoctorDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -38,9 +43,11 @@ export const DoctorDetailPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'info' | 'intro' | 'diseases' | 'reviews'>('info');
 
   // Booking strip state
-  const todayStr = new Date().toISOString().split('T')[0];
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   const [selectedDate, setSelectedDate] = useState(todayStr);
   const [selectedSlot, setSelectedSlot] = useState<string>('');
+  const [doctorSchedule, setDoctorSchedule] = useState<DoctorWeeklySchedule | null>(null);
   const [availableSlots, setAvailableSlots] = useState<{ morning: string[]; afternoon: string[] }>({
     morning: [],
     afternoon: []
@@ -73,11 +80,50 @@ export const DoctorDetailPage: React.FC = () => {
   }, [slug]);
 
   useEffect(() => {
+    if (!doctor?.id) return;
+    let active = true;
+
+    const loadSchedule = async () => {
+      const cfg = await DoctorService.getSchedule(doctor.id);
+      if (!active) return;
+      setDoctorSchedule(cfg);
+      setSelectedDate((prevDate) => {
+        const currentCheck = computeSlotsForDate(prevDate, cfg);
+        if (!currentCheck.isBusy) return prevDate;
+        const firstOpen = findFirstAvailableDate(cfg, 14);
+        return firstOpen || prevDate;
+      });
+    };
+
+    loadSchedule();
+
+    const handleRefresh = (e?: Event) => {
+      if (e && e.type === 'medibook:storage_updated') {
+        const detail = (e as CustomEvent).detail;
+        if (detail?.key !== 'DOCTOR_SCHEDULE') return;
+      }
+      loadSchedule();
+    };
+    window.addEventListener('focus', handleRefresh);
+    window.addEventListener('medibook:storage_updated', handleRefresh);
+    return () => {
+      active = false;
+      window.removeEventListener('focus', handleRefresh);
+      window.removeEventListener('medibook:storage_updated', handleRefresh);
+    };
+  }, [doctor?.id]);
+
+  useEffect(() => {
     if (doctor) {
-      DoctorService.getAvailableSlots(doctor.id, selectedDate).then(setAvailableSlots);
+      if (doctorSchedule) {
+        const { morning, afternoon } = computeSlotsForDate(selectedDate, doctorSchedule);
+        setAvailableSlots({ morning, afternoon });
+      } else {
+        DoctorService.getAvailableSlots(doctor.id, selectedDate).then(setAvailableSlots);
+      }
       setSelectedSlot('');
     }
-  }, [doctor, selectedDate]);
+  }, [doctor, selectedDate, doctorSchedule]);
 
   useEffect(() => {
     if (doctor && user?.id) {
@@ -115,6 +161,10 @@ export const DoctorDetailPage: React.FC = () => {
   };
 
   const handleProceedBooking = (overrideSlot?: string) => {
+    if (doctorSchedule && computeSlotsForDate(selectedDate, doctorSchedule).isBusy) {
+      showToast('Bác sĩ bận vào ngày đã chọn, vui lòng chọn ngày khám khác', 'error');
+      return;
+    }
     const slotToBook = overrideSlot || selectedSlot;
     if (!slotToBook) {
       showToast('Vui lòng chọn khung giờ khám trước khi tiếp tục', 'error');
@@ -378,7 +428,11 @@ export const DoctorDetailPage: React.FC = () => {
               <Calendar className="w-4 h-4 text-[#1A73E8]" />
               <span>Chọn ngày khám</span>
             </label>
-            <DateStrip selectedDate={selectedDate} onSelectDate={setSelectedDate} />
+            <DateStrip
+              selectedDate={selectedDate}
+              onSelectDate={setSelectedDate}
+              weeklySchedule={doctorSchedule}
+            />
           </div>
 
           {/* Time Slots (Morning / Afternoon) */}
@@ -388,47 +442,63 @@ export const DoctorDetailPage: React.FC = () => {
               <span>Chọn khung giờ</span>
             </label>
 
-            {/* Buổi sáng */}
-            <div>
-              <p className="text-[11px] font-bold text-slate-400 mb-1.5">Buổi sáng</p>
-              <div className="grid grid-cols-3 gap-2">
-                {availableSlots.morning.map((slot) => (
-                  <button
-                    key={slot}
-                    type="button"
-                    onClick={() => handleProceedBooking(slot)}
-                    className={`py-2 px-1 text-xs font-semibold rounded-xl border transition-all cursor-pointer text-center ${
-                      selectedSlot === slot
-                        ? 'bg-[#1A73E8] text-white border-[#1A73E8] shadow-sm'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#1A73E8] hover:text-[#1A73E8]'
-                    }`}
-                  >
-                    {slot.split(' - ')[0]}
-                  </button>
-                ))}
+            {availableSlots.morning.length === 0 && availableSlots.afternoon.length === 0 ? (
+              <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium text-center">
+                Bác sĩ bận / không nhận lịch vào ngày này. Vui lòng chọn ngày khám khác còn chỗ trống.
               </div>
-            </div>
+            ) : (
+              <>
+                {/* Buổi sáng */}
+                <div>
+                  <p className="text-[11px] font-bold text-slate-400 mb-1.5">Buổi sáng</p>
+                  {availableSlots.morning.length > 0 ? (
+                    <div className="grid grid-cols-3 gap-2">
+                      {availableSlots.morning.map((slot) => (
+                        <button
+                          key={slot}
+                          type="button"
+                          onClick={() => handleProceedBooking(slot)}
+                          className={`py-2 px-1 text-xs font-semibold rounded-xl border transition-all cursor-pointer text-center ${
+                            selectedSlot === slot
+                              ? 'bg-[#1A73E8] text-white border-[#1A73E8] shadow-sm'
+                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#1A73E8] hover:text-[#1A73E8]'
+                          }`}
+                        >
+                          {slot.split(' - ')[0]}
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-slate-400 italic py-1.5">Bác sĩ nghỉ buổi sáng</p>
+                  )}
+                </div>
 
-            {/* Buổi chiều */}
-            <div className="pt-2">
-              <p className="text-[11px] font-bold text-slate-400 mb-1.5">Buổi chiều</p>
-              <div className="grid grid-cols-3 gap-2">
-                {availableSlots.afternoon.map((slot) => (
-                  <button
-                    key={slot}
-                    type="button"
-                    onClick={() => handleProceedBooking(slot)}
-                    className={`py-2 px-1 text-xs font-semibold rounded-xl border transition-all cursor-pointer text-center ${
-                      selectedSlot === slot
-                        ? 'bg-[#1A73E8] text-white border-[#1A73E8] shadow-sm'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#1A73E8] hover:text-[#1A73E8]'
-                    }`}
-                  >
-                    {slot.split(' - ')[0]}
-                  </button>
-                ))}
-              </div>
-            </div>
+                {/* Buổi chiều */}
+                <div className="pt-2">
+                  <p className="text-[11px] font-bold text-slate-400 mb-1.5">Buổi chiều</p>
+                  {availableSlots.afternoon.length > 0 ? (
+                    <div className="grid grid-cols-3 gap-2">
+                      {availableSlots.afternoon.map((slot) => (
+                        <button
+                          key={slot}
+                          type="button"
+                          onClick={() => handleProceedBooking(slot)}
+                          className={`py-2 px-1 text-xs font-semibold rounded-xl border transition-all cursor-pointer text-center ${
+                            selectedSlot === slot
+                              ? 'bg-[#1A73E8] text-white border-[#1A73E8] shadow-sm'
+                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#1A73E8] hover:text-[#1A73E8]'
+                          }`}
+                        >
+                          {slot.split(' - ')[0]}
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-slate-400 italic py-1.5">Bác sĩ nghỉ buổi chiều</p>
+                  )}
+                </div>
+              </>
+            )}
           </div>
 
           {/* Hotline notice */}

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Search, Stethoscope, Building2, Sparkles, ArrowRight } from 'lucide-react';
 import { Doctor, Facility, Specialty } from '../../types';
 import { DoctorService, FacilityService, SpecialtyService } from '../../services/api';
+import { STORAGE_KEYS } from '../../services/storage';
 import { ROUTES } from '../../lib/routes';
 import { DoctorAvatar } from '../ui/DoctorAvatar';
 
@@ -36,15 +37,50 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   }, []);
 
   useEffect(() => {
-    Promise.all([
-      DoctorService.getAll(),
-      FacilityService.getAll(),
-      SpecialtyService.getAll()
-    ]).then(([docs, facs, specs]) => {
-      setAllDoctors(docs);
-      setAllFacilities(facs);
-      setAllSpecialties(specs);
-    });
+    let isMounted = true;
+    const loadSearchCatalog = () => {
+      Promise.all([
+        DoctorService.getAll(),
+        FacilityService.getAll(),
+        SpecialtyService.getAll()
+      ]).then(([docs, facs, specs]) => {
+        if (!isMounted) return;
+        setAllDoctors(docs);
+        setAllFacilities(facs);
+        setAllSpecialties(specs);
+      });
+    };
+
+    loadSearchCatalog();
+
+    const handleCustomStorageUpdate = (e: Event) => {
+      const customEvt = e as CustomEvent;
+      if (
+        customEvt.detail?.key === 'DOCTORS' ||
+        customEvt.detail?.key === 'DELETED_DOCTORS' ||
+        customEvt.detail?.key === 'FACILITIES'
+      ) {
+        loadSearchCatalog();
+      }
+    };
+    const handleNativeStorageUpdate = (e: StorageEvent) => {
+      if (
+        !e.key ||
+        e.key === STORAGE_KEYS.DOCTORS ||
+        e.key === STORAGE_KEYS.DELETED_DOCTORS ||
+        e.key === STORAGE_KEYS.FACILITIES
+      ) {
+        loadSearchCatalog();
+      }
+    };
+
+    window.addEventListener('medibook:storage_updated', handleCustomStorageUpdate);
+    window.addEventListener('storage', handleNativeStorageUpdate);
+    return () => {
+      isMounted = false;
+      window.removeEventListener('medibook:storage_updated', handleCustomStorageUpdate);
+      window.removeEventListener('storage', handleNativeStorageUpdate);
+    };
   }, []);
 
   // Filter grouped results

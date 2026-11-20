@@ -114,8 +114,7 @@ export const AccountOverviewPage: React.FC = () => {
             <ShieldCheck className="w-5 h-5" />
           </div>
           <p className="text-xs text-slate-500 font-semibold uppercase">Bảo hiểm Y tế (BHYT)</p>
-          <p className="text-sm font-bold text-slate-900">DN4790123456789</p>
-          <span className="text-xs text-emerald-600 font-medium block pt-1">Đã liên kết thành công</span>
+          <p className="text-sm font-semibold text-slate-600">Cập nhật tại cơ sở y tế</p>
         </div>
       </div>
     </div>

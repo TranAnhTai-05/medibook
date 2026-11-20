@@ -51,11 +51,12 @@ export const LoginPage: React.FC = () => {
 
     if (res.success) {
       showToast('Đăng nhập thành công!', 'success');
+      if (res.warning) showToast(res.warning, 'warning');
       const role = res.user?.role || user?.role;
       const cleanEmail = email.trim().toLowerCase();
       if (role === 'DOCTOR' || cleanEmail === 'bacsi@medibook.vn' || cleanEmail.includes('bacsi') || cleanEmail.includes('doctor')) {
         navigate('/bac-si-portal', { replace: true });
-      } else if (role === 'SUPER_ADMIN' || role === 'FACILITY_ADMIN' || role === 'EDITOR' || cleanEmail.includes('admin') || cleanEmail.includes('editor') || cleanEmail.includes('bientap')) {
+      } else if (role === 'SUPER_ADMIN' || role === 'FACILITY_ADMIN' || role === 'EDITOR' || cleanEmail.includes('admin') || cleanEmail.includes('coso') || cleanEmail.includes('editor') || cleanEmail.includes('bientap')) {
         navigate('/admin', { replace: true });
       } else if (from && from !== '/dang-nhap' && from !== '/login') {
         navigate(from, { replace: true });
@@ -232,61 +233,6 @@ export const LoginPage: React.FC = () => {
           </Link>
         </div>
 
-        {/* Quick Credentials Helper */}
-        <div className="pt-2 border-t border-dashed border-slate-200">
-          <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 text-center">
-            Chọn nhanh tài khoản thử nghiệm
-          </p>
-          <div className="grid grid-cols-2 gap-2 text-[11px]">
-            <button
-              type="button"
-              onClick={() => {
-                setEmail('admin@medibook.vn');
-                setPassword('Admin@123456');
-              }}
-              className="p-2 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-left transition-colors cursor-pointer"
-            >
-              <div className="font-bold text-slate-800">Super Admin</div>
-              <div className="text-[10px] text-slate-500 truncate">admin@medibook.vn</div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setEmail('editor@medibook.vn');
-                setPassword('Editor@123456');
-              }}
-              className="p-2 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-left transition-colors cursor-pointer"
-            >
-              <div className="font-bold text-slate-800">Biên tập viên</div>
-              <div className="text-[10px] text-slate-500 truncate">editor@medibook.vn</div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setEmail('bacsi@medibook.vn');
-                setPassword('Bacsi@123456');
-              }}
-              className="p-2 bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl text-left transition-colors cursor-pointer"
-            >
-              <div className="font-bold text-emerald-800">Bác sĩ thật</div>
-              <div className="text-[10px] text-slate-500 truncate">bacsi@medibook.vn</div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setEmail('benhnhan@demo.vn');
-                setPassword('123456');
-              }}
-              className="p-2 bg-slate-50 hover:bg-purple-50 border border-slate-200 hover:border-purple-300 rounded-xl text-left transition-colors cursor-pointer"
-            >
-              <div className="font-bold text-purple-800">Bệnh nhân mẫu</div>
-              <div className="text-[10px] text-slate-500 truncate">benhnhan@demo.vn</div>
-            </button>
-          </div>
-        </div>
       </div>
 
       {/* Forgot Password Modal */}

@@ -17,11 +17,9 @@ import {
   Clock,
   ShieldCheck
 } from 'lucide-react';
-import { collection, query, onSnapshot } from 'firebase/firestore';
-import { db } from '../lib/firebase';
 import { useAuth } from '../context/AuthContext';
 import { Doctor } from '../types';
-import { DoctorService, ConsultationService, NotificationService } from '../services/api';
+import { DoctorService, ConsultationService } from '../services/api';
 import { ImageWithFallback } from '../components/ui/ImageWithFallback';
 import { Button } from '../components/ui/Button';
 import { Modal } from '../components/ui/Modal';
@@ -52,12 +50,12 @@ export const OnlineConsultationPage: React.FC = () => {
   const [isVideoDisabled, setIsVideoDisabled] = useState(false);
   const [callDuration, setCallDuration] = useState(0);
 
-  // Firestore consultation session & messages
+  // Consultation session & messages (MS SQL Server)
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [chatInput, setChatInput] = useState('');
   const [isSending, setIsSending] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
 
   // Load online doctors
   useEffect(() => {
@@ -86,51 +84,75 @@ export const OnlineConsultationPage: React.FC = () => {
     }
 
     let isMounted = true;
+    setSessionId(null);
     ConsultationService.getOrCreateSession(
       selectedDoctor.id,
       user.id,
-      user.name || 'Bệnh nhân MediBook'
-    ).then((sid) => {
-      if (isMounted) setSessionId(sid);
-    });
+      user.name || 'Bệnh nhân MediBook',
+      user.email,
+      selectedDoctor.onlinePrice || 200000
+    )
+      .then((sid) => {
+        if (isMounted) setSessionId(sid);
+      })
+      .catch((err) => {
+        console.warn('Could not init consultation session:', err);
+        if (isMounted) {
+          showToast(err?.message || 'Không thể kết nối phòng tư vấn với bác sĩ', 'error');
+        }
+      });
 
     return () => {
       isMounted = false;
     };
   }, [selectedDoctor?.id, user?.id, isAuthenticated]);
 
-  // Listen to live messages from Firestore
+  // Poll messages from SQL Server for live chat
   useEffect(() => {
     if (!sessionId) {
       setMessages([]);
       return;
     }
 
-    const q = query(collection(db, 'consultations', sessionId, 'messages'));
-    const unsubscribe = onSnapshot(
-      q,
-      (snapshot) => {
-        const list = snapshot.docs.map((d) => ({
-          id: d.id,
-          ...d.data()
-        })) as ChatMsg[];
-        // Sort ascending by timestamp
-        list.sort(
-          (a, b) => new Date(a.timestamp || 0).getTime() - new Date(b.timestamp || 0).getTime()
-        );
-        setMessages(list);
-      },
-      (err) => {
-        console.warn('Consultation messages listener error:', err);
+    let isMounted = true;
+    const fetchMessages = async () => {
+      try {
+        const list = await ConsultationService.getMessages(sessionId);
+        if (isMounted) {
+          setMessages((prev) => {
+            if (
+              prev.length === list.length &&
+              prev[prev.length - 1]?.id === list[list.length - 1]?.id
+            ) {
+              return prev;
+            }
+            return list;
+          });
+        }
+      } catch (err) {
+        console.warn('Consultation messages fetch error:', err);
       }
-    );
+    };
 
-    return () => unsubscribe();
+    fetchMessages();
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        fetchMessages();
+      }
+    }, 2500);
+
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+    };
   }, [sessionId]);
 
-  // Auto-scroll chat to bottom
+  // Auto-scroll ONLY inside the chat container (never jumps the whole page)
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const container = messagesContainerRef.current;
+    if (container && messages.length > 0) {
+      container.scrollTop = container.scrollHeight;
+    }
   }, [messages]);
 
   // Video call timer
@@ -152,7 +174,7 @@ export const OnlineConsultationPage: React.FC = () => {
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!chatInput.trim() || !selectedDoctor) return;
+    if (!chatInput.trim() || !selectedDoctor || isSending) return;
 
     if (!isAuthenticated || !user) {
       showToast('Vui lòng đăng nhập để gửi tin nhắn cho Bác sĩ', 'warning');
@@ -160,28 +182,27 @@ export const OnlineConsultationPage: React.FC = () => {
       return;
     }
 
-    if (!sessionId) {
-      showToast('Đang khởi tạo kết nối với bác sĩ...', 'info');
-      return;
-    }
-
     const text = chatInput.trim();
-    setChatInput('');
     setIsSending(true);
 
     try {
-      await ConsultationService.sendMessage(sessionId, 'PATIENT', text);
+      let activeSessionId = sessionId;
+      if (!activeSessionId) {
+        activeSessionId = await ConsultationService.getOrCreateSession(
+          selectedDoctor.id,
+          user.id,
+          user.name || 'Bệnh nhân MediBook',
+          user.email,
+          selectedDoctor.onlinePrice || 200000
+        );
+        setSessionId(activeSessionId);
+      }
 
-      // Notify doctor
-      await NotificationService.send({
-        toUid: selectedDoctor.id,
-        type: 'NEW_CONSULTATION_MESSAGE',
-        title: `Tin nhắn tư vấn từ ${user.name}`,
-        body: text.length > 80 ? text.slice(0, 80) + '...' : text,
-        link: '/bac-si-portal/tin-nhan'
-      });
+      setChatInput('');
+      const createdMsg = await ConsultationService.sendMessage(activeSessionId, 'PATIENT', text);
+      setMessages((prev) => [...prev, createdMsg]);
     } catch (err: any) {
-      showToast(err.message || 'Không thể gửi tin nhắn', 'error');
+      showToast(err?.message || 'Không thể gửi tin nhắn', 'error');
     } finally {
       setIsSending(false);
     }
@@ -318,7 +339,10 @@ export const OnlineConsultationPage: React.FC = () => {
               </div>
 
               {/* Chat Message Stream */}
-              <div className="flex-1 p-5 overflow-y-auto space-y-3 bg-slate-50/40">
+              <div
+                ref={messagesContainerRef}
+                className="flex-1 p-5 overflow-y-auto overscroll-contain space-y-3 bg-slate-50/40"
+              >
                 {!isAuthenticated ? (
                   <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-3">
                     <Lock className="w-10 h-10 text-slate-300 mx-auto" />
@@ -332,6 +356,13 @@ export const OnlineConsultationPage: React.FC = () => {
                   </div>
                 ) : (
                   <>
+                    <div className="flex justify-center my-2">
+                      <div className="max-w-[85%] bg-amber-50 border border-amber-200/60 rounded-2xl p-3 text-center text-xs text-amber-800 leading-relaxed shadow-2xs">
+                        <p className="font-semibold">
+                          Cảm ơn bạn đã liên hệ {selectedDoctor.title} {selectedDoctor.fullName}. Bác sĩ sẽ phản hồi bạn trong thời gian sớm nhất. Lưu ý: Tư vấn trực tuyến không thay thế cấp cứu (115).
+                        </p>
+                      </div>
+                    </div>
                     {messages.map((msg) => {
                       const isSystem = msg.sender === 'SYSTEM';
                       const isPatient = msg.sender === 'PATIENT';
@@ -394,7 +425,6 @@ export const OnlineConsultationPage: React.FC = () => {
                         </div>
                       );
                     })}
-                    <div ref={messagesEndRef} />
                   </>
                 )}
               </div>

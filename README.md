@@ -56,3 +56,14 @@ VITE_BOOTSTRAP_ADMIN_EMAILS="tai277922@gmail.com"
 - **Chuyển dữ liệu lên hệ thống**: Vào **Admin › Cài đặt › Chuyển dữ liệu lên hệ thống (Firestore)** để đồng bộ toàn bộ danh mục ban đầu (bác sĩ, cơ sở, chuyên khoa, bài viết) lên Firestore bằng batch write an toàn (upsert theo ID/slug).
 - **Kiểm tra hệ thống**: Trang **/admin/kiem-tra-he-thong** giúp Super Admin kiểm tra thời gian thực số lượng tài liệu trong từng collection và trạng thái bảo mật của Firestore.
 - **Tài khoản & Phân quyền**: Trang **/admin/tai-khoan** cho phép tạo tài khoản nhân sự (bác sĩ, biên tập viên, quản lý cơ sở) qua Firebase Auth phụ mà không làm Super Admin bị đăng xuất.
+
+## 4. Microsoft SQL Server
+
+Database SQL Server dùng Unicode (`NVARCHAR`). Trên Windows, luôn chạy file seed với codepage UTF-8 để giữ đúng tiếng Việt:
+
+```powershell
+sqlcmd -S "localhost" -E -C -f 65001 -i ".\sql\01_schema.sql"
+sqlcmd -S "localhost" -E -C -f 65001 -i ".\sql\02_seed.sql"
+```
+
+Thay `-E` bằng `-U`/`-P` nếu dùng SQL Server Authentication. Không chạy seed bằng `sqlcmd -i` mặc định vì codepage hệ thống có thể làm hỏng dấu tiếng Việt.

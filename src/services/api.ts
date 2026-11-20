@@ -38,11 +38,16 @@ import {
 import { INITIAL_DOCTORS } from '../data/doctors';
 import { INITIAL_FACILITIES } from '../data/facilities';
 import { INITIAL_SPECIALTIES } from '../data/specialties';
+import {
+  DoctorWeeklySchedule,
+  createDefaultDoctorSchedule,
+  computeSlotsForDate
+} from '../utils/doctorSchedule';
 import { INITIAL_ARTICLES } from '../data/articles';
 import { INITIAL_EXPERTS } from '../data/experts';
 import { INITIAL_VACCINES } from '../data/vaccines';
 import { INITIAL_APPOINTMENTS } from '../data/appointments';
-import { INITIAL_PATIENT_PROFILES } from '../data/users';
+import { INITIAL_PATIENT_PROFILES, INITIAL_USERS } from '../data/users';
 import { INITIAL_REVIEWS } from '../data/reviews';
 import { INITIAL_SYSTEM_SETTINGS, INITIAL_HOME_SECTIONS, INITIAL_AUDIT_LOGS } from '../data/system';
 import { getItem, setItem } from './storage';
@@ -142,96 +147,283 @@ export const NotificationService = {
 };
 
 // ================= DOCTORS API =================
+const INITIAL_DOCTOR_IDS = new Set(INITIAL_DOCTORS.map((d) => d.id));
+
+function isDoctorActive(doctor: Partial<Doctor>): boolean {
+  return (doctor.status || 'ACTIVE').toUpperCase() === 'ACTIVE';
+}
+
+function getDoctorRecencyScore(doctor: Doctor): number {
+  const updatedTs = doctor.updatedAt ? Date.parse(doctor.updatedAt) : NaN;
+  if (!Number.isNaN(updatedTs)) return updatedTs;
+
+  const createdTs = doctor.createdAt ? Date.parse(doctor.createdAt) : NaN;
+  if (!Number.isNaN(createdTs)) return createdTs;
+
+  const match = /^doc-(\d{10,})$/.exec(doctor.id);
+  if (match) return Number(match[1]);
+
+  return 0;
+}
+
+function isCustomRegisteredDoctor(doctor: Doctor): boolean {
+  return !INITIAL_DOCTOR_IDS.has(doctor.id);
+}
+
+function sortDoctorsForDisplay(doctors: Doctor[]): Doctor[] {
+  return [...doctors].sort((a, b) => {
+    const aCustom = isCustomRegisteredDoctor(a);
+    const bCustom = isCustomRegisteredDoctor(b);
+    if (aCustom !== bCustom) return aCustom ? -1 : 1;
+
+    const featuredDiff = Number(Boolean(b.isFeaturedHome)) - Number(Boolean(a.isFeaturedHome));
+    if (featuredDiff !== 0) return featuredDiff;
+
+    const recencyDiff = getDoctorRecencyScore(b) - getDoctorRecencyScore(a);
+    if (recencyDiff !== 0) return recencyDiff;
+
+    return 0;
+  });
+}
+
+function getDeletedDoctorIds(): Set<string> {
+  const list = getItem<string[]>('DELETED_DOCTORS', []);
+  return new Set(Array.isArray(list) ? list : []);
+}
+
+function addDeletedDoctorId(id: string): void {
+  try {
+    const next = Array.from(new Set([...getDeletedDoctorIds(), id]));
+    setItem('DELETED_DOCTORS', next);
+  } catch (err) {
+    console.warn('Could not persist deleted doctor tombstone:', err);
+  }
+}
+
+function removeDeletedDoctorId(id: string): void {
+  try {
+    const current = getDeletedDoctorIds();
+    if (!current.has(id)) return;
+    current.delete(id);
+    setItem('DELETED_DOCTORS', Array.from(current));
+  } catch (err) {
+    console.warn('Could not clear deleted doctor tombstone:', err);
+  }
+}
+
+async function fetchSqlDoctors(): Promise<Doctor[] | null> {
+  if (typeof fetch === 'undefined') return null;
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 5000) : null;
+  try {
+    const response = await fetch('/api/sql/doctors', {
+      cache: 'no-store',
+      signal: controller?.signal
+    });
+    if (!response.ok) return null;
+    const payload = await response.json() as { success?: boolean; data?: Doctor[] };
+    if (payload?.success && Array.isArray(payload.data)) {
+      return payload.data;
+    }
+    return null;
+  } catch {
+    return null;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+async function syncDoctorToSql(
+  doctor: Doctor,
+  method: 'POST' | 'PUT'
+): Promise<{ synced: boolean; status?: number; message?: string }> {
+  if (typeof fetch === 'undefined') return { synced: false };
+  try {
+    const url = method === 'PUT'
+      ? `/api/sql/doctors/${encodeURIComponent(doctor.id)}`
+      : '/api/sql/doctors';
+    const response = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(doctor)
+    });
+    const payload = await response.json().catch(() => ({})) as { message?: string };
+    if (!response.ok) {
+      return { synced: false, status: response.status, message: payload?.message };
+    }
+    return { synced: true, status: response.status };
+  } catch (err: any) {
+    console.warn('Doctor SQL sync warning:', err);
+    return { synced: false, message: err?.message };
+  }
+}
+
+async function deleteDoctorFromSql(id: string): Promise<{ synced: boolean; status?: number; message?: string }> {
+  if (typeof fetch === 'undefined') return { synced: false };
+  try {
+    const response = await fetch(`/api/sql/doctors/${encodeURIComponent(id)}`, {
+      method: 'DELETE'
+    });
+    const payload = await response.json().catch(() => ({})) as { message?: string };
+    if (!response.ok) {
+      return { synced: false, status: response.status, message: payload?.message };
+    }
+    return { synced: true, status: response.status };
+  } catch (err: any) {
+    console.warn('Doctor SQL delete warning:', err);
+    return { synced: false, message: err?.message };
+  }
+}
+
+function normalizeSqlDoctor(raw: any, seed?: Doctor): Doctor | null {
+  const id = String(raw?.id ?? raw?.Id ?? '').trim();
+  const fullName = String(raw?.fullName ?? raw?.FullName ?? seed?.fullName ?? '').trim();
+  if (!id || !fullName) return null;
+
+  const parseArray = <T,>(val: any, fallback: T[]): T[] => {
+    if (Array.isArray(val)) return val as T[];
+    if (typeof val === 'string' && val.trim()) {
+      try {
+        const parsed = JSON.parse(val);
+        return Array.isArray(parsed) ? parsed : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+    return fallback;
+  };
+
+  const rawSpecIds = Array.isArray(raw?.specialtyIds)
+    ? raw.specialtyIds
+    : parseArray<any>(raw?.SpecialtiesJson, []).map((s) => (typeof s === 'string' ? s : s?.Id)).filter(Boolean);
+
+  const rawDiseases = Array.isArray(raw?.diseasesTreated)
+    ? raw.diseasesTreated
+    : parseArray<any>(raw?.DiseasesJson, []).map((d) => (typeof d === 'string' ? d : d?.DiseaseName)).filter(Boolean);
+
+  const rawGender = raw?.gender ?? raw?.Gender ?? seed?.gender;
+  const rawStatus = raw?.status ?? raw?.Status ?? seed?.status ?? 'ACTIVE';
+  const rawCreatedAt = raw?.createdAt ?? raw?.CreatedAt ?? seed?.createdAt;
+  const createdAtIso = rawCreatedAt ? new Date(rawCreatedAt).toISOString() : undefined;
+
+  return {
+    ...(seed || {}),
+    id,
+    slug: String(raw?.slug ?? raw?.Slug ?? seed?.slug ?? id),
+    title: (raw?.title ?? raw?.Title ?? seed?.title ?? 'BS') as Doctor['title'],
+    fullName,
+    gender: rawGender === 'NU' ? 'NU' : 'NAM',
+    avatar: raw?.avatar ?? raw?.Avatar ?? seed?.avatar ?? '',
+    experienceYears: Number(raw?.experienceYears ?? raw?.ExperienceYears ?? seed?.experienceYears ?? 0),
+    position: raw?.position ?? raw?.Position ?? seed?.position ?? 'Bác sĩ điều trị',
+    workplace: raw?.workplace ?? raw?.Workplace ?? raw?.FacilityName ?? seed?.workplace ?? '',
+    facilityId: raw?.facilityId ?? raw?.FacilityId ?? seed?.facilityId,
+    userId: raw?.userId ?? raw?.DoctorUserId ?? seed?.userId,
+    email: raw?.email ?? raw?.DoctorEmail ?? seed?.email,
+    accountPassword: raw?.accountPassword ?? raw?.DoctorPassword ?? seed?.accountPassword,
+    clinicAddress: raw?.clinicAddress ?? raw?.ClinicAddress ?? raw?.FacilityFullAddress ?? seed?.clinicAddress ?? '',
+    specialtyIds: rawSpecIds.length ? rawSpecIds : (seed?.specialtyIds || []),
+    diseasesTreated: rawDiseases.length ? rawDiseases : (seed?.diseasesTreated || []),
+    intro: raw?.intro ?? raw?.Intro ?? seed?.intro ?? '',
+    training: parseArray(raw?.training ?? raw?.TrainingJson, seed?.training || []),
+    experience: parseArray(raw?.experience ?? raw?.ExperienceJson, seed?.experience || []),
+    awards: parseArray(raw?.awards ?? raw?.AwardsJson, seed?.awards || []),
+    price: Number(raw?.price ?? raw?.Price ?? seed?.price ?? 0),
+    onlinePrice: (raw?.onlinePrice ?? raw?.OnlinePrice ?? seed?.onlinePrice) != null
+      ? Number(raw?.onlinePrice ?? raw?.OnlinePrice ?? seed?.onlinePrice)
+      : undefined,
+    bookingNotice: raw?.bookingNotice ?? raw?.BookingNotice ?? seed?.bookingNotice,
+    rating: Number(raw?.rating ?? raw?.Rating ?? seed?.rating ?? 5),
+    reviewCount: Number(raw?.reviewCount ?? raw?.ReviewCount ?? seed?.reviewCount ?? 0),
+    isVerified: raw?.isVerified !== undefined
+      ? Boolean(raw.isVerified)
+      : (raw?.IsVerified !== undefined ? Boolean(raw.IsVerified) : (seed?.isVerified ?? true)),
+    isFeaturedHome: Boolean(raw?.isFeaturedHome ?? raw?.IsFeaturedHome ?? seed?.isFeaturedHome ?? false),
+    isOnlineConsultAvailable: raw?.isOnlineConsultAvailable !== undefined
+      ? Boolean(raw.isOnlineConsultAvailable)
+      : (raw?.IsOnlineConsultAvailable !== undefined ? Boolean(raw.IsOnlineConsultAvailable) : (seed?.isOnlineConsultAvailable ?? true)),
+    isOnlineNow: Boolean(raw?.isOnlineNow ?? raw?.IsOnlineNow ?? seed?.isOnlineNow ?? false),
+    status: String(rawStatus).toUpperCase() as Doctor['status'],
+    consultationsCount: Number(raw?.consultationsCount ?? raw?.ConsultationsCount ?? seed?.consultationsCount ?? 0),
+    createdAt: createdAtIso,
+    updatedAt: raw?.updatedAt ?? seed?.updatedAt
+  };
+}
+
+async function fetchMergedDoctors(): Promise<Doctor[]> {
+  // 1. Primary source of truth: MS SQL Server (/api/sql/doctors), no Firebase dependency
+  const sqlDoctors = await fetchSqlDoctors();
+  if (sqlDoctors !== null) {
+    const initialById = new Map(INITIAL_DOCTORS.map((d) => [d.id, d]));
+    const normalizedSqlDoctors: Doctor[] = [];
+
+    for (const remote of sqlDoctors) {
+      const remoteId = String((remote as any)?.id ?? (remote as any)?.Id ?? '').trim();
+      const normalized = normalizeSqlDoctor(remote, initialById.get(remoteId));
+      if (normalized) {
+        normalizedSqlDoctors.push(normalized);
+      }
+    }
+
+    if (normalizedSqlDoctors.length > 0 || sqlDoctors.length === 0) {
+      return sortDoctorsForDisplay(normalizedSqlDoctors);
+    }
+  }
+
+  // 2. Fallback when SQL Server is offline (503 / unreachable): localStorage only (no Firebase)
+  const deletedIds = getDeletedDoctorIds();
+  const localDoctors = getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
+  const validLocalDoctors: Doctor[] = [];
+
+  for (const doctor of localDoctors) {
+    if (!doctor?.id || !doctor?.fullName || deletedIds.has(doctor.id)) continue;
+    validLocalDoctors.push({
+      ...doctor,
+      status: ((doctor.status || 'ACTIVE').toUpperCase() as Doctor['status'])
+    });
+  }
+
+  return sortDoctorsForDisplay(validLocalDoctors);
+}
+
 export const DoctorService = {
   async getAll(): Promise<Doctor[]> {
-    if (!isDemoMode()) {
-      try {
-        const snap = await getDocs(collection(db, 'doctors'));
-        if (!snap.empty) {
-          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Doctor));
-        }
-      } catch (e) {
-        console.warn('Firestore doctors empty or error, using initial catalog:', e);
-      }
-    }
-    return getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
+    return fetchMergedDoctors();
   },
 
-  async getFeatured(): Promise<Doctor[]> {
-    if (!isDemoMode()) {
-      try {
-        const q = query(
-          collection(db, 'doctors'),
-          where('isFeaturedHome', '==', true),
-          where('status', '==', 'ACTIVE')
-        );
-        const snap = await getDocs(q);
-        if (!snap.empty) {
-          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Doctor));
-        }
-      } catch (e) {
-        console.warn('DoctorService.getFeatured fallback:', e);
-      }
-    }
-    return getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS).filter(
-      (d) => d.isFeaturedHome && d.status === 'ACTIVE'
-    );
+  async getForHome(): Promise<Doctor[]> {
+    const all = await fetchMergedDoctors();
+    return all.filter((doctor) => isDoctorActive(doctor));
   },
 
   async getBySlug(slug: string): Promise<Doctor | null> {
-    if (!isDemoMode()) {
-      try {
-        const q = query(collection(db, 'doctors'), where('slug', '==', slug));
-        const snap = await getDocs(q);
-        if (!snap.empty) {
-          const d = snap.docs[0];
-          return { id: d.id, ...d.data() } as Doctor;
-        }
-        // Check by direct ID
-        const byIdSnap = await getDoc(doc(db, 'doctors', slug));
-        if (byIdSnap.exists()) {
-          return { id: byIdSnap.id, ...byIdSnap.data() } as Doctor;
-        }
-      } catch (e) {
-        console.warn('DoctorService.getBySlug fallback:', e);
-      }
+    let decodedSlug = slug;
+    try {
+      decodedSlug = decodeURIComponent(slug);
+    } catch {
+      decodedSlug = slug;
     }
-    return getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS).find((d) => d.slug === slug || d.id === slug) || null;
+
+    const all = await fetchMergedDoctors();
+    return (
+      all.find(
+        (d) =>
+          d.slug === slug ||
+          d.slug === decodedSlug ||
+          d.id === slug ||
+          d.id === decodedSlug
+      ) || null
+    );
   },
 
   async getById(id: string): Promise<Doctor | null> {
-    if (!isDemoMode()) {
-      try {
-        const snap = await getDoc(doc(db, 'doctors', id));
-        if (snap.exists()) {
-          return { id: snap.id, ...snap.data() } as Doctor;
-        }
-      } catch (e) {
-        console.warn('DoctorService.getById fallback:', e);
-      }
-    }
-    return getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS).find((d) => d.id === id) || null;
+    const all = await fetchMergedDoctors();
+    return all.find((d) => d.id === id) || null;
   },
 
   async getByFacility(facilityId: string): Promise<Doctor[]> {
-    if (!isDemoMode()) {
-      try {
-        const q = query(
-          collection(db, 'doctors'),
-          where('facilityId', '==', facilityId),
-          where('status', '==', 'ACTIVE')
-        );
-        const snap = await getDocs(q);
-        if (!snap.empty) {
-          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Doctor));
-        }
-      } catch (e) {
-        console.warn('DoctorService.getByFacility fallback:', e);
-      }
-    }
-    return getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS).filter(
-      (d) => d.facilityId === facilityId && d.status === 'ACTIVE'
-    );
+    const all = await fetchMergedDoctors();
+    return all.filter((d) => d.facilityId === facilityId && isDoctorActive(d));
   },
 
   async search(params: {
@@ -247,7 +439,7 @@ export const DoctorService = {
     sortBy?: 'recommended' | 'price_asc' | 'price_desc' | 'rating' | 'experience';
   }): Promise<{ doctors: Doctor[]; total: number }> {
     const all = await this.getAll();
-    let list = all.filter((d) => d.status === 'ACTIVE');
+    let list = all.filter((d) => isDoctorActive(d));
 
     if (params.keyword) {
       const q = params.keyword.toLowerCase().trim();
@@ -303,7 +495,7 @@ export const DoctorService = {
           list.sort((a, b) => b.experienceYears - a.experienceYears);
           break;
         default:
-          list.sort((a, b) => (b.isFeaturedHome ? 1 : 0) - (a.isFeaturedHome ? 1 : 0));
+          list = sortDoctorsForDisplay(list);
       }
     }
 
@@ -311,52 +503,214 @@ export const DoctorService = {
   },
 
   async update(id: string, updates: Partial<Doctor>): Promise<Doctor> {
-    if (isDemoMode()) {
-      const list = getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
-      const updated = list.map((d) => (d.id === id ? { ...d, ...updates } : d));
-      setItem('DOCTORS', updated);
-      return updated.find((d) => d.id === id) as Doctor;
+    const nowIso = new Date().toISOString();
+    const localList = getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
+    const localExisting = localList.find((d) => d.id === id);
+    const currentDoctors = await fetchMergedDoctors();
+    const existing = currentDoctors.find((d) => d.id === id) || localExisting;
+
+    const mergedDoctor = stripUndefined({
+      ...(existing || {}),
+      ...updates,
+      id,
+      status: ((updates.status || existing?.status || 'ACTIVE') as Doctor['status']),
+      updatedAt: updates.updatedAt || nowIso
+    }) as Doctor;
+
+    removeDeletedDoctorId(id);
+
+    const sqlRes = await syncDoctorToSql(mergedDoctor, 'PUT');
+    if (!sqlRes.synced && sqlRes.status === 404) {
+      throw new Error('Server backend đang chạy bản cũ chưa có API cập nhật bác sĩ SQL. Vui lòng dừng và chạy lại "npm run dev".');
     }
-    const docRef = doc(db, 'doctors', id);
-    await setDoc(docRef, updates, { merge: true });
-    const snap = await getDoc(docRef);
-    await logAudit('UPDATE_DOCTOR', 'DOCTORS', `Cập nhật thông tin bác sĩ ID: ${id}`);
-    return { id: snap.id, ...snap.data() } as Doctor;
+    if (!sqlRes.synced && sqlRes.status && sqlRes.status !== 503) {
+      throw new Error(sqlRes.message || 'Không thể cập nhật bác sĩ vào SQL Server.');
+    }
+
+    try {
+      const nextLocalList = localExisting
+        ? localList.map((d) => (d.id === id ? mergedDoctor : d))
+        : [mergedDoctor, ...localList.filter((d) => d.id !== id)];
+      setItem('DOCTORS', nextLocalList);
+    } catch (storageErr) {
+      if (!sqlRes.synced) {
+        throw storageErr;
+      }
+      console.warn('Could not sync updated doctor to localStorage:', storageErr);
+    }
+
+    return mergedDoctor;
   },
 
   async create(doctor: Omit<Doctor, 'id'>): Promise<Doctor> {
-    if (isDemoMode()) {
-      const list = getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
-      const newDoc: Doctor = { id: `doc-${Date.now()}`, ...doctor };
-      setItem('DOCTORS', [newDoc, ...list]);
-      return newDoc;
+    const nowIso = new Date().toISOString();
+    const localList = getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
+    const newId = `doc-${Date.now()}`;
+
+    const newDoc: Doctor = stripUndefined({
+      id: newId,
+      ...doctor,
+      status: (doctor.status || 'ACTIVE') as Doctor['status'],
+      createdAt: doctor.createdAt || nowIso,
+      updatedAt: doctor.updatedAt || nowIso
+    });
+
+    removeDeletedDoctorId(newDoc.id);
+
+    const sqlRes = await syncDoctorToSql(newDoc, 'POST');
+    if (!sqlRes.synced && sqlRes.status === 404) {
+      throw new Error('Server backend đang chạy bản cũ chưa có API lưu bác sĩ SQL. Vui lòng dừng và chạy lại "npm run dev".');
     }
-    const newRef = doc(collection(db, 'doctors'));
-    const newDoc: Doctor = {
-      id: newRef.id,
-      ...doctor
-    };
-    await setDoc(newRef, newDoc);
-    await logAudit('CREATE_DOCTOR', 'DOCTORS', `Tạo bác sĩ mới: ${doctor.fullName}`);
+    if (!sqlRes.synced && sqlRes.status && sqlRes.status !== 503) {
+      throw new Error(sqlRes.message || 'Không thể lưu bác sĩ vào SQL Server.');
+    }
+
+    try {
+      setItem('DOCTORS', [newDoc, ...localList.filter((d) => d.id !== newDoc.id)]);
+    } catch (storageErr) {
+      if (!sqlRes.synced) {
+        throw storageErr;
+      }
+      console.warn('Could not sync created doctor to localStorage:', storageErr);
+    }
+
     return newDoc;
   },
 
   async delete(id: string): Promise<boolean> {
-    if (isDemoMode()) {
-      const list = getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
-      setItem('DOCTORS', list.filter((d) => d.id !== id));
-      return true;
+    const sqlRes = await deleteDoctorFromSql(id);
+    if (!sqlRes.synced && sqlRes.status === 404) {
+      throw new Error('Server backend đang chạy bản cũ chưa có API xóa bác sĩ SQL. Vui lòng dừng và chạy lại "npm run dev".');
     }
-    await deleteDoc(doc(db, 'doctors', id));
-    await logAudit('DELETE_DOCTOR', 'DOCTORS', `Xóa bác sĩ ID: ${id}`);
+    if (!sqlRes.synced && sqlRes.status && sqlRes.status !== 503) {
+      throw new Error(sqlRes.message || 'Không thể xóa bác sĩ trong SQL Server.');
+    }
+
+    addDeletedDoctorId(id);
+
+    try {
+      const localList = getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
+      setItem('DOCTORS', localList.filter((d) => d.id !== id));
+    } catch (storageErr) {
+      console.warn('Could not remove deleted doctor from localStorage:', storageErr);
+    }
+
+    try {
+      const localUsers = getItem<User[]>('USERS', INITIAL_USERS);
+      const filteredUsers = localUsers.filter((u) => u.doctorId !== id);
+      if (filteredUsers.length !== localUsers.length) {
+        setItem('USERS', filteredUsers);
+      }
+    } catch (userStorageErr) {
+      console.warn('Could not remove deleted doctor user from localStorage:', userStorageErr);
+    }
+
     return true;
   },
 
-  async getAvailableSlots(doctorId: string, date: string): Promise<{ morning: string[]; afternoon: string[] }> {
-    return {
-      morning: ['08:00 - 08:30', '08:30 - 09:00', '09:00 - 09:30', '09:30 - 10:00', '10:00 - 10:30'],
-      afternoon: ['14:00 - 14:30', '14:30 - 15:00', '15:00 - 15:30', '15:30 - 16:00']
+  async getSchedule(doctorId: string): Promise<DoctorWeeklySchedule> {
+    const cleanId = String(doctorId || '').trim();
+    const localKey = `medibook_doctor_schedule_${cleanId || 'default'}`;
+
+    if (cleanId && typeof fetch !== 'undefined') {
+      try {
+        const res = await fetch(`/api/sql/doctors/${encodeURIComponent(cleanId)}/schedule`, {
+          cache: 'no-store'
+        });
+        if (res.ok) {
+          const payload = await res.json() as {
+            success?: boolean;
+            found?: boolean;
+            data?: DoctorWeeklySchedule | null;
+          };
+          if (payload?.success && payload.found && payload.data && Array.isArray(payload.data.schedule)) {
+            try {
+              localStorage.setItem(localKey, JSON.stringify(payload.data));
+            } catch {}
+            return payload.data;
+          }
+        }
+      } catch (e) {
+        console.warn('SQL getSchedule fallback to localStorage:', e);
+      }
+    }
+
+    try {
+      const saved = localStorage.getItem(localKey);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed?.schedule)) {
+          return {
+            doctorId: cleanId,
+            slotDuration: Number(parsed.slotDuration) || 30,
+            schedule: parsed.schedule,
+            updatedAt: parsed.updatedAt
+          };
+        }
+      }
+    } catch {}
+
+    return createDefaultDoctorSchedule(cleanId);
+  },
+
+  async saveSchedule(doctorId: string, config: DoctorWeeklySchedule): Promise<DoctorWeeklySchedule> {
+    const cleanId = String(doctorId || '').trim();
+    const localKey = `medibook_doctor_schedule_${cleanId || 'default'}`;
+    let savedResult: DoctorWeeklySchedule = {
+      ...config,
+      doctorId: cleanId,
+      slotDuration: Number(config.slotDuration) || 30,
+      updatedAt: new Date().toISOString()
     };
+
+    if (cleanId && typeof fetch !== 'undefined') {
+      try {
+        const res = await fetch(`/api/sql/doctors/${encodeURIComponent(cleanId)}/schedule`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            schedule: savedResult.schedule,
+            slotDuration: savedResult.slotDuration
+          })
+        });
+        const payload = await res.json().catch(() => ({})) as {
+          success?: boolean;
+          data?: DoctorWeeklySchedule;
+          message?: string;
+        };
+        if (res.ok && payload?.success && payload.data) {
+          savedResult = payload.data;
+        } else if (res.status !== 503 && res.status !== 404) {
+          throw new Error(payload?.message || 'Không thể lưu lịch làm việc vào SQL Server');
+        }
+      } catch (err: any) {
+        if (err?.message && !err.message.includes('Failed to fetch')) {
+          throw err;
+        }
+        console.warn('SQL saveSchedule fallback to localStorage:', err);
+      }
+    }
+
+    try {
+      localStorage.setItem(localKey, JSON.stringify(savedResult));
+      window.dispatchEvent(
+        new CustomEvent('medibook:storage_updated', {
+          detail: { key: 'DOCTOR_SCHEDULE', doctorId: cleanId }
+        })
+      );
+    } catch {}
+
+    return savedResult;
+  },
+
+  async getAvailableSlots(
+    doctorId: string,
+    date: string,
+    overrideSchedule?: DoctorWeeklySchedule | null
+  ): Promise<{ morning: string[]; afternoon: string[] }> {
+    const weekly = overrideSchedule ?? (await this.getSchedule(doctorId));
+    const { morning, afternoon } = computeSlotsForDate(date, weekly);
+    return { morning, afternoon };
   }
 };
 
@@ -550,265 +904,125 @@ export const SpecialtyService = {
   }
 };
 
-// ================= APPOINTMENTS API =================
+// ================= APPOINTMENTS API (MS SQL Server First) =================
+async function fetchSqlAppointments(params?: {
+  userId?: string;
+  doctorId?: string;
+  facilityId?: string;
+  bookingCode?: string;
+  id?: string;
+}): Promise<Appointment[] | null> {
+  if (typeof fetch === 'undefined') return null;
+  const qs = new URLSearchParams();
+  if (params?.userId) qs.set('userId', params.userId);
+  if (params?.doctorId) qs.set('doctorId', params.doctorId);
+  if (params?.facilityId) qs.set('facilityId', params.facilityId);
+  if (params?.bookingCode) qs.set('bookingCode', params.bookingCode);
+  if (params?.id) qs.set('id', params.id);
+
+  try {
+    const url = qs.toString() ? `/api/sql/appointments?${qs.toString()}` : '/api/sql/appointments';
+    const response = await fetch(url, { cache: 'no-store' });
+    if (!response.ok) return null;
+    const payload = await response.json() as { success?: boolean; data?: Appointment[] };
+    if (payload?.success && Array.isArray(payload.data)) {
+      return payload.data;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export const AppointmentService = {
   async getAll(): Promise<Appointment[]> {
-    if (!isDemoMode()) {
-      try {
-        const snap = await getDocs(collection(db, 'appointments'));
-        if (!snap.empty) {
-          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Appointment));
-        }
-      } catch (e) {
-        console.warn('AppointmentService.getAll fallback:', e);
-      }
-    }
+    const sqlList = await fetchSqlAppointments();
+    if (sqlList !== null) return sqlList;
     return getItem<Appointment[]>('APPOINTMENTS', []);
   },
 
   async getByPatient(userId: string): Promise<Appointment[]> {
-    if (isDemoMode()) {
-      const list = getItem<Appointment[]>('APPOINTMENTS', []);
-      return list
-        .filter((a) => a.patientProfile?.userId === userId)
-        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-    }
-    try {
-      const q = query(
-        collection(db, 'appointments'),
-        where('patientProfile.userId', '==', userId),
-        orderBy('createdAt', 'desc')
-      );
-      const snap = await getDocs(q);
-      return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Appointment));
-    } catch {
-      // Fallback query without composite index requirement
-      try {
-        const q2 = query(collection(db, 'appointments'), where('patientProfile.userId', '==', userId));
-        const snap2 = await getDocs(q2);
-        return snap2.docs
-          .map((d) => ({ id: d.id, ...d.data() } as Appointment))
-          .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-      } catch (err) {
-        console.error('getByPatient error:', err);
-        return [];
-      }
-    }
+    const sqlList = await fetchSqlAppointments({ userId });
+    if (sqlList !== null) return sqlList;
+    return getItem<Appointment[]>('APPOINTMENTS', [])
+      .filter((a) => a.patientProfile?.userId === userId)
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   },
 
   async getByDoctor(doctorId: string): Promise<Appointment[]> {
-    if (isDemoMode()) {
-      return getItem<Appointment[]>('APPOINTMENTS', []).filter((a) => a.doctorId === doctorId);
-    }
-    try {
-      const q = query(collection(db, 'appointments'), where('doctorId', '==', doctorId));
-      const snap = await getDocs(q);
-      return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Appointment));
-    } catch (err) {
-      console.error('getByDoctor error:', err);
-      return [];
-    }
+    const sqlList = await fetchSqlAppointments({ doctorId });
+    if (sqlList !== null) return sqlList;
+    return getItem<Appointment[]>('APPOINTMENTS', []).filter((a) => a.doctorId === doctorId);
   },
 
   async getByFacility(facilityId: string): Promise<Appointment[]> {
-    if (isDemoMode()) {
-      return getItem<Appointment[]>('APPOINTMENTS', []).filter((a) => a.facilityId === facilityId);
-    }
-    try {
-      const q = query(collection(db, 'appointments'), where('facilityId', '==', facilityId));
-      const snap = await getDocs(q);
-      return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Appointment));
-    } catch (err) {
-      console.error('getByFacility error:', err);
-      return [];
-    }
+    const sqlList = await fetchSqlAppointments({ facilityId });
+    if (sqlList !== null) return sqlList;
+    return getItem<Appointment[]>('APPOINTMENTS', []).filter((a) => a.facilityId === facilityId);
   },
 
   async getByCode(bookingCode: string): Promise<Appointment | null> {
-    if (!isDemoMode()) {
-      try {
-        const q = query(collection(db, 'appointments'), where('bookingCode', '==', bookingCode));
-        const snap = await getDocs(q);
-        if (!snap.empty) {
-          return { id: snap.docs[0].id, ...snap.docs[0].data() } as Appointment;
-        }
-      } catch (e) {
-        console.warn('getByCode error:', e);
-      }
-    }
+    const sqlList = await fetchSqlAppointments({ bookingCode });
+    if (sqlList && sqlList.length > 0) return sqlList[0];
     return getItem<Appointment[]>('APPOINTMENTS', []).find((a) => a.bookingCode === bookingCode) || null;
   },
 
-  /**
-   * Đặt khám với Firestore transaction trên slot và sinh mã phiếu / số thứ tự
-   * Tuân thủ nghiêm ngặt: TẤT CẢ transaction.get() trước -> kiểm tra điều kiện -> TẤT CẢ transaction.set/update
-   */
   async createAppointment(
     data: Omit<Appointment, 'id' | 'bookingCode' | 'queueNumber' | 'createdAt' | 'status'>
   ): Promise<Appointment> {
-    const dateFormatted = data.bookingDate.replace(/-/g, '');
-    const prefix = 'MB';
-
-    if (isDemoMode()) {
-      const existing = getItem<Appointment[]>('APPOINTMENTS', []);
-      const sameDayQueue = existing.filter(
-        (a) =>
-          (a.doctorId || a.facilityId) === (data.doctorId || data.facilityId) &&
-          a.bookingDate === data.bookingDate
-      );
-      const nextQueueNumber = sameDayQueue.length + 1;
-      const finalCode = `${prefix}${dateFormatted}-${String(nextQueueNumber).padStart(3, '0')}`;
-      const newAppt: Appointment = {
-        id: `apt-${Date.now()}`,
-        bookingCode: finalCode,
-        queueNumber: nextQueueNumber,
-        ...data,
-        status: 'CONFIRMED',
-        createdAt: new Date().toISOString()
-      };
-      setItem('APPOINTMENTS', [newAppt, ...existing]);
-      return newAppt;
-    }
-
-    const appointmentRef = doc(collection(db, 'appointments'));
-
-    // Unique slot key based on doctor/facility, date and time
-    const entityKey = data.doctorId || data.facilityId || 'medibook';
-    const slotId = `${entityKey}_${dateFormatted}_${data.timeSlot.replace(/[^a-zA-Z0-9]/g, '')}`;
-    const slotRef = doc(db, 'slots', slotId);
-
-    // Queue counter key per doctor/facility + date
-    const counterKey = `queue_${entityKey}_${dateFormatted}`;
-    const counterRef = doc(db, 'counters', counterKey);
-
-    let createdAppointment: Appointment | null = null;
     const cleanData = stripUndefined(data);
 
+    // 1. Primary: Create appointment in MS SQL Server
     try {
-      await runTransaction(db, async (txn) => {
-        // ================= 1. TẤT CẢ TRANSACTION.GET() PHẢI THỰC HIỆN TRƯỚC =================
-        const slotSnap = await txn.get(slotRef);
-        const counterSnap = await txn.get(counterRef);
-
-        // ================= 2. KIỂM TRA ĐIỀU KIỆN & TÍNH TOÁN =================
-        const slotExists = slotSnap.exists();
-        const slotData = slotExists ? slotSnap.data() : null;
-        const booked = slotData ? (slotData.booked || 0) : 0;
-        const capacity = slotData ? (slotData.capacity || 5) : 5;
-
-        if (slotExists && booked >= capacity) {
-          throw new Error(
-            `Khung giờ ${data.timeSlot} ngày ${data.bookingDate} đã kín chỗ (${booked}/${capacity} bệnh nhân). Vui lòng chọn khung giờ khác.`
-          );
-        }
-
-        const counterExists = counterSnap.exists();
-        const nextQueueNumber = counterExists ? (counterSnap.data()?.count || 0) + 1 : 1;
-        const finalCode = `${prefix}${dateFormatted}-${String(nextQueueNumber).padStart(3, '0')}`;
-
-        // ================= 3. TẤT CẢ TRANSACTION.SET/UPDATE (KHÔNG CÓ GET() NÀO SAU ĐÂY) =================
-        if (slotExists) {
-          txn.update(slotRef, { booked: booked + 1 });
-        } else {
-          txn.set(slotRef, stripUndefined({
-            slotId,
-            doctorId: data.doctorId || null,
-            facilityId: data.facilityId || null,
-            date: data.bookingDate,
-            timeSlot: data.timeSlot,
-            capacity: 5,
-            booked: 1,
-            status: 'OPEN'
-          }));
-        }
-
-        if (counterExists) {
-          txn.update(counterRef, { count: nextQueueNumber });
-        } else {
-          txn.set(counterRef, { count: 1 });
-        }
-
-        const newAppt: Appointment = {
-          id: appointmentRef.id,
-          bookingCode: finalCode,
-          queueNumber: nextQueueNumber,
-          ...cleanData,
-          status: 'CONFIRMED',
-          createdAt: new Date().toISOString()
-        };
-
-        txn.set(appointmentRef, stripUndefined(newAppt));
-        createdAppointment = newAppt;
+      const response = await fetch('/api/sql/appointments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cleanData)
       });
-    } catch (txnError: any) {
-      console.warn('runTransaction failed, falling back to direct setDoc / local appointment:', txnError);
-      const randomQueue = Math.floor(Math.random() * 20) + 1;
-      const fallbackCode = `${prefix}${dateFormatted}-${String(randomQueue).padStart(3, '0')}`;
-      const newAppt: Appointment = {
-        id: appointmentRef.id,
-        bookingCode: fallbackCode,
-        queueNumber: randomQueue,
-        ...cleanData,
-        status: 'CONFIRMED',
-        createdAt: new Date().toISOString()
+      const payload = await response.json().catch(() => ({})) as {
+        success?: boolean;
+        data?: Appointment;
+        message?: string;
       };
-      try {
-        await setDoc(appointmentRef, stripUndefined(newAppt));
-      } catch (directSetErr) {
-        console.warn('Firestore setDoc failed, saving to localStorage:', directSetErr);
+      if (response.ok && payload?.success && payload.data) {
+        const created = payload.data;
+        try {
+          const existing = getItem<Appointment[]>('APPOINTMENTS', []);
+          setItem('APPOINTMENTS', [created, ...existing.filter((a) => a.id !== created.id)]);
+        } catch {}
+        return created;
       }
-      createdAppointment = newAppt;
+      if (response.status !== 503 && response.status !== 404) {
+        throw new Error(payload?.message || 'Không thể lưu lịch khám vào cơ sở dữ liệu.');
+      }
+    } catch (sqlErr: any) {
+      if (sqlErr?.message && !sqlErr.message.includes('Failed to fetch')) {
+        throw sqlErr;
+      }
+      console.warn('SQL createAppointment unavailable, falling back to localStorage:', sqlErr);
     }
 
-    if (!createdAppointment) {
-      throw new Error('Không thể khởi tạo dữ liệu lịch hẹn trong cơ sở dữ liệu');
-    }
-
-    const result = createdAppointment as Appointment;
-
-    // ================= 4. NOTIFICATIONS TẠO SAU KHI TRANSACTION THÀNH CÔNG (BATCH RIÊNG) =================
-    try {
-      if (result.patientProfile?.userId) {
-        await NotificationService.send({
-          toUid: result.patientProfile.userId,
-          type: 'BOOKING_SUCCESS',
-          title: 'Đặt lịch khám thành công!',
-          body: `Mã phiếu ${result.bookingCode}. Số thứ tự #${result.queueNumber} vào ngày ${result.bookingDate} lúc ${result.timeSlot}.`,
-          link: `/dat-kham/phieu-kham/${result.bookingCode}`
-        });
-      }
-
-      if (result.doctorId) {
-        // Find doctor user if linked
-        const docSnap = await getDoc(doc(db, 'doctors', result.doctorId));
-        if (docSnap.exists() && docSnap.data().userId) {
-          await NotificationService.send({
-            toUid: docSnap.data().userId,
-            type: 'NEW_APPOINTMENT',
-            title: 'Lịch khám mới',
-            body: `Bệnh nhân ${result.patientProfile?.fullName || 'khách hàng'} vừa đặt khám lúc ${result.timeSlot} ngày ${result.bookingDate}.`,
-            link: `/bac-si-portal/lich-kham`
-          });
-        }
-      }
-
-      await logAudit(
-        'CREATE_APPOINTMENT',
-        'APPOINTMENTS',
-        `Tạo lịch hẹn mã ${result.bookingCode} cho BN ${result.patientProfile?.fullName || ''}`
-      );
-    } catch (notifErr) {
-      console.warn('Lỗi khi gửi thông báo đặt lịch (không ảnh hưởng tới lịch hẹn):', notifErr);
-    }
-
-    try {
-      const stored = localStorage.getItem('medibook_appointments_v1');
-      const list: Appointment[] = stored ? JSON.parse(stored) : [];
-      list.unshift(result);
-      localStorage.setItem('medibook_appointments_v1', JSON.stringify(list));
-    } catch {}
-
-    return result;
+    // 2. Fallback when SQL Server is offline (503)
+    const dateFormatted = data.bookingDate.replace(/-/g, '');
+    const prefix = 'MB';
+    const existing = getItem<Appointment[]>('APPOINTMENTS', []);
+    const sameDayQueue = existing.filter(
+      (a) =>
+        (a.doctorId || a.facilityId) === (data.doctorId || data.facilityId) &&
+        a.bookingDate === data.bookingDate
+    );
+    const nextQueueNumber = sameDayQueue.length + 1;
+    const finalCode = `${prefix}${dateFormatted}-${String(nextQueueNumber).padStart(3, '0')}`;
+    const newAppt: Appointment = {
+      id: `apt-${Date.now()}`,
+      bookingCode: finalCode,
+      queueNumber: nextQueueNumber,
+      ...cleanData,
+      status: 'CONFIRMED',
+      createdAt: new Date().toISOString()
+    };
+    setItem('APPOINTMENTS', [newAppt, ...existing]);
+    return newAppt;
   },
 
   async updateStatus(
@@ -817,74 +1031,38 @@ export const AppointmentService = {
     reason?: string,
     notes?: string
   ): Promise<Appointment> {
-    if (isDemoMode()) {
-      const list = getItem<Appointment[]>('APPOINTMENTS', []);
-      const current = list.find((a) => a.id === id);
-      if (!current) throw new Error('Không tìm thấy lịch khám');
-      const updated: Appointment = {
-        ...current,
-        status,
-        notes: notes || current.notes,
-        ...(status === 'CANCELLED'
-          ? { cancelReason: reason || 'Người dùng hủy lịch', cancelledAt: new Date().toISOString() }
-          : {})
-      };
-      setItem('APPOINTMENTS', list.map((a) => (a.id === id ? updated : a)));
-      return updated;
-    }
-
-    const ref = doc(db, 'appointments', id);
-    const snap = await getDoc(ref);
-    if (!snap.exists()) throw new Error('Không tìm thấy lịch khám');
-
-    const current = snap.data() as Appointment;
-    const updates: Partial<Appointment> = {
-      status,
-      notes: notes || current.notes
-    };
-
-    if (status === 'CANCELLED') {
-      updates.cancelReason = reason || 'Người dùng hủy lịch';
-      updates.cancelledAt = new Date().toISOString();
-
-      // Free up slot capacity if slot is tracked
-      const dateFormatted = current.bookingDate.replace(/-/g, '');
-      const slotId = `${current.doctorId || current.facilityId}_${dateFormatted}_${current.timeSlot.replace(/[^a-zA-Z0-9]/g, '')}`;
-      try {
-        const slotRef = doc(db, 'slots', slotId);
-        const slotSnap = await getDoc(slotRef);
-        if (slotSnap.exists() && (slotSnap.data().booked || 0) > 0) {
-          await updateDoc(slotRef, { booked: increment(-1) });
-        }
-      } catch (err) {
-        console.warn('Slot decrement error:', err);
-      }
-    }
-
-    await updateDoc(ref, updates);
-
-    // Notify patient
-    if (current.patientProfile?.userId) {
-      let title = 'Cập nhật lịch khám';
-      let body = `Lịch khám mã ${current.bookingCode} đã chuyển trạng thái sang ${status}.`;
-      if (status === 'COMPLETED') {
-        title = 'Hoàn thành khám bệnh';
-        body = `Bác sĩ đã hoàn tất buổi khám của bạn (Mã: ${current.bookingCode}). Xem kết quả và đơn thuốc trong hồ sơ.`;
-      } else if (status === 'CANCELLED') {
-        title = 'Lịch khám đã hủy';
-        body = `Lịch khám ${current.bookingCode} đã được hủy. Lý do: ${reason || 'Không có'}.`;
-      }
-      await NotificationService.send({
-        toUid: current.patientProfile.userId,
-        type: 'APPOINTMENT_STATUS_UPDATE',
-        title,
-        body,
-        link: `/dat-kham/phieu-kham/${current.bookingCode}`
+    try {
+      const response = await fetch(`/api/sql/appointments/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status, cancelReason: reason, notes })
       });
+      const payload = await response.json().catch(() => ({})) as { success?: boolean; data?: Appointment };
+      if (response.ok && payload?.success && payload.data) {
+        const updated = payload.data;
+        try {
+          const list = getItem<Appointment[]>('APPOINTMENTS', []);
+          setItem('APPOINTMENTS', list.map((a) => (a.id === id ? updated : a)));
+        } catch {}
+        return updated;
+      }
+    } catch (e) {
+      console.warn('SQL updateStatus fallback:', e);
     }
 
-    await logAudit('UPDATE_APPOINTMENT_STATUS', 'APPOINTMENTS', `Chuyển lịch ${id} sang ${status}`);
-    return { ...current, ...updates };
+    const list = getItem<Appointment[]>('APPOINTMENTS', []);
+    const current = list.find((a) => a.id === id);
+    if (!current) throw new Error('Không tìm thấy lịch khám');
+    const updated: Appointment = {
+      ...current,
+      status,
+      notes: notes || current.notes,
+      ...(status === 'CANCELLED'
+        ? { cancelReason: reason || 'Người dùng hủy lịch', cancelledAt: new Date().toISOString() }
+        : {})
+    };
+    setItem('APPOINTMENTS', list.map((a) => (a.id === id ? updated : a)));
+    return updated;
   },
 
   async completeConsultation(
@@ -896,86 +1074,64 @@ export const AppointmentService = {
       followUpDate?: string;
     }
   ): Promise<Appointment> {
-    if (isDemoMode()) {
-      const list = getItem<Appointment[]>('APPOINTMENTS', []);
-      const appt = list.find((a) => a.id === id);
-      if (!appt) throw new Error('Không tìm thấy lịch khám');
-      const updated: Appointment = {
-        ...appt,
-        status: 'COMPLETED',
-        notes: data.notes || appt.notes || '',
-        prescriptionSummary: data.prescriptionSummary || ''
-      };
-      setItem('APPOINTMENTS', list.map((a) => (a.id === id ? updated : a)));
-      if (appt.patientProfile?.userId) {
-        const key = `medibook_demo_health_records_${appt.patientProfile.userId}`;
-        const existing = JSON.parse(localStorage.getItem(key) || '[]');
-        localStorage.setItem(
-          key,
-          JSON.stringify([
-            {
-              id: `hr-${Date.now()}`,
-              appointmentId: id,
-              patientProfileId: appt.patientProfile.id,
-              diagnosis: data.diagnosis,
-              doctorName: appt.doctorId || 'Bác sĩ MediBook',
-              date: appt.bookingDate,
-              prescription: data.prescriptionSummary || '',
-              notes: data.notes || '',
-              followUpDate: data.followUpDate || '',
-              createdAt: new Date().toISOString()
-            },
-            ...existing
-          ])
-        );
+    try {
+      const response = await fetch(`/api/sql/appointments/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          status: 'COMPLETED',
+          diagnosis: data.diagnosis,
+          prescriptionSummary: data.prescriptionSummary || '',
+          notes: data.notes || '',
+          followUpDate: data.followUpDate || ''
+        })
+      });
+      const payload = await response.json().catch(() => ({})) as { success?: boolean; data?: Appointment };
+      if (response.ok && payload?.success && payload.data) {
+        const updated = payload.data;
+        try {
+          const list = getItem<Appointment[]>('APPOINTMENTS', []);
+          setItem('APPOINTMENTS', list.map((a) => (a.id === id ? updated : a)));
+        } catch {}
+        return updated;
       }
-      return updated;
+    } catch (e) {
+      console.warn('SQL completeConsultation fallback:', e);
     }
 
-    const ref = doc(db, 'appointments', id);
-    const snap = await getDoc(ref);
-    if (!snap.exists()) throw new Error('Không tìm thấy lịch khám');
-
-    const appt = snap.data() as Appointment;
-
-    await updateDoc(ref, {
+    const list = getItem<Appointment[]>('APPOINTMENTS', []);
+    const appt = list.find((a) => a.id === id);
+    if (!appt) throw new Error('Không tìm thấy lịch khám');
+    const updated: Appointment = {
+      ...appt,
       status: 'COMPLETED',
-      notes: data.notes || '',
+      notes: data.notes || appt.notes || '',
       prescriptionSummary: data.prescriptionSummary || ''
-    });
-
-    // Write health record to patient's subcollection
+    };
+    setItem('APPOINTMENTS', list.map((a) => (a.id === id ? updated : a)));
     if (appt.patientProfile?.userId) {
-      try {
-        await addDoc(
-          collection(db, 'users', appt.patientProfile.userId, 'healthRecords'),
+      const key = `medibook_demo_health_records_${appt.patientProfile.userId}`;
+      const existing = JSON.parse(localStorage.getItem(key) || '[]');
+      localStorage.setItem(
+        key,
+        JSON.stringify([
           {
+            id: `hr-${Date.now()}`,
             appointmentId: id,
             patientProfileId: appt.patientProfile.id,
             diagnosis: data.diagnosis,
-            doctorName: appt.doctorId || 'Bác sĩ MediBook',
+            doctorName: appt.doctorName || appt.doctorId || 'Bác sĩ MediBook',
             date: appt.bookingDate,
             prescription: data.prescriptionSummary || '',
             notes: data.notes || '',
             followUpDate: data.followUpDate || '',
             createdAt: new Date().toISOString()
-          }
-        );
-      } catch (err) {
-        console.warn('Could not auto-write healthRecord:', err);
-      }
-
-      await NotificationService.send({
-        toUid: appt.patientProfile.userId,
-        type: 'HEALTH_RECORD_AVAILABLE',
-        title: 'Đã có kết quả khám & đơn thuốc',
-        body: `Bác sĩ đã hoàn thành buổi khám mã ${appt.bookingCode}. Bạn có thể xem kết quả chi tiết trong Hồ sơ sức khỏe.`,
-        link: `/tai-khoan/suc-khoe`
-      });
+          },
+          ...existing
+        ])
+      );
     }
-
-    await logAudit('COMPLETE_APPOINTMENT', 'APPOINTMENTS', `Hoàn thành khám lịch ${appt.bookingCode}`);
-    return { ...appt, status: 'COMPLETED', prescriptionSummary: data.prescriptionSummary };
+    return updated;
   },
 
   async getByPatientUserId(userId: string): Promise<Appointment[]> {
@@ -991,38 +1147,38 @@ export const AppointmentService = {
   },
 
   async reschedule(id: string, newDate: string, newSlot: string): Promise<Appointment> {
-    if (isDemoMode()) {
-      const list = getItem<Appointment[]>('APPOINTMENTS', []);
-      const current = list.find((a) => a.id === id);
-      if (!current) throw new Error('Không tìm thấy lịch khám');
-      const updated = { ...current, bookingDate: newDate, timeSlot: newSlot };
-      setItem('APPOINTMENTS', list.map((a) => (a.id === id ? updated : a)));
-      return updated;
+    try {
+      const response = await fetch(`/api/sql/appointments/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ bookingDate: newDate, timeSlot: newSlot })
+      });
+      const payload = await response.json().catch(() => ({})) as { success?: boolean; data?: Appointment };
+      if (response.ok && payload?.success && payload.data) {
+        const updated = payload.data;
+        try {
+          const list = getItem<Appointment[]>('APPOINTMENTS', []);
+          setItem('APPOINTMENTS', list.map((a) => (a.id === id ? updated : a)));
+        } catch {}
+        return updated;
+      }
+    } catch (e) {
+      console.warn('SQL reschedule fallback:', e);
     }
-    const ref = doc(db, 'appointments', id);
-    await updateDoc(ref, { bookingDate: newDate, timeSlot: newSlot });
-    const snap = await getDoc(ref);
-    return { id: snap.id, ...snap.data() } as Appointment;
+
+    const list = getItem<Appointment[]>('APPOINTMENTS', []);
+    const current = list.find((a) => a.id === id);
+    if (!current) throw new Error('Không tìm thấy lịch khám');
+    const updated = { ...current, bookingDate: newDate, timeSlot: newSlot };
+    setItem('APPOINTMENTS', list.map((a) => (a.id === id ? updated : a)));
+    return updated;
   },
 
   async getById(idOrCode: string): Promise<Appointment | null> {
-    try {
-      const snap = await getDoc(doc(db, 'appointments', idOrCode));
-      if (snap.exists()) return { id: snap.id, ...snap.data() } as Appointment;
-    } catch (e) {}
+    const sqlList = await fetchSqlAppointments({ id: idOrCode });
+    if (sqlList && sqlList.length > 0) return sqlList[0];
 
-    // Check by bookingCode in Firestore
-    const byCode = await this.getByCode(idOrCode);
-    if (byCode) return byCode;
-
-    // Check in local storage cache
     try {
-      const stored = localStorage.getItem('medibook_appointments_v1');
-      if (stored) {
-        const list: Appointment[] = JSON.parse(stored);
-        const match = list.find((a) => a.id === idOrCode || a.bookingCode === idOrCode);
-        if (match) return match;
-      }
       const storageList = getItem<Appointment[]>('APPOINTMENTS', []);
       const storageMatch = storageList.find((a) => a.id === idOrCode || a.bookingCode === idOrCode);
       if (storageMatch) return storageMatch;
@@ -1278,49 +1434,87 @@ export const FavoriteService = {
   }
 };
 
-// ================= CONSULTATIONS API (Human-to-Human ONLY) =================
+// ================= CONSULTATIONS API (MS SQL Server First, Human-to-Human) =================
 export const ConsultationService = {
-  async getOrCreateSession(doctorId: string, patientId: string, patientName: string): Promise<string> {
-    // Check if an existing open or active session exists between these 2 users
+  async getOrCreateSession(
+    doctorId: string,
+    patientId: string,
+    patientName: string,
+    patientEmail?: string,
+    price?: number
+  ): Promise<string> {
     try {
-      const q = query(
-        collection(db, 'consultations'),
-        where('doctorId', '==', doctorId),
-        where('patientId', '==', patientId)
-      );
-      const snap = await getDocs(q);
-      if (!snap.empty) {
-        return snap.docs[0].id;
+      const response = await fetch('/api/sql/consultations/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ doctorId, patientId, patientName, patientEmail, price })
+      });
+      const payload = await response.json().catch(() => ({})) as {
+        success?: boolean;
+        data?: { id: string };
+        message?: string;
+      };
+      if (response.ok && payload?.success && payload.data?.id) {
+        return payload.data.id;
       }
-    } catch (err) {
-      console.warn('Check existing consultation error:', err);
+      if (response.status === 404) {
+        throw new Error('Server backend đang chạy bản cũ chưa có API tư vấn trực tuyến SQL. Vui lòng khởi động lại "npm run dev".');
+      }
+      if (response.status !== 503) {
+        throw new Error(payload?.message || 'Không thể khởi tạo phiên tư vấn với bác sĩ.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) {
+        throw err;
+      }
+      console.warn('SQL consultation session fallback to localStorage:', err);
     }
 
-    // Otherwise create a clean new session
-    const docRef = doc(collection(db, 'consultations'));
+    // Fallback when SQL Server is offline (503)
+    const sessions = getItem<OnlineConsultationSession[]>('CONSULTATIONS', []);
+    const existing = sessions.find((s) => s.doctorId === doctorId && s.patientId === patientId);
+    if (existing) return existing.id;
+
     const newSession: OnlineConsultationSession = {
-      id: docRef.id,
+      id: `cons-${Date.now()}`,
       doctorId,
       patientId,
       patientName,
       type: 'CHAT',
       status: 'IN_PROGRESS',
-      price: 200000,
+      price: price || 200000,
       createdAt: new Date().toISOString(),
       messages: []
     };
+    setItem('CONSULTATIONS', [newSession, ...sessions]);
+    return newSession.id;
+  },
 
-    await setDoc(docRef, newSession);
+  async getMessages(sessionId: string): Promise<Array<{
+    id: string;
+    sender: 'PATIENT' | 'DOCTOR' | 'SYSTEM';
+    content: string;
+    attachmentUrl?: string;
+    timestamp: string;
+    isRead: boolean;
+  }>> {
+    try {
+      const response = await fetch(`/api/sql/consultations/${encodeURIComponent(sessionId)}/messages`, {
+        cache: 'no-store'
+      });
+      if (response.ok) {
+        const payload = await response.json() as { success?: boolean; data?: any[] };
+        if (payload?.success && Array.isArray(payload.data)) {
+          return payload.data;
+        }
+      }
+    } catch (e) {
+      console.warn('SQL getMessages fallback:', e);
+    }
 
-    // Post the initial distinct system welcome message (human-to-human context disclaimer)
-    await addDoc(collection(db, 'consultations', docRef.id, 'messages'), {
-      sender: 'SYSTEM',
-      content: 'Cảm ơn bạn đã liên hệ. Bác sĩ chuyên khoa sẽ phản hồi bạn trong thời gian sớm nhất. Xin lưu ý: Tư vấn trực tuyến không thay thế việc khám trực tiếp trong các trường hợp cấp cứu (115).',
-      timestamp: new Date().toISOString(),
-      isRead: false
-    });
-
-    return docRef.id;
+    const sessions = getItem<OnlineConsultationSession[]>('CONSULTATIONS', []);
+    const found = sessions.find((s) => s.id === sessionId);
+    return found?.messages || [];
   },
 
   async sendMessage(
@@ -1329,54 +1523,111 @@ export const ConsultationService = {
     content: string,
     attachmentUrl?: string
   ) {
-    const msgRef = await addDoc(collection(db, 'consultations', sessionId, 'messages'), {
-      sender,
+    try {
+      const response = await fetch(`/api/sql/consultations/${encodeURIComponent(sessionId)}/messages`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sender, content, attachmentUrl })
+      });
+      const payload = await response.json().catch(() => ({})) as {
+        success?: boolean;
+        data?: { id: string; sender: 'PATIENT' | 'DOCTOR'; content: string; attachmentUrl?: string; timestamp: string; isRead: boolean };
+        message?: string;
+      };
+      if (response.ok && payload?.success && payload.data) {
+        return payload.data;
+      }
+      if (response.status === 404) {
+        throw new Error('Server backend đang chạy bản cũ chưa có API chat SQL. Vui lòng khởi động lại "npm run dev".');
+      }
+      if (response.status !== 503) {
+        throw new Error(payload?.message || 'Không thể gửi tin nhắn.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) {
+        throw err;
+      }
+      console.warn('SQL sendMessage fallback to localStorage:', err);
+    }
+
+    const sessions = getItem<OnlineConsultationSession[]>('CONSULTATIONS', []);
+    const msg = {
+      id: `msg-${Date.now()}`,
+      sender: sender === 'DOCTOR' ? 'DOCTOR' as const : 'PATIENT' as const,
       content,
-      attachmentUrl: attachmentUrl || null,
+      attachmentUrl,
       timestamp: new Date().toISOString(),
       isRead: false
-    });
-
-    // Update parent session updatedAt
-    await updateDoc(doc(db, 'consultations', sessionId), {
-      lastMessage: content,
-      lastSender: sender,
-      updatedAt: new Date().toISOString()
-    });
-
-    return msgRef.id;
+    };
+    const updated = sessions.map((s) =>
+      s.id === sessionId ? { ...s, messages: [...(s.messages || []), msg] } : s
+    );
+    setItem('CONSULTATIONS', updated);
+    return msg;
   },
 
-  async markAsRead(sessionId: string, messageId: string) {
+  async completeSession(sessionId: string): Promise<void> {
     try {
-      await updateDoc(doc(db, 'consultations', sessionId, 'messages', messageId), {
-        isRead: true
+      const response = await fetch(`/api/sql/consultations/${encodeURIComponent(sessionId)}/complete`, {
+        method: 'PATCH'
       });
+      if (response.ok) return;
     } catch (e) {
-      console.warn('markAsRead error:', e);
+      console.warn('SQL completeSession fallback:', e);
     }
+
+    const sessions = getItem<OnlineConsultationSession[]>('CONSULTATIONS', []);
+    setItem(
+      'CONSULTATIONS',
+      sessions.map((s) => (s.id === sessionId ? { ...s, status: 'COMPLETED' as const } : s))
+    );
   },
 
-  async getDoctorSessions(doctorId: string): Promise<OnlineConsultationSession[]> {
+  async markAsRead(_sessionId: string, _messageId: string) {
+    return;
+  },
+
+  async getDoctorSessions(doctorId?: string): Promise<Array<OnlineConsultationSession & {
+    lastMessage?: string;
+    lastSender?: string;
+    updatedAt?: string;
+  }>> {
     try {
-      const q = query(collection(db, 'consultations'), where('doctorId', '==', doctorId));
-      const snap = await getDocs(q);
-      return snap.docs.map((d) => ({ id: d.id, ...d.data() } as OnlineConsultationSession));
+      const url = doctorId
+        ? `/api/sql/consultations?doctorId=${encodeURIComponent(doctorId)}`
+        : '/api/sql/consultations';
+      const response = await fetch(url, { cache: 'no-store' });
+      if (response.ok) {
+        const payload = await response.json() as { success?: boolean; data?: any[] };
+        if (payload?.success && Array.isArray(payload.data)) {
+          return payload.data;
+        }
+      }
     } catch (err) {
-      console.error('getDoctorSessions error:', err);
-      return [];
+      console.warn('SQL getDoctorSessions fallback:', err);
     }
+
+    const sessions = getItem<OnlineConsultationSession[]>('CONSULTATIONS', []);
+    return doctorId ? sessions.filter((s) => s.doctorId === doctorId) : sessions;
   },
 
   async getPatientSessions(patientId: string): Promise<OnlineConsultationSession[]> {
     try {
-      const q = query(collection(db, 'consultations'), where('patientId', '==', patientId));
-      const snap = await getDocs(q);
-      return snap.docs.map((d) => ({ id: d.id, ...d.data() } as OnlineConsultationSession));
+      const response = await fetch(`/api/sql/consultations?patientId=${encodeURIComponent(patientId)}`, {
+        cache: 'no-store'
+      });
+      if (response.ok) {
+        const payload = await response.json() as { success?: boolean; data?: OnlineConsultationSession[] };
+        if (payload?.success && Array.isArray(payload.data)) {
+          return payload.data;
+        }
+      }
     } catch (err) {
-      console.error('getPatientSessions error:', err);
-      return [];
+      console.warn('SQL getPatientSessions fallback:', err);
     }
+
+    const sessions = getItem<OnlineConsultationSession[]>('CONSULTATIONS', []);
+    return sessions.filter((s) => s.patientId === patientId);
   }
 };
 

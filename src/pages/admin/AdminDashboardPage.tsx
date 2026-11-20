@@ -10,6 +10,7 @@ import {
 import { format } from 'date-fns';
 import { Badge } from '../../components/ui/Badge';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
 const APPOINTMENT_TRENDS = [
   { day: 'T2', appointments: 42, completed: 39 },
@@ -29,23 +30,40 @@ const STATUS_DISTRIBUTION = [
 ];
 
 export default function AdminDashboardPage() {
+  const { user } = useAuth();
+  const isFacilityAdmin = user?.role === 'FACILITY_ADMIN' && Boolean(user?.facilityId);
+
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [doctorsCount, setDoctorsCount] = useState(0);
   const [facilitiesCount, setFacilitiesCount] = useState(0);
+  const [facilityName, setFacilityName] = useState<string>('');
 
   useEffect(() => {
     async function loadStats() {
       const [apts, docs, facs] = await Promise.all([
-        appointmentService.getAll(),
+        isFacilityAdmin && user?.facilityId
+          ? appointmentService.getByFacility(user.facilityId)
+          : appointmentService.getAll(),
         doctorService.getAll(),
         facilityService.getAll()
       ]);
-      setAppointments(apts);
-      setDoctorsCount(docs.length);
-      setFacilitiesCount(facs.length);
+
+      if (isFacilityAdmin && user?.facilityId) {
+        const ownDocs = docs.filter(d => d.facilityId === user.facilityId);
+        const ownFac = facs.find(f => f.id === user.facilityId);
+        setAppointments(apts);
+        setDoctorsCount(ownDocs.length);
+        setFacilitiesCount(ownFac ? 1 : 0);
+        setFacilityName(ownFac?.name || user.facilityId);
+      } else {
+        setAppointments(apts);
+        setDoctorsCount(docs.length);
+        setFacilitiesCount(facs.length);
+        setFacilityName('');
+      }
     }
     loadStats();
-  }, []);
+  }, [isFacilityAdmin, user?.facilityId]);
 
   const totalRevenue = appointments
     .filter(a => a.paymentStatus === 'PAID')
@@ -58,8 +76,14 @@ export default function AdminDashboardPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Bảng điều khiển quản trị</h1>
-          <p className="text-sm text-gray-500">Tổng quan hoạt động đặt khám và hiệu suất toàn bộ hệ thống MediBook</p>
+          <h1 className="text-2xl font-bold text-gray-900">
+            {isFacilityAdmin ? 'Bảng điều khiển cơ sở y tế' : 'Bảng điều khiển quản trị'}
+          </h1>
+          <p className="text-sm text-gray-500">
+            {isFacilityAdmin
+              ? `Tổng quan lịch đặt khám và hoạt động tại ${facilityName || user?.facilityId}`
+              : 'Tổng quan hoạt động đặt khám và hiệu suất toàn bộ hệ thống MediBook'}
+          </p>
         </div>
         <div className="text-xs text-gray-400 bg-white px-3 py-1.5 rounded-lg border border-gray-200">
           Cập nhật lúc: {format(new Date(), 'HH:mm - dd/MM/yyyy')}
@@ -227,7 +251,11 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="divide-y divide-gray-100">
-            {recentApts.map((apt) => (
+            {recentApts.length === 0 ? (
+              <div className="py-10 text-center text-xs text-gray-400">
+                Chưa có lịch hẹn nào phát sinh.
+              </div>
+            ) : recentApts.map((apt) => (
               <div key={apt.id} className="py-3.5 flex items-center justify-between">
                 <div>
                   <div className="flex items-center gap-2">

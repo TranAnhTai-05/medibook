@@ -63,10 +63,10 @@ export const DoctorCarouselSection: React.FC<DoctorCarouselSectionProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight text-left">
-              Bác sĩ nổi bật
+              Đội ngũ bác sĩ
             </h2>
             <p className="text-sm text-slate-500 mt-1 text-left">
-              Đặt lịch khám với các Bác sĩ chuyên khoa đầu ngành, giàu kinh nghiệm
+              Khám phá và đặt lịch với các bác sĩ đang hoạt động trên MediBook
             </p>
           </div>
           <div className="flex items-center gap-3 self-start sm:self-auto shrink-0">
@@ -159,7 +159,7 @@ export const DoctorCarouselSection: React.FC<DoctorCarouselSectionProps> = ({
                 return (
                   <div
                     key={doc.id}
-                    onClick={() => navigate(ROUTES.doctorDetail(doc.slug))}
+                    onClick={() => navigate(ROUTES.doctorDetail(doc.slug || doc.id))}
                     className="group/card w-[340px] shrink-0 bg-white rounded-[12px] p-5 border border-slate-200 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between"
                   >
                     <div className="flex flex-col items-center text-center">

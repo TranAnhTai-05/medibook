@@ -16,6 +16,7 @@ export const STORAGE_KEYS = {
   SPECIALTIES: 'medibook_specialties_v1',
   FACILITIES: 'medibook_facilities_v1',
   DOCTORS: 'medibook_doctors_v1',
+  DELETED_DOCTORS: 'medibook_deleted_doctors_v1',
   ARTICLES: 'medibook_articles_v1',
   EXPERTS: 'medibook_experts_v1',
   USERS: 'medibook_users_v1',

@@ -10,17 +10,8 @@ import {
   AlertCircle,
   CheckCheck
 } from 'lucide-react';
-import {
-  collection,
-  query,
-  where,
-  onSnapshot,
-  doc,
-  updateDoc
-} from 'firebase/firestore';
-import { db } from '../../lib/firebase';
 import { useAuth } from '../../context/AuthContext';
-import { ConsultationService, NotificationService, logAudit } from '../../services/api';
+import { ConsultationService, DoctorService } from '../../services/api';
 import { Button } from '../../components/ui/Button';
 import { useToast } from '../../context/ToastContext';
 
@@ -56,107 +47,144 @@ export const DoctorConsultationPortalPage: React.FC = () => {
   const [isSending, setIsSending] = useState(false);
   const [loadingSessions, setLoadingSessions] = useState(true);
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const [resolvedDoctorId, setResolvedDoctorId] = useState<string>(user?.doctorId || '');
 
-  // Determine doctor id from user
-  const effectiveDoctorId = user?.doctorId || (user?.role === 'SUPER_ADMIN' ? '' : user?.id);
-
-  // Listen to sessions
+  // Resolve effective doctor ID (supports SQL login by doctorId or email fallback)
   useEffect(() => {
-    let q = query(collection(db, 'consultations'));
-    if (effectiveDoctorId) {
-      q = query(collection(db, 'consultations'), where('doctorId', '==', effectiveDoctorId));
+    let active = true;
+    if (user?.role === 'SUPER_ADMIN' && !user?.doctorId) {
+      setResolvedDoctorId('');
+      return;
     }
+    if (user?.doctorId) {
+      setResolvedDoctorId(user.doctorId);
+      return;
+    }
+    DoctorService.getAll().then((docs) => {
+      if (!active) return;
+      const emailLower = user?.email?.trim().toLowerCase();
+      const matched = docs.find((d) =>
+        (user?.id && d.userId === user.id) ||
+        (emailLower && d.email?.trim().toLowerCase() === emailLower)
+      );
+      setResolvedDoctorId(matched?.id || user?.id || '');
+    });
+    return () => {
+      active = false;
+    };
+  }, [user?.doctorId, user?.id, user?.email, user?.role]);
 
-    const unsubscribe = onSnapshot(
-      q,
-      (snapshot) => {
-        const list = snapshot.docs.map((d) => ({
-          id: d.id,
-          ...d.data()
-        })) as SessionItem[];
-        // Sort descending by updatedAt or createdAt
-        list.sort(
-          (a, b) =>
-            new Date(b.updatedAt || b.createdAt || 0).getTime() -
-            new Date(a.updatedAt || a.createdAt || 0).getTime()
-        );
-        setSessions(list);
-        setLoadingSessions(false);
+  // Poll consultation sessions from MS SQL Server
+  useEffect(() => {
+    let active = true;
 
-        // Auto select first session if none selected
-        if (!selectedSessionId && list.length > 0) {
-          setSelectedSessionId(list[0].id);
+    const loadSessions = async () => {
+      try {
+        const filterDocId = user?.role === 'SUPER_ADMIN' && !resolvedDoctorId ? undefined : resolvedDoctorId;
+        if (user?.role !== 'SUPER_ADMIN' && !filterDocId) {
+          if (active) {
+            setSessions([]);
+            setLoadingSessions(false);
+          }
+          return;
         }
-      },
-      (err) => {
-        console.warn('Error fetching consultations for doctor:', err);
+        const list = await ConsultationService.getDoctorSessions(filterDocId);
+        if (!active) return;
+        setSessions(list as SessionItem[]);
         setLoadingSessions(false);
+        setSelectedSessionId((prev) => {
+          if (prev && list.some((s) => s.id === prev)) return prev;
+          return list.length > 0 ? list[0].id : null;
+        });
+      } catch (err) {
+        console.warn('Error fetching consultations for doctor:', err);
+        if (active) setLoadingSessions(false);
       }
-    );
+    };
 
-    return () => unsubscribe();
-  }, [effectiveDoctorId]);
+    loadSessions();
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        loadSessions();
+      }
+    }, 3000);
 
-  // Listen to messages of selected session
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, [resolvedDoctorId, user?.role]);
+
+  // Poll messages of selected session from MS SQL Server
   useEffect(() => {
     if (!selectedSessionId) {
       setMessages([]);
       return;
     }
 
-    const q = query(collection(db, 'consultations', selectedSessionId, 'messages'));
-    const unsubscribe = onSnapshot(
-      q,
-      (snapshot) => {
-        const list = snapshot.docs.map((d) => ({
-          id: d.id,
-          ...d.data()
-        })) as MessageItem[];
-        list.sort(
-          (a, b) => new Date(a.timestamp || 0).getTime() - new Date(b.timestamp || 0).getTime()
-        );
-        setMessages(list);
-      },
-      (err) => console.warn('Error fetching messages:', err)
-    );
+    let active = true;
+    const loadMessages = async () => {
+      try {
+        const list = (await ConsultationService.getMessages(selectedSessionId)) as MessageItem[];
+        if (active) {
+          setMessages((prev) => {
+            if (
+              prev.length === list.length &&
+              prev[prev.length - 1]?.id === list[list.length - 1]?.id
+            ) {
+              return prev;
+            }
+            return list;
+          });
+        }
+      } catch (err) {
+        console.warn('Error fetching messages:', err);
+      }
+    };
 
-    return () => unsubscribe();
+    loadMessages();
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        loadMessages();
+      }
+    }, 2500);
+
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
   }, [selectedSessionId]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const container = messagesContainerRef.current;
+    if (container && messages.length > 0) {
+      container.scrollTop = container.scrollHeight;
+    }
   }, [messages]);
 
   const activeSession = sessions.find((s) => s.id === selectedSessionId);
 
   const handleSendReply = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!replyText.trim() || !selectedSessionId || !activeSession) return;
+    if (!replyText.trim() || !selectedSessionId || !activeSession || isSending) return;
 
     const content = replyText.trim();
     setReplyText('');
     setIsSending(true);
 
     try {
-      await ConsultationService.sendMessage(selectedSessionId, 'DOCTOR', content);
-
-      // Notify patient
-      await NotificationService.send({
-        toUid: activeSession.patientId,
-        type: 'NEW_CONSULTATION_MESSAGE',
-        title: `Bác sĩ ${user?.name || ''} đã phản hồi`,
-        body: content.length > 80 ? content.slice(0, 80) + '...' : content,
-        link: '/tu-van-truc-tuyen'
-      });
-
-      await logAudit(
-        'DOCTOR_CONSULTATION_REPLY',
-        'CONSULTATIONS',
-        `Bác sĩ trả lời bệnh nhân ${activeSession.patientName}`
+      const created = await ConsultationService.sendMessage(selectedSessionId, 'DOCTOR', content);
+      setMessages((prev) => [...prev, created as MessageItem]);
+      setSessions((prev) =>
+        prev.map((s) =>
+          s.id === selectedSessionId
+            ? { ...s, lastMessage: content, lastSender: 'DOCTOR', updatedAt: created.timestamp }
+            : s
+        )
       );
     } catch (err: any) {
-      showToast(err.message || 'Không thể gửi phản hồi', 'error');
+      showToast(err?.message || 'Không thể gửi phản hồi', 'error');
     } finally {
       setIsSending(false);
     }
@@ -165,24 +193,13 @@ export const DoctorConsultationPortalPage: React.FC = () => {
   const handleCompleteSession = async () => {
     if (!selectedSessionId) return;
     try {
-      await updateDoc(doc(db, 'consultations', selectedSessionId), {
-        status: 'COMPLETED',
-        updatedAt: new Date().toISOString()
-      });
-
-      if (activeSession) {
-        await NotificationService.send({
-          toUid: activeSession.patientId,
-          type: 'CONSULTATION_COMPLETED',
-          title: 'Phiên tư vấn đã hoàn thành',
-          body: 'Bác sĩ đã hoàn tất phiên tư vấn trực tuyến. Bạn có thể xem lại lịch sử đoạn chat bất kỳ lúc nào.',
-          link: '/tu-van-truc-tuyen'
-        });
-      }
-
+      await ConsultationService.completeSession(selectedSessionId);
+      setSessions((prev) =>
+        prev.map((s) => (s.id === selectedSessionId ? { ...s, status: 'COMPLETED' } : s))
+      );
       showToast('Đã đánh dấu hoàn thành ca tư vấn', 'success');
     } catch (err: any) {
-      showToast(err.message || 'Có lỗi khi cập nhật trạng thái', 'error');
+      showToast(err?.message || 'Có lỗi khi cập nhật trạng thái', 'error');
     }
   };
 
@@ -316,7 +333,10 @@ export const DoctorConsultationPortalPage: React.FC = () => {
               </div>
 
               {/* Messages Stream */}
-              <div className="flex-1 p-5 overflow-y-auto space-y-3 bg-slate-50/30">
+              <div
+                ref={messagesContainerRef}
+                className="flex-1 p-5 overflow-y-auto overscroll-contain space-y-3 bg-slate-50/30"
+              >
                 {messages.map((msg) => {
                   const isDoctor = msg.sender === 'DOCTOR';
                   const isSystem = msg.sender === 'SYSTEM';
@@ -373,7 +393,6 @@ export const DoctorConsultationPortalPage: React.FC = () => {
                     </div>
                   );
                 })}
-                <div ref={messagesEndRef} />
               </div>
 
               {/* Reply Input Bar */}

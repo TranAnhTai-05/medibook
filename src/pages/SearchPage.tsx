@@ -82,7 +82,11 @@ export const SearchPage: React.FC = () => {
 
     const handleStorageUpdate = (e: Event) => {
       const customEvt = e as CustomEvent;
-      if (customEvt.detail?.key === 'DOCTORS' || customEvt.detail?.key === 'FACILITIES') {
+      if (
+        customEvt.detail?.key === 'DOCTORS' ||
+        customEvt.detail?.key === 'DELETED_DOCTORS' ||
+        customEvt.detail?.key === 'FACILITIES'
+      ) {
         doSearch();
       }
     };

@@ -43,6 +43,7 @@ export const RegisterPage: React.FC = () => {
 
     if (res.success) {
       showToast('Đăng ký tài khoản người bệnh thành công!', 'success');
+      if (res.warning) showToast(res.warning, 'warning');
       navigate('/tai-khoan');
     } else {
       showToast(res.message || 'Đăng ký không thành công', 'error');

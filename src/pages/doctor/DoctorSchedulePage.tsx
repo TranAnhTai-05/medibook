@@ -1,66 +1,133 @@
 import { useState, useEffect } from 'react';
 import { Button } from '../../components/ui/Button';
-import { Calendar, Clock, Check, Plus, AlertCircle } from 'lucide-react';
+import { Clock, Check, AlertCircle } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 import { useAuth } from '../../context/AuthContext';
-
-interface ShiftConfig {
-  id: string;
-  dayOfWeek: number; // 1: Thứ 2 -> 7: CN
-  dayName: string;
-  enabled: boolean;
-  morning: { enabled: boolean; from: string; to: string; maxPatients: number };
-  afternoon: { enabled: boolean; from: string; to: string; maxPatients: number };
-}
-
-const INITIAL_SCHEDULE: ShiftConfig[] = [
-  { id: '1', dayOfWeek: 1, dayName: 'Thứ Hai', enabled: true, morning: { enabled: true, from: '08:00', to: '11:30', maxPatients: 15 }, afternoon: { enabled: true, from: '13:30', to: '17:00', maxPatients: 15 } },
-  { id: '2', dayOfWeek: 2, dayName: 'Thứ Ba', enabled: true, morning: { enabled: true, from: '08:00', to: '11:30', maxPatients: 15 }, afternoon: { enabled: true, from: '13:30', to: '17:00', maxPatients: 15 } },
-  { id: '3', dayOfWeek: 3, dayName: 'Thứ Tư', enabled: true, morning: { enabled: true, from: '08:00', to: '11:30', maxPatients: 15 }, afternoon: { enabled: true, from: '13:30', to: '17:00', maxPatients: 15 } },
-  { id: '4', dayOfWeek: 4, dayName: 'Thứ Năm', enabled: true, morning: { enabled: true, from: '08:00', to: '11:30', maxPatients: 15 }, afternoon: { enabled: true, from: '13:30', to: '17:00', maxPatients: 15 } },
-  { id: '5', dayOfWeek: 5, dayName: 'Thứ Sáu', enabled: true, morning: { enabled: true, from: '08:00', to: '11:30', maxPatients: 15 }, afternoon: { enabled: true, from: '13:30', to: '17:00', maxPatients: 15 } },
-  { id: '6', dayOfWeek: 6, dayName: 'Thứ Bảy', enabled: true, morning: { enabled: true, from: '08:00', to: '11:30', maxPatients: 10 }, afternoon: { enabled: false, from: '13:30', to: '17:00', maxPatients: 0 } },
-  { id: '7', dayOfWeek: 7, dayName: 'Chủ Nhật', enabled: false, morning: { enabled: false, from: '08:00', to: '11:30', maxPatients: 0 }, afternoon: { enabled: false, from: '13:30', to: '17:00', maxPatients: 0 } },
-];
+import { DoctorService } from '../../services/api';
+import {
+  DoctorDaySchedule,
+  DEFAULT_DOCTOR_DAYS
+} from '../../utils/doctorSchedule';
 
 export default function DoctorSchedulePage() {
   const { user } = useAuth();
-  const storageKey = `medibook_doctor_schedule_${user?.doctorId || 'default'}`;
-  const [schedule, setSchedule] = useState<ShiftConfig[]>(INITIAL_SCHEDULE);
-  const [slotDuration, setSlotDuration] = useState(15);
+  const [doctorId, setDoctorId] = useState<string>(user?.doctorId || '');
+  const [schedule, setSchedule] = useState<DoctorDaySchedule[]>(DEFAULT_DOCTOR_DAYS);
+  const [slotDuration, setSlotDuration] = useState(30);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const { showToast } = useToast();
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed.schedule)) setSchedule(parsed.schedule);
-        if (typeof parsed.slotDuration === 'number') setSlotDuration(parsed.slotDuration);
+    let active = true;
+
+    async function loadDoctorSchedule() {
+      setLoading(true);
+      try {
+        let resolvedId = user?.doctorId || '';
+        if (!resolvedId && user?.email) {
+          const allDocs = await DoctorService.getAll();
+          const emailLower = user.email.trim().toLowerCase();
+          const matched = allDocs.find(
+            (d) =>
+              d.userId === user.id ||
+              (d.email && d.email.trim().toLowerCase() === emailLower)
+          );
+          if (matched) resolvedId = matched.id;
+        }
+        if (!active) return;
+
+        const targetId = resolvedId || 'default';
+        setDoctorId(targetId);
+
+        const cfg = await DoctorService.getSchedule(targetId);
+        if (!active) return;
+        if (Array.isArray(cfg.schedule) && cfg.schedule.length > 0) {
+          setSchedule(cfg.schedule);
+        }
+        if (typeof cfg.slotDuration === 'number' && cfg.slotDuration > 0) {
+          setSlotDuration(cfg.slotDuration);
+        }
+      } catch (err) {
+        console.warn('Could not load doctor schedule:', err);
+      } finally {
+        if (active) setLoading(false);
       }
-    } catch {
-      // Ignore malformed stored schedule
     }
-  }, [storageKey]);
+
+    loadDoctorSchedule();
+    return () => {
+      active = false;
+    };
+  }, [user?.doctorId, user?.email, user?.id]);
 
   const toggleDay = (index: number) => {
-    setSchedule(prev => prev.map((item, i) => i === index ? { ...item, enabled: !item.enabled } : item));
+    setSchedule(prev =>
+      prev.map((item, i) => {
+        if (i !== index) return item;
+        const nextEnabled = !item.enabled;
+        // Nếu bật lại một ngày mà cả sáng & chiều đang tắt, tự mở buổi sáng mặc định
+        if (nextEnabled && !item.morning.enabled && !item.afternoon.enabled) {
+          return {
+            ...item,
+            enabled: true,
+            morning: { ...item.morning, enabled: true, maxPatients: item.morning.maxPatients || 10 }
+          };
+        }
+        return { ...item, enabled: nextEnabled };
+      })
+    );
   };
 
   const toggleMorning = (index: number) => {
-    setSchedule(prev => prev.map((item, i) => i === index ? { ...item, morning: { ...item.morning, enabled: !item.morning.enabled } } : item));
+    setSchedule(prev =>
+      prev.map((item, i) =>
+        i === index
+          ? {
+              ...item,
+              morning: {
+                ...item.morning,
+                enabled: !item.morning.enabled,
+                maxPatients: !item.morning.enabled ? (item.morning.maxPatients || 15) : 0
+              }
+            }
+          : item
+      )
+    );
   };
 
   const toggleAfternoon = (index: number) => {
-    setSchedule(prev => prev.map((item, i) => i === index ? { ...item, afternoon: { ...item.afternoon, enabled: !item.afternoon.enabled } } : item));
+    setSchedule(prev =>
+      prev.map((item, i) =>
+        i === index
+          ? {
+              ...item,
+              afternoon: {
+                ...item.afternoon,
+                enabled: !item.afternoon.enabled,
+                maxPatients: !item.afternoon.enabled ? (item.afternoon.maxPatients || 15) : 0
+              }
+            }
+          : item
+      )
+    );
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    if (saving) return;
+    setSaving(true);
     try {
-      localStorage.setItem(storageKey, JSON.stringify({ schedule, slotDuration }));
-      showToast('success', 'Đã lưu cấu hình lịch làm việc định kỳ tuần thành công!');
-    } catch {
-      showToast('error', 'Không thể lưu cấu hình lịch làm việc');
+      const targetId = doctorId || user?.doctorId || 'default';
+      await DoctorService.saveSchedule(targetId, {
+        doctorId: targetId,
+        schedule,
+        slotDuration
+      });
+      showToast('success', 'Đã lưu cấu hình lịch làm việc! Các ngày tắt sẽ hiển thị "Bận" ở trang đặt khám.');
+    } catch (err: any) {
+      showToast('error', err?.message || 'Không thể lưu cấu hình lịch làm việc');
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -71,9 +138,9 @@ export default function DoctorSchedulePage() {
           <h1 className="text-2xl font-bold text-gray-900">Cấu hình lịch khám</h1>
           <p className="text-sm text-gray-500">Thiết lập khung giờ và số lượng nhận bệnh nhân hàng tuần</p>
         </div>
-        <Button onClick={handleSave}>
+        <Button onClick={handleSave} isLoading={saving} disabled={saving || loading}>
           <Check className="w-4 h-4 mr-2" />
-          Lưu cấu hình
+          {saving ? 'Đang lưu...' : 'Lưu cấu hình'}
         </Button>
       </div>
 

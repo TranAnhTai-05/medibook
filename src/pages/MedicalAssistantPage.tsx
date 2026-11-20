@@ -51,11 +51,14 @@ export const MedicalAssistantPage: React.FC = () => {
     checking: true
   });
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll chat to bottom smoothly
+  // Auto-scroll ONLY inside the chat container (never jumps the outer page)
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const container = messagesContainerRef.current;
+    if (container) {
+      container.scrollTop = container.scrollHeight;
+    }
   };
 
   useEffect(() => {
@@ -81,7 +84,9 @@ export const MedicalAssistantPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    scrollToBottom();
+    if (messages.length > 1 || isTyping) {
+      scrollToBottom();
+    }
   }, [messages, isTyping]);
 
   const quickPrompts = [
@@ -292,7 +297,10 @@ export const MedicalAssistantPage: React.FC = () => {
         </div>
 
         {/* Messages Scroll Area */}
-        <div className="flex-1 p-5 overflow-y-auto space-y-5 bg-slate-50/30">
+        <div
+          ref={messagesContainerRef}
+          className="flex-1 p-5 overflow-y-auto overscroll-contain space-y-5 bg-slate-50/30"
+        >
           {messages.map((m) => (
             <div
               key={m.id}
@@ -448,8 +456,6 @@ export const MedicalAssistantPage: React.FC = () => {
               <span>Trợ lý Y khoa AI đang phân tích triệu chứng...</span>
             </div>
           )}
-
-          <div ref={messagesEndRef} />
         </div>
 
         {/* Quick Prompts Bar */}

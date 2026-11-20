@@ -22,6 +22,7 @@ import {
   ExpertService,
   StatsService
 } from '../services/api';
+import { STORAGE_KEYS } from '../services/storage';
 
 export const HomePage: React.FC = () => {
   const [doctors, setDoctors] = useState<Doctor[]>([]);
@@ -39,7 +40,7 @@ export const HomePage: React.FC = () => {
     async function loadData() {
       try {
         const [docList, specList, hospList, clinList, artList, expList, cnts] = await Promise.all([
-          DoctorService.getFeatured(),
+          DoctorService.getForHome(),
           SpecialtyService.getHomeSpecialties(),
           FacilityService.getByType('HOSPITAL'),
           FacilityService.getByType('CLINIC'),
@@ -68,10 +69,61 @@ export const HomePage: React.FC = () => {
       }
     }
 
+    async function refreshDoctors() {
+      try {
+        const [docList, cnts] = await Promise.all([
+          DoctorService.getForHome(),
+          StatsService.getOverviewCounts()
+        ]);
+        if (isMounted) {
+          setDoctors(docList);
+          setCounts({
+            doctorsCount: cnts.doctorsCount,
+            hospitalsCount: cnts.hospitalsCount,
+            clinicsCount: cnts.clinicsCount
+          });
+        }
+      } catch (err) {
+        console.error('Error refreshing HomePage doctors:', err);
+      }
+    }
+
     loadData();
+
+    const handleCustomStorageUpdate = (e: Event) => {
+      const customEvt = e as CustomEvent;
+      if (customEvt.detail?.key === 'DOCTORS' || customEvt.detail?.key === 'DELETED_DOCTORS') {
+        refreshDoctors();
+      }
+    };
+
+    const handleNativeStorageUpdate = (e: StorageEvent) => {
+      if (!e.key || e.key === STORAGE_KEYS.DOCTORS || e.key === STORAGE_KEYS.DELETED_DOCTORS) {
+        refreshDoctors();
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        refreshDoctors();
+      }
+    };
+
+    const handleWindowFocus = () => {
+      refreshDoctors();
+    };
+
+    window.addEventListener('medibook:storage_updated', handleCustomStorageUpdate);
+    window.addEventListener('storage', handleNativeStorageUpdate);
+    window.addEventListener('focus', handleWindowFocus);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       isMounted = false;
+      window.removeEventListener('medibook:storage_updated', handleCustomStorageUpdate);
+      window.removeEventListener('storage', handleNativeStorageUpdate);
+      window.removeEventListener('focus', handleWindowFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, []);
 

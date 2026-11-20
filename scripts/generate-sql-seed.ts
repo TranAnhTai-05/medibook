@@ -26,6 +26,7 @@ let sql = `-- ==================================================================
 -- MEDIBOOK SEED DATA FOR MICROSOFT SQL SERVER
 -- Database: MediBookDb
 -- Description: Dữ liệu khởi tạo chuẩn hóa quan hệ cho MediBook
+-- Windows: run with sqlcmd -f 65001 to preserve Vietnamese text.
 -- ============================================================================
 
 USE [MediBookDb];

@@ -9,7 +9,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { Appointment } from '../../types';
-import { AppointmentService } from '../../services/api';
+import { AppointmentService, DoctorService } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { Button } from '../../components/ui/Button';
@@ -28,25 +28,39 @@ export const DoctorTodayQueuePage: React.FC = () => {
   const [diagnosis, setDiagnosis] = useState('');
   const [prescription, setPrescription] = useState('');
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
-  const loadAppointments = () => {
-    AppointmentService.getAll().then((list) => {
-      // Filter appointments for today or active doctors
-      const doctorId = user?.doctorId || 'bs-nguyen-van-an';
-      const docApts = list
-        .filter((a) => a.doctorId === doctorId)
-        .sort((a, b) => a.queueNumber - b.queueNumber);
-      setAppointments(docApts);
+  const loadAppointments = async () => {
+    let doctorId = user?.doctorId || '';
+    if (!doctorId && user) {
+      const docs = await DoctorService.getAll();
+      const emailLower = user.email?.trim().toLowerCase();
+      const matched = docs.find((d) =>
+        d.userId === user.id || (emailLower && d.email?.trim().toLowerCase() === emailLower)
+      );
+      doctorId = matched?.id || '';
+    }
 
-      const inConsult = docApts.find((a) => a.status === 'IN_CONSULTATION');
-      setCurrentCallingApt(inConsult || null);
-    });
+    const list = doctorId
+      ? await AppointmentService.getByDoctor(doctorId)
+      : (user?.role === 'SUPER_ADMIN' ? await AppointmentService.getAll() : []);
+
+    const docApts = list
+      .filter((a) => a.bookingDate === todayStr)
+      .sort((a, b) => a.queueNumber - b.queueNumber);
+    setAppointments(docApts);
+
+    const inConsult = docApts.find((a) => a.status === 'IN_CONSULTATION');
+    setCurrentCallingApt(inConsult || null);
   };
 
   useEffect(() => {
     loadAppointments();
-  }, [user]);
+    const handleFocus = () => loadAppointments();
+    window.addEventListener('focus', handleFocus);
+    return () => window.removeEventListener('focus', handleFocus);
+  }, [user?.doctorId, user?.id, user?.email, user?.role]);
 
   const handleCallNext = async () => {
     const nextApt = appointments.find((a) => a.status === 'CHECKED_IN' || a.status === 'CONFIRMED');

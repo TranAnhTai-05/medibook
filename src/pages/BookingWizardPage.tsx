@@ -41,6 +41,11 @@ import { Modal } from '../components/ui/Modal';
 import { DateStrip } from '../components/ui/DateStrip';
 import { DoctorAvatar } from '../components/ui/DoctorAvatar';
 import { ROUTES } from '../lib/routes';
+import {
+  DoctorWeeklySchedule,
+  computeSlotsForDate,
+  findFirstAvailableDate
+} from '../utils/doctorSchedule';
 
 export const BookingWizardPage: React.FC = () => {
   const params = useParams<{ loai?: string; slug?: string }>();
@@ -70,10 +75,13 @@ export const BookingWizardPage: React.FC = () => {
   const [selectedServiceId, setSelectedServiceId] = useState<string>('');
 
   // Step 2: Date & Slot (Preserve query params ?date=&time=)
-  const initialDate = searchParams.get('date') || new Date().toISOString().split('T')[0];
+  const now = new Date();
+  const localTodayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const initialDate = searchParams.get('date') || localTodayStr;
   const initialTime = searchParams.get('time') || '';
   const [selectedDate, setSelectedDate] = useState(initialDate);
   const [selectedTimeSlot, setSelectedTimeSlot] = useState(initialTime);
+  const [doctorSchedule, setDoctorSchedule] = useState<DoctorWeeklySchedule | null>(null);
   const [availableSlots, setAvailableSlots] = useState<{ morning: string[]; afternoon: string[] }>({
     morning: [],
     afternoon: []
@@ -109,7 +117,7 @@ export const BookingWizardPage: React.FC = () => {
   const [agreeTerms, setAgreeTerms] = useState(true);
 
   // Step 6: Payment Method & 10:00 Countdown Timer
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('VNPAY');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('AT_FACILITY');
   const [countdownSeconds, setCountdownSeconds] = useState(600); // 10 minutes
 
   // Step 7: Completed appointment
@@ -156,10 +164,57 @@ export const BookingWizardPage: React.FC = () => {
     }
   }, [loai, slug]);
 
+  // Load doctor weekly schedule when booking a doctor
+  useEffect(() => {
+    if (!doctor?.id) {
+      setDoctorSchedule(null);
+      return;
+    }
+    let active = true;
+
+    const loadSchedule = async () => {
+      const cfg = await DoctorService.getSchedule(doctor.id);
+      if (!active) return;
+      setDoctorSchedule(cfg);
+      setSelectedDate((prevDate) => {
+        const check = computeSlotsForDate(prevDate, cfg);
+        if (!check.isBusy) return prevDate;
+        const firstOpen = findFirstAvailableDate(cfg, 14);
+        if (firstOpen) setSelectedTimeSlot('');
+        return firstOpen || prevDate;
+      });
+    };
+
+    loadSchedule();
+
+    const handleRefresh = (e?: Event) => {
+      if (e && e.type === 'medibook:storage_updated') {
+        const detail = (e as CustomEvent).detail;
+        if (detail?.key !== 'DOCTOR_SCHEDULE') return;
+      }
+      loadSchedule();
+    };
+    window.addEventListener('focus', handleRefresh);
+    window.addEventListener('medibook:storage_updated', handleRefresh);
+    return () => {
+      active = false;
+      window.removeEventListener('focus', handleRefresh);
+      window.removeEventListener('medibook:storage_updated', handleRefresh);
+    };
+  }, [doctor?.id]);
+
   // Load available slots
   useEffect(() => {
     if (doctor) {
-      DoctorService.getAvailableSlots(doctor.id, selectedDate).then(setAvailableSlots);
+      if (doctorSchedule) {
+        const { morning, afternoon } = computeSlotsForDate(selectedDate, doctorSchedule);
+        setAvailableSlots({ morning, afternoon });
+        setSelectedTimeSlot((prev) =>
+          prev && (morning.includes(prev) || afternoon.includes(prev)) ? prev : ''
+        );
+      } else {
+        DoctorService.getAvailableSlots(doctor.id, selectedDate).then(setAvailableSlots);
+      }
     } else {
       // Standard slots for facility
       setAvailableSlots({
@@ -184,7 +239,7 @@ export const BookingWizardPage: React.FC = () => {
         ]
       });
     }
-  }, [doctor, selectedDate]);
+  }, [doctor, selectedDate, doctorSchedule]);
 
   // Load patient profiles when user available
   useEffect(() => {
@@ -640,55 +695,75 @@ export const BookingWizardPage: React.FC = () => {
               <CalendarIcon className="w-4 h-4 text-[#1A73E8]" />
               <span>Dải 14 ngày khám</span>
             </label>
-            <DateStrip selectedDate={selectedDate} onSelectDate={setSelectedDate} />
+            <DateStrip
+              selectedDate={selectedDate}
+              onSelectDate={setSelectedDate}
+              weeklySchedule={doctor ? doctorSchedule : null}
+            />
           </div>
 
           <div className="space-y-5 pt-2">
-            <div>
-              <p className="text-xs font-bold text-slate-700 mb-2 flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-[#1A73E8]" />
-                <span>Buổi sáng (07:00 - 11:30)</span>
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {availableSlots.morning.map((slot) => (
-                  <button
-                    key={slot}
-                    type="button"
-                    onClick={() => setSelectedTimeSlot(slot)}
-                    className={`py-2.5 px-2 text-xs font-semibold rounded-xl border transition-all cursor-pointer ${
-                      selectedTimeSlot === slot
-                        ? 'bg-[#1A73E8] text-white border-[#1A73E8] shadow-sm'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-300'
-                    }`}
-                  >
-                    {slot}
-                  </button>
-                ))}
+            {availableSlots.morning.length === 0 && availableSlots.afternoon.length === 0 ? (
+              <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium text-center">
+                Bác sĩ bận / không nhận lịch vào ngày này. Vui lòng chọn ngày khám khác còn chỗ trống.
               </div>
-            </div>
+            ) : (
+              <>
+                <div>
+                  <p className="text-xs font-bold text-slate-700 mb-2 flex items-center gap-1.5">
+                    <Clock className="w-4 h-4 text-[#1A73E8]" />
+                    <span>Buổi sáng</span>
+                  </p>
+                  {availableSlots.morning.length > 0 ? (
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                      {availableSlots.morning.map((slot) => (
+                        <button
+                          key={slot}
+                          type="button"
+                          onClick={() => setSelectedTimeSlot(slot)}
+                          className={`py-2.5 px-2 text-xs font-semibold rounded-xl border transition-all cursor-pointer ${
+                            selectedTimeSlot === slot
+                              ? 'bg-[#1A73E8] text-white border-[#1A73E8] shadow-sm'
+                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-300'
+                          }`}
+                        >
+                          {slot}
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-slate-400 italic py-1.5">Bác sĩ nghỉ buổi sáng</p>
+                  )}
+                </div>
 
-            <div>
-              <p className="text-xs font-bold text-slate-700 mb-2 flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-emerald-600" />
-                <span>Buổi chiều (13:00 - 16:30)</span>
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {availableSlots.afternoon.map((slot) => (
-                  <button
-                    key={slot}
-                    type="button"
-                    onClick={() => setSelectedTimeSlot(slot)}
-                    className={`py-2.5 px-2 text-xs font-semibold rounded-xl border transition-all cursor-pointer ${
-                      selectedTimeSlot === slot
-                        ? 'bg-[#1A73E8] text-white border-[#1A73E8] shadow-sm'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-300'
-                    }`}
-                  >
-                    {slot}
-                  </button>
-                ))}
-              </div>
-            </div>
+                <div>
+                  <p className="text-xs font-bold text-slate-700 mb-2 flex items-center gap-1.5">
+                    <Clock className="w-4 h-4 text-emerald-600" />
+                    <span>Buổi chiều</span>
+                  </p>
+                  {availableSlots.afternoon.length > 0 ? (
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                      {availableSlots.afternoon.map((slot) => (
+                        <button
+                          key={slot}
+                          type="button"
+                          onClick={() => setSelectedTimeSlot(slot)}
+                          className={`py-2.5 px-2 text-xs font-semibold rounded-xl border transition-all cursor-pointer ${
+                            selectedTimeSlot === slot
+                              ? 'bg-[#1A73E8] text-white border-[#1A73E8] shadow-sm'
+                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-300'
+                          }`}
+                        >
+                          {slot}
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-slate-400 italic py-1.5">Bác sĩ nghỉ buổi chiều</p>
+                  )}
+                </div>
+              </>
+            )}
           </div>
 
           <div className="pt-4 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
@@ -737,15 +812,6 @@ export const BookingWizardPage: React.FC = () => {
                 </p>
               </div>
               <div className="flex justify-center gap-3 pt-2">
-                <Button
-                  variant="primary"
-                  onClick={() => {
-                    quickLogin?.('PATIENT');
-                    showToast('Đã đăng nhập thành công!', 'success');
-                  }}
-                >
-                  Đăng nhập nhanh Bệnh nhân (1-click)
-                </Button>
                 <Button variant="outline" onClick={() => setShowLoginModal(true)}>
                   Đăng nhập bằng SĐT / Email
                 </Button>
@@ -951,29 +1017,9 @@ export const BookingWizardPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Payment Methods */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {/* Payment Method: Thanh toán tại cơ sở y tế */}
+          <div className="grid grid-cols-1 gap-3">
             {[
-              {
-                id: 'VNPAY',
-                label: 'VNPAY QR (Mọi ngân hàng)',
-                desc: 'Quét mã qua app ngân hàng hoặc ví VNPAY'
-              },
-              {
-                id: 'MOMO',
-                label: 'Ví MoMo',
-                desc: 'Thanh toán tức thì qua ví điện tử MoMo'
-              },
-              {
-                id: 'ZALOPAY',
-                label: 'ZaloPay',
-                desc: 'Thanh toán trực tiếp trong ứng dụng Zalo'
-              },
-              {
-                id: 'ATM_CARD',
-                label: 'Thẻ ATM / Visa / Mastercard',
-                desc: 'Thẻ thanh toán quốc tế và nội địa'
-              },
               {
                 id: 'AT_FACILITY',
                 label: 'Thanh toán tại cơ sở y tế',
@@ -982,17 +1028,13 @@ export const BookingWizardPage: React.FC = () => {
             ].map((pm) => (
               <label
                 key={pm.id}
-                className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3 ${
-                  paymentMethod === pm.id
-                    ? 'border-[#1A73E8] bg-blue-50/40 ring-1 ring-[#1A73E8]'
-                    : 'border-slate-200 hover:border-slate-300'
-                }`}
+                className="p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3 border-[#1A73E8] bg-blue-50/40 ring-1 ring-[#1A73E8]"
               >
                 <input
                   type="radio"
                   name="paymentMethod"
                   checked={paymentMethod === pm.id}
-                  onChange={() => setPaymentMethod(pm.id as any)}
+                  onChange={() => setPaymentMethod('AT_FACILITY')}
                   className="mt-1 text-[#1A73E8] focus:ring-[#1A73E8]"
                 />
                 <div>
@@ -1003,26 +1045,6 @@ export const BookingWizardPage: React.FC = () => {
             ))}
           </div>
 
-          {/* Mock QR payment simulation */}
-          {paymentMethod !== 'AT_FACILITY' && (
-            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col sm:flex-row items-center gap-5">
-              <div className="p-2 bg-white rounded-xl shadow-xs border border-slate-100 shrink-0">
-                <QRCodeSVG value={`https://medibook.vn/pay?amount=${totalAmount}`} size={110} />
-              </div>
-              <div className="space-y-1.5 text-center sm:text-left text-xs">
-                <p className="font-bold text-slate-800 text-sm">
-                  Quét mã QR để thanh toán nhanh {totalAmount.toLocaleString('vi-VN')} đ
-                </p>
-                <p className="text-slate-500">
-                  Mở ứng dụng ngân hàng hoặc ví điện tử bất kỳ để quét mã thanh toán tự động.
-                </p>
-                <p className="text-[11px] text-emerald-600 font-semibold">
-                  ✓ Tự động xác nhận giao dịch & xuất phiếu STT trong vòng 3 giây.
-                </p>
-              </div>
-            </div>
-          )}
-
           <div className="pt-4 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
             <span className="text-sm font-bold text-slate-800">
               Tổng tiền:{' '}
@@ -1031,7 +1053,7 @@ export const BookingWizardPage: React.FC = () => {
               </span>
             </span>
             <Button size="lg" variant="primary" onClick={handleCompletePayment}>
-              {paymentMethod === 'AT_FACILITY' ? 'Xác nhận đặt lịch' : 'Tôi đã thanh toán &rarr;'}
+              Xác nhận đặt lịch
             </Button>
           </div>
         </div>
@@ -1319,17 +1341,6 @@ export const BookingWizardPage: React.FC = () => {
             Đăng nhập để liên kết hồ sơ bệnh nhân và lưu trữ phiếu khám điện tử có số thứ tự.
           </p>
           <div className="pt-2 flex flex-col gap-2.5">
-            <Button
-              variant="primary"
-              className="w-full"
-              onClick={() => {
-                quickLogin?.('PATIENT');
-                setShowLoginModal(false);
-                showToast('Đăng nhập thành công! Tiếp tục chọn hồ sơ khám.', 'success');
-              }}
-            >
-              Đăng nhập ngay tài khoản Bệnh nhân mẫu
-            </Button>
             <Button
               variant="outline"
               className="w-full"

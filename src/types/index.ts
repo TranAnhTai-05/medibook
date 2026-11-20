@@ -131,6 +131,8 @@ export interface Doctor {
   isOnlineNow: boolean;
   status: 'ACTIVE' | 'PENDING' | 'SUSPENDED';
   consultationsCount: number;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface Specialty {

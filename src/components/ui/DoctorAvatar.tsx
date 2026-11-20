@@ -64,9 +64,9 @@ export const DoctorAvatar: React.FC<DoctorAvatarProps> = ({
   const pixelSize = typeof size === 'number' ? size : SIZE_PRESETS[size] || 120;
   
   // Kích thước badge ≈ 23% avatar (120px -> ~28px; 96px -> ~22px; 64px -> ~16-18px; 40px -> ~14px)
-  const badgeSize = Math.max(14, Math.round(pixelSize * 0.23));
-  const checkIconSize = Math.max(8, Math.round(badgeSize * 0.55));
-  const borderWidth = Math.max(2, Math.round(badgeSize * 0.12));
+  const badgeSize = Math.max(16, Math.round(pixelSize * 0.25));
+  const checkIconSize = Math.max(9, Math.round(badgeSize * 0.58));
+  const borderWidth = 3;
   
   const initials = getDoctorInitials(name, alt);
   const optimizedSrc = optimizeDoctorPhotoUrl(src);
@@ -118,10 +118,10 @@ export const DoctorAvatar: React.FC<DoctorAvatarProps> = ({
       {/* Tích xanh xác thực là phần tử anh em đặt absolute, KHÔNG nằm trong khối overflow-hidden */}
       {isVerified && (
         <div
-          className={`absolute z-10 rounded-full bg-[#1A73E8] text-white flex items-center justify-center shadow-md pointer-events-none ${badgeClassName}`}
+          className={`absolute z-30 rounded-full bg-[#1A73E8] text-white flex items-center justify-center shadow-lg pointer-events-none ${badgeClassName}`}
           style={{
-            bottom: '6%',
-            right: '6%',
+            bottom: '-2%',
+            right: '-2%',
             width: `${badgeSize}px`,
             height: `${badgeSize}px`,
             border: `${borderWidth}px solid #FFFFFF`,

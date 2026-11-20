@@ -13,6 +13,8 @@ import { doc, getDoc, setDoc, onSnapshot, updateDoc, collection, addDoc } from '
 import { auth, db } from '../lib/firebase';
 import { GoogleAuthProvider } from 'firebase/auth';
 import { User, UserRole } from '../types';
+import { getItem, setItem } from '../services/storage';
+import { INITIAL_USERS } from '../data/users';
 
 export const BOOTSTRAP_ADMIN_EMAILS = [
   'tai277922@gmail.com',
@@ -29,9 +31,9 @@ interface AuthContextType {
   isLoading: boolean;
   lockedError: string | null;
   mustChangePassword: boolean;
-  login: (email: string, pass: string) => Promise<{ success: boolean; message?: string; user?: User }>;
+  login: (email: string, pass: string) => Promise<{ success: boolean; message?: string; warning?: string; user?: User }>;
   loginWithGoogle: () => Promise<{ success: boolean; message?: string }>;
-  registerPatient: (data: { email: string; pass: string; name: string; phone: string }) => Promise<{ success: boolean; message?: string; user?: User }>;
+  registerPatient: (data: { email: string; pass: string; name: string; phone: string }) => Promise<{ success: boolean; message?: string; warning?: string; user?: User }>;
   register: (email: string, pass: string, name: string) => Promise<{ success: boolean; message?: string; user?: User }>;
   logout: () => Promise<void>;
   updateUserProfile: (updates: Partial<User>) => Promise<void>;
@@ -45,6 +47,33 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+async function syncPatientProfileToSql(firebaseUser: FirebaseUser, profile: User): Promise<string | null> {
+  try {
+    const idToken = await firebaseUser.getIdToken();
+    const response = await fetch('/api/sql/users', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`
+      },
+      body: JSON.stringify({
+        uid: firebaseUser.uid,
+        email: profile.email,
+        name: profile.name,
+        phone: profile.phone
+      })
+    });
+    const result = await response.json() as { message?: string };
+    if (!response.ok) {
+      return result.message || 'Không thể đồng bộ hồ sơ vào SQL Server.';
+    }
+    return null;
+  } catch (error) {
+    console.error('SQL patient profile sync failed:', error);
+    return 'Không thể kết nối để lưu hồ sơ vào SQL Server. Hệ thống sẽ thử đồng bộ lại khi đăng nhập.';
+  }
+}
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
@@ -193,7 +222,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
   }, []);
 
-  const quickLogin = (role: UserRole) => {
+  const quickLogin = (role: UserRole): User => {
     let mockUser: User;
     if (role === 'SUPER_ADMIN') {
       mockUser = {
@@ -241,87 +270,197 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
     setUser(mockUser);
     localStorage.setItem('medibook_demo_user', JSON.stringify(mockUser));
+    return mockUser;
   };
 
-  const login = async (email: string, pass: string): Promise<{ success: boolean; message?: string; user?: User }> => {
+  const login = async (email: string, pass: string): Promise<{ success: boolean; message?: string; warning?: string; user?: User }> => {
     const cleanEmail = email.trim().toLowerCase();
+    const cleanPassword = pass;
     if (cleanEmail === 'admin@demo.vn') {
-      quickLogin('SUPER_ADMIN');
-      return { success: true };
+      const demoUser = quickLogin('SUPER_ADMIN');
+      return { success: true, user: demoUser };
     }
     if (cleanEmail === 'bacsi@demo.vn') {
-      quickLogin('DOCTOR');
-      return { success: true };
+      const demoUser = quickLogin('DOCTOR');
+      return { success: true, user: demoUser };
     }
     if (cleanEmail === 'coso@demo.vn') {
-      quickLogin('FACILITY_ADMIN');
-      return { success: true };
+      const demoUser = quickLogin('FACILITY_ADMIN');
+      return { success: true, user: demoUser };
     }
     if (cleanEmail === 'benhnhan@demo.vn') {
-      quickLogin('PATIENT');
-      return { success: true };
+      const demoUser = quickLogin('PATIENT');
+      return { success: true, user: demoUser };
     }
 
+    // 1. Authenticate against MS SQL Server (/api/sql/auth/login) first (Doctors, Staff, SQL Users)
+    try {
+      const sqlResp = await fetch('/api/sql/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: cleanEmail, password: cleanPassword })
+      });
+      const sqlPayload = await sqlResp.json().catch(() => ({})) as {
+        success?: boolean;
+        data?: User;
+        error?: string;
+        message?: string;
+      };
+
+      if (sqlResp.ok && sqlPayload?.success && sqlPayload.data) {
+        const sqlUser: User = {
+          ...sqlPayload.data,
+          role: (sqlPayload.data.role?.toUpperCase() || 'PATIENT') as UserRole
+        };
+        localStorage.setItem('medibook_demo_user', JSON.stringify(sqlUser));
+        if (auth.currentUser) {
+          try {
+            await signOut(auth);
+          } catch {
+            // ignore firebase signout error
+          }
+        }
+        setLockedError(null);
+        setUser(sqlUser);
+        setIsLoading(false);
+        return { success: true, user: sqlUser };
+      }
+
+      if (sqlResp.status === 403 && sqlPayload?.error === 'ACCOUNT_LOCKED') {
+        const msg = sqlPayload.message || 'Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.';
+        setLockedError(msg);
+        return { success: false, message: msg };
+      }
+    } catch (sqlErr) {
+      console.warn('SQL login check unavailable, falling back to local/Firebase auth:', sqlErr);
+    }
+
+    // 2. Check local demo/offline user catalog
+    const localUsers = getItem<User[]>('USERS', INITIAL_USERS);
+    const localUser = localUsers.find((candidate) =>
+      candidate.email.toLowerCase() === cleanEmail &&
+      (
+        candidate.password === cleanPassword ||
+        candidate.tempPassword === cleanPassword ||
+        (candidate.password && candidate.password.trim() === cleanPassword.trim()) ||
+        (candidate.tempPassword && candidate.tempPassword.trim() === cleanPassword.trim())
+      )
+    );
+
+    if (localUser) {
+      if (localUser.status === 'locked') {
+        setLockedError('Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.');
+        return { success: false, message: 'Tài khoản của bạn đã bị khóa.' };
+      }
+
+      localStorage.setItem('medibook_demo_user', JSON.stringify(localUser));
+      if (auth.currentUser) {
+        try {
+          await signOut(auth);
+        } catch {
+          // ignore
+        }
+      }
+      setLockedError(null);
+      setUser(localUser);
+      setIsLoading(false);
+      return { success: true, user: localUser };
+    }
+
+    // 3. Fallback to Firebase Auth (e.g. patient accounts registered via Firebase)
     try {
       setLockedError(null);
       setIsLoading(true);
-      const cred = await signInWithEmailAndPassword(auth, email.trim(), pass);
+      const cred = await signInWithEmailAndPassword(auth, cleanEmail, cleanPassword);
       localStorage.removeItem('medibook_demo_user');
       setFirebaseUser(cred.user);
 
       // Immediately fetch user doc so user state is available before login() resolves
       const userDocRef = doc(db, 'users', cred.user.uid);
-      const snap = await getDoc(userDocRef);
       let targetUser: User;
 
-      if (snap.exists()) {
-        const data = snap.data();
-        if (data.status === 'locked') {
-          setLockedError('Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên hoặc hotline MediBook.');
-          await signOut(auth);
-          setUser(null);
-          setIsLoading(false);
-          return { success: false, message: 'Tài khoản của bạn đã bị khóa.' };
-        }
+      try {
+        const snap = await getDoc(userDocRef);
 
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.status === 'locked') {
+            setLockedError('Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên hoặc hotline MediBook.');
+            await signOut(auth);
+            setUser(null);
+            setIsLoading(false);
+            return { success: false, message: 'Tài khoản của bạn đã bị khóa.' };
+          }
+
+          targetUser = {
+            id: cred.user.uid,
+            email: data.email || cred.user.email || '',
+            name: data.name || data.displayName || cred.user.displayName || 'Người dùng',
+            phone: data.phone || '',
+            role: (data.role?.toUpperCase() || 'PATIENT') as UserRole,
+            avatar: data.avatar || data.avatarUrl || cred.user.photoURL || '',
+            facilityId: data.facilityId,
+            doctorId: data.doctorId,
+            createdAt: data.createdAt || new Date().toISOString()
+          };
+        } else {
+          const isBootstrapAdmin = BOOTSTRAP_ADMIN_EMAILS.some((adminEmail) => adminEmail.toLowerCase() === cleanEmail);
+          const initialRole: UserRole = isBootstrapAdmin ? 'SUPER_ADMIN' : 'PATIENT';
+          targetUser = {
+            id: cred.user.uid,
+            email: cred.user.email || cleanEmail,
+            name: cred.user.displayName || cleanEmail.split('@')[0] || 'Người dùng',
+            phone: cred.user.phoneNumber || '',
+            role: initialRole,
+            avatar: cred.user.photoURL || '',
+            createdAt: new Date().toISOString()
+          };
+          await setDoc(userDocRef, {
+            ...targetUser,
+            status: 'active',
+            mustChangePassword: false
+          });
+        }
+      } catch (profileError: any) {
+        console.warn('Could not fetch user profile after login:', profileError);
         targetUser = {
           id: cred.user.uid,
-          email: data.email || cred.user.email || '',
-          name: data.name || data.displayName || cred.user.displayName || 'Người dùng',
-          phone: data.phone || '',
-          role: (data.role?.toUpperCase() || 'PATIENT') as UserRole,
-          avatar: data.avatar || data.avatarUrl || cred.user.photoURL || '',
-          facilityId: data.facilityId,
-          doctorId: data.doctorId,
-          createdAt: data.createdAt || new Date().toISOString()
-        };
-      } else {
-        const isBootstrapAdmin = BOOTSTRAP_ADMIN_EMAILS.some((adminEmail) => adminEmail.toLowerCase() === cleanEmail);
-        const initialRole: UserRole = isBootstrapAdmin ? 'SUPER_ADMIN' : 'PATIENT';
-        targetUser = {
-          id: cred.user.uid,
-          email: cred.user.email || email.trim(),
-          name: cred.user.displayName || email.split('@')[0] || 'Người dùng',
+          email: cred.user.email || cleanEmail,
+          name: cred.user.displayName || cleanEmail.split('@')[0] || 'Người dùng',
           phone: cred.user.phoneNumber || '',
-          role: initialRole,
+          role: 'PATIENT',
           avatar: cred.user.photoURL || '',
           createdAt: new Date().toISOString()
         };
-        await setDoc(userDocRef, {
-          ...targetUser,
-          status: 'active',
-          mustChangePassword: false
-        });
       }
 
       setUser(targetUser);
       setIsLoading(false);
-      return { success: true, user: targetUser };
+      const warning = targetUser.role === 'PATIENT'
+        ? await syncPatientProfileToSql(cred.user, targetUser)
+        : undefined;
+      return { success: true, user: targetUser, warning: warning || undefined };
     } catch (error: any) {
       setIsLoading(false);
       console.error('Firebase login error:', error);
+      const localUsers = getItem<User[]>('USERS', INITIAL_USERS);
+      const localUser = localUsers.find((candidate) =>
+        candidate.email.toLowerCase() === cleanEmail &&
+        (candidate.password === cleanPassword || candidate.tempPassword === cleanPassword)
+      );
+      if (localUser) {
+        if (localUser.status === 'locked') {
+          setLockedError('Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.');
+          return { success: false, message: 'Tài khoản của bạn đã bị khóa.' };
+        }
+        setUser(localUser);
+        localStorage.setItem('medibook_demo_user', JSON.stringify(localUser));
+        return { success: true, user: localUser };
+      }
       let message = 'Đăng nhập không thành công. Vui lòng kiểm tra lại email hoặc mật khẩu.';
-      if (
+      if (error.code === 'auth/invalid-email') {
+        message = 'Địa chỉ email không hợp lệ.';
+      } else if (
         error.code === 'auth/user-not-found' ||
         error.code === 'auth/wrong-password' ||
         error.code === 'auth/invalid-credential'
@@ -329,6 +468,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         message = 'Email hoặc mật khẩu không chính xác.';
       } else if (error.code === 'auth/too-many-requests') {
         message = 'Tài khoản tạm thời bị giới hạn do đăng nhập sai nhiều lần. Vui lòng thử lại sau ít phút.';
+      } else if (error.code === 'auth/network-request-failed') {
+        message = 'Không thể kết nối Firebase. Vui lòng kiểm tra mạng và thử lại.';
+      } else if (error.code === 'auth/operation-not-allowed') {
+        message = 'Phương thức đăng nhập Email/Mật khẩu chưa được bật trên Firebase.';
       }
       return { success: false, message };
     }
@@ -348,18 +491,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const registerPatient = async (data: { email: string; pass: string; name: string; phone: string }): Promise<{ success: boolean; message?: string; user?: User }> => {
+  const registerPatient = async (data: { email: string; pass: string; name: string; phone: string }): Promise<{ success: boolean; message?: string; warning?: string; user?: User }> => {
     try {
       setLockedError(null);
       setIsLoading(true);
-      const res = await createUserWithEmailAndPassword(auth, data.email.trim(), data.pass);
+      const cleanEmail = data.email.trim().toLowerCase();
+      const cleanPassword = data.pass;
+      const res = await createUserWithEmailAndPassword(auth, cleanEmail, cleanPassword);
       const uid = res.user.uid;
       localStorage.removeItem('medibook_demo_user');
       setFirebaseUser(res.user);
 
       const newUser: User = {
         id: uid,
-        email: data.email.trim().toLowerCase(),
+        email: cleanEmail,
         name: data.name.trim(),
         phone: data.phone.trim(),
         role: 'PATIENT',
@@ -411,8 +556,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       setUser(newUser);
+      const sqlSyncWarning = await syncPatientProfileToSql(res.user, newUser);
+      const localUsers = getItem<User[]>('USERS', INITIAL_USERS);
+      setItem('USERS', [
+        {
+          ...newUser,
+          status: 'active'
+        },
+        ...localUsers.filter((candidate) =>
+          candidate.email.toLowerCase() !== newUser.email.toLowerCase()
+        )
+      ]);
       setIsLoading(false);
-      return { success: true, user: newUser };
+      return { success: true, user: newUser, warning: sqlSyncWarning || undefined };
     } catch (error: any) {
       setIsLoading(false);
       console.error('Register patient error:', error);
@@ -421,6 +577,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         message = 'Email này đã được sử dụng. Vui lòng đăng nhập hoặc dùng email khác.';
       } else if (error.code === 'auth/weak-password') {
         message = 'Mật khẩu quá ngắn (tối thiểu 6 ký tự).';
+      } else if (error.code === 'auth/invalid-email') {
+        message = 'Địa chỉ email không hợp lệ.';
+      } else if (error.code === 'auth/network-request-failed') {
+        message = 'Không thể kết nối Firebase. Vui lòng kiểm tra mạng và thử lại.';
+      } else if (error.code === 'auth/operation-not-allowed') {
+        message = 'Phương thức đăng ký Email/Mật khẩu chưa được bật trên Firebase.';
       }
       return { success: false, message };
     }

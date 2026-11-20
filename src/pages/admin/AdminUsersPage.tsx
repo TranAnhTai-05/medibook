@@ -1,22 +1,10 @@
 import { useState, useEffect } from 'react';
-import {
-  collection,
-  getDocs,
-  doc,
-  setDoc,
-  updateDoc,
-  query,
-  orderBy
-} from 'firebase/firestore';
-import { createUserWithEmailAndPassword, signOut } from 'firebase/auth';
-import { db, auth, getSecondaryAuth } from '../../lib/firebase';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { Doctor, Facility, User, UserRole } from '../../types';
 import { INITIAL_USERS } from '../../data/users';
-import { INITIAL_DOCTORS } from '../../data/doctors';
 import { getItem, setItem } from '../../services/storage';
-import { doctorService, facilityService, logAudit } from '../../services/api';
+import { doctorService, facilityService } from '../../services/api';
 import { Button } from '../../components/ui/Button';
 import { Avatar } from '../../components/ui/Avatar';
 import { Pagination } from '../../components/ui/Pagination';
@@ -102,28 +90,29 @@ export default function AdminUsersPage() {
       setDoctors(docs);
       setFacilities(facs);
 
-      if (!auth.currentUser) {
-        const localUsers = getItem<User[]>('USERS', INITIAL_USERS).map((u) => ({
-          ...u,
-          status: u.status || 'active'
-        }));
-        setUsers(localUsers);
-        return;
+      try {
+        const res = await fetch('/api/sql/users', { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json() as { success?: boolean; data?: User[] };
+          if (payload?.success && Array.isArray(payload.data)) {
+            setUsers(payload.data);
+            try {
+              setItem('USERS', payload.data);
+            } catch {}
+            return;
+          }
+        }
+      } catch (sqlErr) {
+        console.warn('SQL getAllUsers unavailable, falling back to localStorage:', sqlErr);
       }
 
-      const userSnap = await getDocs(query(collection(db, 'users'), orderBy('createdAt', 'desc')));
-      if (!userSnap.empty) {
-        setUsers(
-          userSnap.docs.map((d) => ({
-            id: d.id,
-            ...d.data()
-          }))
-        );
-      } else {
-        setUsers(getItem<User[]>('USERS', INITIAL_USERS));
-      }
+      const localUsers = getItem<User[]>('USERS', INITIAL_USERS).map((u) => ({
+        ...u,
+        status: u.status || 'active'
+      }));
+      setUsers(localUsers);
     } catch (err) {
-      console.warn('Error loading users from Firestore, falling back to local catalog:', err);
+      console.warn('Error loading users, falling back to local catalog:', err);
       setUsers(getItem<User[]>('USERS', INITIAL_USERS));
     } finally {
       setLoading(false);
@@ -173,18 +162,63 @@ export default function AdminUsersPage() {
 
     setIsSubmitting(true);
     try {
-      if (!auth.currentUser) {
+      const emailLower = createForm.email.trim().toLowerCase();
+      const trimmedName = createForm.name.trim();
+      const trimmedPhone = createForm.phone.trim();
+      let createdUser: User | null = null;
+
+      // 1. Primary: Create personnel account in MS SQL Server
+      try {
+        const res = await fetch('/api/sql/users/personnel', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: emailLower,
+            password: createForm.tempPassword,
+            name: trimmedName,
+            phone: trimmedPhone,
+            role: createForm.role,
+            doctorId: createForm.role === 'DOCTOR' ? createForm.doctorId : undefined,
+            facilityId: createForm.role === 'FACILITY_ADMIN' ? createForm.facilityId : undefined
+          })
+        });
+
+        const payload = await res.json().catch(() => ({})) as {
+          success?: boolean;
+          data?: User;
+          message?: string;
+        };
+
+        if (res.ok && payload?.success && payload.data) {
+          createdUser = payload.data;
+        } else if (res.status === 409) {
+          showToast(payload?.message || 'Email này đã tồn tại trong cơ sở dữ liệu.', 'error');
+          return;
+        } else if (res.status === 404) {
+          showToast('Backend đang chạy bản cũ chưa có API tạo tài khoản SQL. Vui lòng khởi động lại "npm run dev".', 'error');
+          return;
+        } else if (res.status !== 503) {
+          throw new Error(payload?.message || 'Không thể tạo tài khoản trong SQL Server.');
+        }
+      } catch (sqlErr: any) {
+        if (sqlErr?.message && !sqlErr.message.includes('Failed to fetch')) {
+          throw sqlErr;
+        }
+        console.warn('SQL createPersonnelUser unavailable, falling back to localStorage:', sqlErr);
+      }
+
+      // 2. Fallback when SQL Server is offline (503)
+      if (!createdUser) {
         const localUsers = getItem<User[]>('USERS', INITIAL_USERS);
-        const emailLower = createForm.email.trim().toLowerCase();
         if (localUsers.some((u) => u.email.toLowerCase() === emailLower)) {
           showToast('Email này đã tồn tại trong danh sách tài khoản.', 'error');
           return;
         }
-        const newLocalUser: User = {
-          id: `user-${Date.now()}`,
+        createdUser = {
+          id: `user-${createForm.role.toLowerCase()}-${Date.now()}`,
           email: emailLower,
-          name: createForm.name.trim(),
-          phone: createForm.phone.trim(),
+          name: trimmedName,
+          phone: trimmedPhone,
           role: createForm.role,
           status: 'active',
           avatar: '',
@@ -192,94 +226,50 @@ export default function AdminUsersPage() {
           tempPassword: createForm.tempPassword,
           ...(createForm.role === 'DOCTOR' ? { doctorId: createForm.doctorId } : {}),
           ...(createForm.role === 'FACILITY_ADMIN' ? { facilityId: createForm.facilityId } : {}),
+          mustChangePassword: true,
           createdAt: new Date().toISOString()
         };
-        setItem('USERS', [newLocalUser, ...localUsers]);
-
-        // Nếu là bác sĩ, cập nhật thông tin tài khoản và mật khẩu vào hồ sơ bác sĩ
-        if (createForm.role === 'DOCTOR' && createForm.doctorId) {
-          const localDoctors = getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
-          const updatedDocs = localDoctors.map(d => d.id === createForm.doctorId ? {
-            ...d,
-            email: emailLower,
-            accountPassword: createForm.tempPassword,
-            userId: newLocalUser.id
-          } : d);
-          setItem('DOCTORS', updatedDocs);
-        }
-        setShowCreateModal(false);
-        setCreatedSummary({
-          email: emailLower,
-          pass: createForm.tempPassword,
-          role: createForm.role
-        });
-        showToast('Tạo tài khoản nhân sự thành công!', 'success');
-        loadData();
-        return;
       }
 
-      // 1. Create account on secondary auth without logging out current super admin
-      const secondaryAuth = getSecondaryAuth();
-      const userCred = await createUserWithEmailAndPassword(
-        secondaryAuth,
-        createForm.email.trim(),
-        createForm.tempPassword
-      );
-      const newUid = userCred.user.uid;
+      // 3. Sync created user to localStorage cache
+      const localUsers = getItem<User[]>('USERS', INITIAL_USERS);
+      setItem('USERS', [
+        createdUser,
+        ...localUsers.filter((u) => u.id !== createdUser!.id && u.email.toLowerCase() !== emailLower)
+      ]);
 
-      // 2. Set user document with assigned role
-      const newUserDoc = {
-        id: newUid,
-        email: createForm.email.trim().toLowerCase(),
-        name: createForm.name.trim(),
-        phone: createForm.phone.trim(),
-        role: createForm.role,
-        status: 'active',
-        avatar: '',
-        doctorId: createForm.role === 'DOCTOR' ? createForm.doctorId : null,
-        facilityId: createForm.role === 'FACILITY_ADMIN' ? createForm.facilityId : null,
-        password: createForm.tempPassword,
-        tempPassword: createForm.tempPassword,
-        mustChangePassword: true,
-        createdAt: new Date().toISOString()
-      };
-
-      await setDoc(doc(db, 'users', newUid), newUserDoc);
-
-      // 3. If doctor, update doctor profile with this user id and account credentials
+      // 4. If doctor, update doctor profile with this user id and credentials
       if (createForm.role === 'DOCTOR' && createForm.doctorId) {
-        await updateDoc(doc(db, 'doctors', createForm.doctorId), {
-          userId: newUid,
-          email: createForm.email.trim().toLowerCase(),
-          accountPassword: createForm.tempPassword
+        await doctorService.update(createForm.doctorId, {
+          userId: createdUser.id,
+          email: emailLower,
+          accountPassword: createForm.tempPassword,
+          isFeaturedHome: true,
+          status: 'ACTIVE'
         });
       }
-
-      // 4. Sign out secondary auth
-      await signOut(secondaryAuth);
-
-      await logAudit(
-        'CREATE_PERSONNEL_USER',
-        'USERS',
-        `Tạo tài khoản ${createForm.role} cho ${createForm.email}`
-      );
 
       setShowCreateModal(false);
       setCreatedSummary({
-        email: createForm.email.trim(),
+        email: emailLower,
         pass: createForm.tempPassword,
         role: createForm.role
+      });
+      setCreateForm({
+        name: '',
+        email: '',
+        phone: '',
+        tempPassword: '',
+        role: 'DOCTOR',
+        doctorId: '',
+        facilityId: ''
       });
 
       showToast('Tạo tài khoản nhân sự thành công!', 'success');
       loadData();
     } catch (err: any) {
       console.error('Error creating personnel user:', err);
-      let msg = err.message || 'Không thể tạo tài khoản';
-      if (err.code === 'auth/email-already-in-use') {
-        msg = 'Email này đã tồn tại trong hệ thống Auth.';
-      }
-      showToast(msg, 'error');
+      showToast(err?.message || 'Không thể tạo tài khoản', 'error');
     } finally {
       setIsSubmitting(false);
     }
@@ -287,42 +277,36 @@ export default function AdminUsersPage() {
 
   const handleToggleLock = async (targetUser: any) => {
     const isLocked = targetUser.status === 'locked';
-    const newStatus = isLocked ? 'active' : 'locked';
+    const newStatus: 'active' | 'locked' = isLocked ? 'active' : 'locked';
     const actionLabel = isLocked ? 'Mở khóa' : 'Khóa';
 
     if (!confirm(`Bạn có chắc muốn ${actionLabel} tài khoản ${targetUser.email}?`)) return;
 
     try {
-      if (!auth.currentUser) {
-        const localUsers = getItem<User[]>('USERS', INITIAL_USERS);
-        const updatedUsers = localUsers.map((u) =>
-          u.id === targetUser.id ? { ...u, status: newStatus as 'active' | 'locked' } : u
-        );
-        setItem('USERS', updatedUsers);
-        showToast(`Đã ${actionLabel.toLowerCase()} tài khoản thành công!`, 'success');
-        setUsers((prev) =>
-          prev.map((u) => (u.id === targetUser.id ? { ...u, status: newStatus } : u))
-        );
-        return;
-      }
-
-      await updateDoc(doc(db, 'users', targetUser.id), {
-        status: newStatus
+      const res = await fetch(`/api/sql/users/${encodeURIComponent(targetUser.id)}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: newStatus })
       });
 
-      await logAudit(
-        `${newStatus.toUpperCase()}_USER`,
-        'USERS',
-        `${actionLabel} tài khoản ${targetUser.email} (ID: ${targetUser.id})`
+      if (!res.ok && res.status !== 503 && res.status !== 404) {
+        const payload = await res.json().catch(() => ({})) as { message?: string };
+        throw new Error(payload?.message || 'Không thể cập nhật trạng thái tài khoản trong SQL Server.');
+      }
+
+      const localUsers = getItem<User[]>('USERS', INITIAL_USERS);
+      const updatedUsers = localUsers.map((u) =>
+        u.id === targetUser.id ? { ...u, status: newStatus } : u
       );
+      setItem('USERS', updatedUsers);
 
       showToast(`Đã ${actionLabel.toLowerCase()} tài khoản thành công!`, 'success');
       setUsers((prev) =>
         prev.map((u) => (u.id === targetUser.id ? { ...u, status: newStatus } : u))
       );
-    } catch (err) {
+    } catch (err: any) {
       console.error('Toggle lock error:', err);
-      showToast('Không thể thay đổi trạng thái tài khoản', 'error');
+      showToast(err?.message || 'Không thể thay đổi trạng thái tài khoản', 'error');
     }
   };
 
@@ -711,7 +695,14 @@ export default function AdminUsersPage() {
                   </label>
                   <select
                     value={createForm.facilityId}
-                    onChange={(e) => setCreateForm({ ...createForm, facilityId: e.target.value })}
+                    onChange={(e) => {
+                      const sel = facilities.find((f) => f.id === e.target.value);
+                      setCreateForm({
+                        ...createForm,
+                        facilityId: e.target.value,
+                        name: !createForm.name.trim() && sel ? `Quản trị ${sel.name}` : createForm.name
+                      });
+                    }}
                     className="w-full px-3 py-2 border rounded-lg focus:ring-1 focus:ring-primary bg-white"
                   >
                     <option value="">-- Chọn cơ sở y tế --</option>

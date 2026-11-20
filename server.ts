@@ -14,7 +14,7 @@ const app = express();
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const isProd = process.env.NODE_ENV === 'production';
 
-app.use(express.json({ limit: '2mb' }));
+app.use(express.json({ limit: '10mb' }));
 
 // Deterministic rule-based emergency detection for safety hardening
 function detectEmergencyKeywords(text: string): { isEmergency: boolean; reason?: string } {
@@ -91,8 +91,135 @@ app.get('/api/db/status', async (req: Request, res: Response) => {
   }
 });
 
+// Sync authenticated Firebase patient profile into SQL Server
+app.post('/api/sql/users', async (req: Request, res: Response) => {
+  const authorization = req.get('authorization') || '';
+  const idToken = authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
+  const apiKey = process.env.VITE_FIREBASE_API_KEY;
+  const { uid, email, name, phone } = req.body || {};
+
+  if (!idToken || !apiKey || typeof uid !== 'string' || typeof email !== 'string' || typeof name !== 'string') {
+    return res.status(400).json({ error: 'INVALID_INPUT', message: 'Thông tin tài khoản không hợp lệ.' });
+  }
+
+  try {
+    const identityResponse = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken })
+      }
+    );
+    if (!identityResponse.ok) {
+      return res.status(401).json({ error: 'INVALID_TOKEN', message: 'Phiên đăng nhập Firebase không hợp lệ.' });
+    }
+
+    const identity = await identityResponse.json() as {
+      users?: Array<{ localId: string; email?: string }>;
+    };
+    const firebaseUser = identity.users?.[0];
+    if (!firebaseUser || firebaseUser.localId !== uid || firebaseUser.email?.toLowerCase() !== email.trim().toLowerCase()) {
+      return res.status(403).json({ error: 'IDENTITY_MISMATCH', message: 'Thông tin tài khoản không khớp với Firebase.' });
+    }
+
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const synced = await SqlRepository.syncUserProfile({
+      id: uid,
+      email: firebaseUser.email || email.trim().toLowerCase(),
+      fullName: name.trim(),
+      phone: typeof phone === 'string' ? phone.trim() : ''
+    });
+    if (!synced) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server.' });
+    }
+
+    return res.json({ success: true, data: synced });
+  } catch (err: any) {
+    console.error('SQL user sync error:', err);
+    return res.status(500).json({ error: 'SQL_ERROR', message: 'Không thể lưu tài khoản vào SQL Server.' });
+  }
+});
+
+// SQL API: List Users (for Admin Users Page)
+app.get('/api/sql/users', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const users = await SqlRepository.getAllUsers();
+    if (!users) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server.' });
+    }
+    return res.json({ success: true, data: users });
+  } catch (err: any) {
+    console.error('SQL getAllUsers error:', err);
+    return res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+// SQL API: Create Personnel User (FACILITY_ADMIN, DOCTOR, EDITOR)
+app.post('/api/sql/users/personnel', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const created = await SqlRepository.createPersonnelUser(req.body || {});
+    if (!created) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server.' });
+    }
+    return res.json({ success: true, data: created });
+  } catch (err: any) {
+    if (err?.code === 'EMAIL_EXISTS') {
+      return res.status(409).json({ error: 'EMAIL_EXISTS', message: err.message });
+    }
+    console.error('SQL createPersonnelUser error:', err);
+    return res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể tạo tài khoản nhân sự.' });
+  }
+});
+
+// SQL API: Update User Status (active / locked)
+app.patch('/api/sql/users/:id/status', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const updated = await SqlRepository.updateUserStatus(req.params.id, req.body?.status);
+    if (!updated) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server.' });
+    }
+    return res.json({ success: true, data: updated });
+  } catch (err: any) {
+    console.error('SQL updateUserStatus error:', err);
+    return res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+// SQL API: Login (Doctors / Staff / SQL Users)
+app.post('/api/sql/auth/login', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'no-store');
+  const { email, password } = req.body || {};
+  if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
+    return res.status(400).json({ error: 'INVALID_INPUT', message: 'Vui lòng nhập đầy đủ email và mật khẩu.' });
+  }
+
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const result = await SqlRepository.loginUser(email, password);
+    if (!result) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server.' });
+    }
+    if (result.status === 'LOCKED') {
+      return res.status(403).json({ error: 'ACCOUNT_LOCKED', message: 'Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.' });
+    }
+    if (result.status !== 'OK') {
+      return res.status(401).json({ error: 'INVALID_CREDENTIALS', message: 'Email hoặc mật khẩu không chính xác.' });
+    }
+    return res.json({ success: true, data: result.user });
+  } catch (err: any) {
+    console.error('SQL login error:', err);
+    return res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Lỗi xác thực tài khoản.' });
+  }
+});
+
 // SQL API: Doctors
 app.get('/api/sql/doctors', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'no-store');
   try {
     const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
     const doctors = await SqlRepository.getAllDoctors();
@@ -102,6 +229,81 @@ app.get('/api/sql/doctors', async (req: Request, res: Response) => {
     res.json({ success: true, data: doctors });
   } catch (err: any) {
     res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+// SQL API: Create / Upsert Doctor
+app.post('/api/sql/doctors', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const saved = await SqlRepository.upsertDoctor(req.body);
+    if (!saved) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: saved });
+  } catch (err: any) {
+    console.error('SQL create doctor error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể lưu bác sĩ vào SQL Server' });
+  }
+});
+
+// SQL API: Update Doctor
+app.put('/api/sql/doctors/:id', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const saved = await SqlRepository.upsertDoctor({ ...req.body, id: req.params.id });
+    if (!saved) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: saved });
+  } catch (err: any) {
+    console.error('SQL update doctor error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể cập nhật bác sĩ trong SQL Server' });
+  }
+});
+
+// SQL API: Delete Doctor
+app.delete('/api/sql/doctors/:id', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const deleted = await SqlRepository.deleteDoctor(req.params.id);
+    if (!deleted) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: deleted });
+  } catch (err: any) {
+    console.error('SQL delete doctor error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể xóa bác sĩ trong SQL Server' });
+  }
+});
+
+// SQL API: Doctor Weekly Schedule (GET / PUT)
+app.get('/api/sql/doctors/:id/schedule', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const result = await SqlRepository.getDoctorSchedule(req.params.id);
+    if (!result) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    return res.json({ success: true, found: result.found, data: result.data });
+  } catch (err: any) {
+    console.error('SQL getDoctorSchedule error:', err);
+    return res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+app.put('/api/sql/doctors/:id/schedule', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const saved = await SqlRepository.saveDoctorSchedule(req.params.id, req.body || {});
+    if (!saved) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    return res.json({ success: true, data: saved });
+  } catch (err: any) {
+    console.error('SQL saveDoctorSchedule error:', err);
+    return res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể lưu lịch làm việc vào SQL Server' });
   }
 });
 
@@ -154,13 +356,16 @@ app.get('/api/sql/specialties', async (req: Request, res: Response) => {
 
 // SQL API: Appointments
 app.get('/api/sql/appointments', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'no-store');
   try {
     const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
-    const { userId, doctorId, facilityId } = req.query;
+    const { userId, doctorId, facilityId, bookingCode, id } = req.query;
     const appts = await SqlRepository.getAppointments({
       userId: userId as string,
       doctorId: doctorId as string,
-      facilityId: facilityId as string
+      facilityId: facilityId as string,
+      bookingCode: bookingCode as string,
+      id: id as string
     });
     if (!appts) {
       return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
@@ -181,6 +386,103 @@ app.post('/api/sql/appointments', async (req: Request, res: Response) => {
     }
     res.json({ success: true, data: created });
   } catch (err: any) {
+    console.error('SQL create appointment error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+// SQL API: Update Appointment (status, notes, prescription, reschedule)
+app.patch('/api/sql/appointments/:id', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const updated = await SqlRepository.updateAppointment(req.params.id, req.body || {});
+    if (!updated) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server hoặc không tìm thấy lịch hẹn' });
+    }
+    res.json({ success: true, data: updated });
+  } catch (err: any) {
+    console.error('SQL update appointment error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+// SQL API: Online Consultations (Get or Create Session)
+app.post('/api/sql/consultations/session', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const session = await SqlRepository.getOrCreateConsultationSession(req.body || {});
+    if (!session) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: session });
+  } catch (err: any) {
+    console.error('SQL getOrCreateConsultationSession error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể khởi tạo phiên tư vấn' });
+  }
+});
+
+// SQL API: Online Consultations List
+app.get('/api/sql/consultations', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const { doctorId, patientId } = req.query;
+    const sessions = await SqlRepository.getConsultationSessions({
+      doctorId: doctorId as string,
+      patientId: patientId as string
+    });
+    if (!sessions) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: sessions });
+  } catch (err: any) {
+    console.error('SQL getConsultationSessions error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+// SQL API: Consultation Messages List
+app.get('/api/sql/consultations/:sessionId/messages', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const messages = await SqlRepository.getConsultationMessages(req.params.sessionId);
+    if (!messages) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: messages });
+  } catch (err: any) {
+    console.error('SQL getConsultationMessages error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+// SQL API: Send Consultation Message
+app.post('/api/sql/consultations/:sessionId/messages', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const msg = await SqlRepository.sendConsultationMessage(req.params.sessionId, req.body || {});
+    if (!msg) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: msg });
+  } catch (err: any) {
+    console.error('SQL sendConsultationMessage error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể gửi tin nhắn' });
+  }
+});
+
+// SQL API: Complete Consultation Session
+app.patch('/api/sql/consultations/:sessionId/complete', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const updated = await SqlRepository.completeConsultationSession(req.params.sessionId);
+    if (!updated) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: updated });
+  } catch (err: any) {
+    console.error('SQL completeConsultationSession error:', err);
     res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
   }
 });
