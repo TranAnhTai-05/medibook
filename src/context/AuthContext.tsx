@@ -257,6 +257,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         avatar: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=150&auto=format&fit=crop&q=80',
         createdAt: new Date().toISOString()
       };
+    } else if (role === 'EDITOR') {
+      mockUser = {
+        id: 'user-editor-demo',
+        email: 'bientap@demo.vn',
+        name: 'Trần Bích Thủy (Biên tập viên)',
+        phone: '0933445566',
+        role: 'EDITOR',
+        avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
+        createdAt: new Date().toISOString()
+      };
     } else {
       mockUser = {
         id: 'user-patient-demo',
@@ -286,6 +296,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
     if (cleanEmail === 'coso@demo.vn') {
       const demoUser = quickLogin('FACILITY_ADMIN');
+      return { success: true, user: demoUser };
+    }
+    if (cleanEmail === 'bientap@demo.vn') {
+      const demoUser = quickLogin('EDITOR');
       return { success: true, user: demoUser };
     }
     if (cleanEmail === 'benhnhan@demo.vn') {

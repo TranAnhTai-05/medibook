@@ -55,6 +55,7 @@ export const SearchPage: React.FC = () => {
         DoctorService.search({
           keyword,
           specialtyId: specialtyParam,
+          province: provinceParam,
           minPrice: minPriceParam ? parseInt(minPriceParam) : undefined,
           maxPrice: maxPriceParam ? parseInt(maxPriceParam) : undefined,
           onlineConsultOnly: onlineOnlyParam,
@@ -72,7 +73,10 @@ export const SearchPage: React.FC = () => {
           province: provinceParam,
           specialtyId: specialtyParam
         }).then((facs) => {
-          setFacilitiesList(facs);
+          const sorted = sortParam === 'rating'
+            ? [...facs].sort((a, b) => (b.rating || 0) - (a.rating || 0))
+            : facs;
+          setFacilitiesList(sorted);
           setIsLoading(false);
         });
       }

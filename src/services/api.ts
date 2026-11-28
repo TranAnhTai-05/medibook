@@ -80,21 +80,47 @@ export function stripUndefined<T>(obj: T): T {
   return obj;
 }
 
-// ================= AUDIT LOGGING =================
+// ================= AUDIT LOGGING (MS SQL Server First) =================
+function getCurrentActor(): { email: string; role: string } {
+  if (typeof window !== 'undefined') {
+    try {
+      const raw = localStorage.getItem('medibook_demo_user');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.email) {
+          return {
+            email: parsed.email,
+            role: String(parsed.role || 'SUPER_ADMIN').toUpperCase()
+          };
+        }
+      }
+    } catch {}
+  }
+  return {
+    email: auth.currentUser?.email || 'admin@medibook.vn',
+    role: 'SUPER_ADMIN'
+  };
+}
+
 export async function logAudit(action: string, module: string, details: string) {
-  if (isDemoMode()) return;
+  const actor = getCurrentActor();
   try {
-    const user = auth.currentUser;
-    await addDoc(collection(db, 'auditLogs'), {
-      timestamp: new Date().toISOString(),
-      userEmail: user?.email || 'Hệ thống',
-      userRole: 'ACTION',
-      action,
-      module,
-      details
-    });
+    if (typeof fetch !== 'undefined') {
+      const res = await fetch('/api/sql/system/audit-logs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userEmail: actor.email,
+          userRole: actor.role,
+          action,
+          module,
+          details
+        })
+      });
+      if (res.ok) return;
+    }
   } catch (e) {
-    console.warn('Could not record audit log:', e);
+    console.warn('Could not record SQL audit log:', e);
   }
 }
 
@@ -452,8 +478,17 @@ export const DoctorService = {
       );
     }
 
-    if (params.specialtyId && params.specialtyId !== 'all') {
+    if (params.specialtyId && params.specialtyId.toLowerCase() !== 'all') {
       list = list.filter((d) => d.specialtyIds?.includes(params.specialtyId!));
+    }
+
+    if (params.province && params.province.toLowerCase() !== 'all') {
+      const p = params.province.toLowerCase().trim();
+      const shortP = p.replace(/^tp\.\s*/i, '').trim();
+      list = list.filter((d) => {
+        const hay = `${d.clinicAddress || ''} ${d.workplace || ''}`.toLowerCase();
+        return hay.includes(p) || (shortP && hay.includes(shortP)) || (p.includes('hồ chí minh') && (hay.includes('tp.hcm') || hay.includes('hcm') || hay.includes('sài gòn')));
+      });
     }
 
     if (params.facilityId) {
@@ -714,17 +749,85 @@ export const DoctorService = {
   }
 };
 
-// ================= FACILITIES API =================
+// ================= FACILITIES API (MS SQL Server First) =================
+function normalizeSqlFacility(raw: any): Facility | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const id = String(raw.id ?? raw.Id ?? '').trim();
+  const name = String(raw.name ?? raw.Name ?? '').trim();
+  if (!id || !name) return null;
+
+  const addr = raw.address || {};
+  const coverImage = String(raw.coverImage ?? raw.CoverImage ?? '');
+  const rawImages = Array.isArray(raw.images) ? raw.images : [];
+  const rawServices = Array.isArray(raw.services) ? raw.services : [];
+  const rawWorkingHours = Array.isArray(raw.workingHours) ? raw.workingHours : [];
+  const rawHotlines = Array.isArray(raw.hotlines) ? raw.hotlines : [];
+
+  return {
+    id,
+    slug: String(raw.slug ?? raw.Slug ?? id),
+    type: (raw.type ?? raw.Type ?? 'HOSPITAL') as Facility['type'],
+    name,
+    slogan: String(raw.slogan ?? raw.Slogan ?? ''),
+    logo: String(raw.logo ?? raw.Logo ?? ''),
+    coverImage,
+    images: rawImages.length > 0 ? rawImages : (coverImage ? [coverImage] : []),
+    address: {
+      full: String(addr.full ?? raw.FullAddress ?? ''),
+      province: String(addr.province ?? raw.Province ?? 'TP. Hồ Chí Minh'),
+      district: String(addr.district ?? raw.District ?? ''),
+      ward: String(addr.ward ?? raw.Ward ?? ''),
+      coordinates: {
+        lat: Number(addr.coordinates?.lat ?? raw.Latitude ?? 10.7769),
+        lng: Number(addr.coordinates?.lng ?? raw.Longitude ?? 106.7009)
+      }
+    },
+    workingHours: rawWorkingHours.map((wh: any) => ({
+      label: String(wh.label ?? wh.Label ?? ''),
+      time: String(wh.time ?? wh.TimeRange ?? wh.timeRange ?? '')
+    })),
+    hotlines: rawHotlines.map((hl: any) => ({
+      label: String(hl.label ?? hl.Label ?? ''),
+      number: String(hl.number ?? hl.PhoneNumber ?? hl.phoneNumber ?? '')
+    })),
+    specialtyIds: Array.isArray(raw.specialtyIds) ? raw.specialtyIds : [],
+    services: rawServices.map((srv: any) => ({
+      id: String(srv.id ?? srv.Id ?? `srv-${Date.now()}`),
+      name: String(srv.name ?? srv.Name ?? ''),
+      category: String(srv.category ?? srv.Category ?? 'Khám bệnh'),
+      price: Number(srv.price ?? srv.Price ?? 0),
+      durationMinutes: Number(srv.durationMinutes ?? srv.DurationMinutes ?? 30),
+      bhyt: Boolean(srv.bhyt ?? srv.Bhyt),
+      description: srv.description ?? srv.Description ?? undefined
+    })),
+    noticeModalContent: raw.noticeModalContent ?? raw.NoticeModalContent ?? undefined,
+    intro: String(raw.intro ?? raw.Intro ?? ''),
+    rating: Number(raw.rating ?? raw.Rating ?? 5),
+    reviewCount: Number(raw.reviewCount ?? raw.ReviewCount ?? 0),
+    isFeaturedHome: Boolean(raw.isFeaturedHome ?? raw.IsFeaturedHome),
+    adminUserId: raw.adminUserId ?? raw.AdminUserId ?? undefined
+  };
+}
+
 export const FacilityService = {
   async getAll(): Promise<Facility[]> {
-    if (!isDemoMode()) {
+    if (typeof fetch !== 'undefined') {
       try {
-        const snap = await getDocs(collection(db, 'facilities'));
-        if (!snap.empty) {
-          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Facility));
+        const res = await fetch('/api/sql/facilities', { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json() as { success?: boolean; data?: any[] };
+          if (payload?.success && Array.isArray(payload.data)) {
+            const normalized = payload.data
+              .map(normalizeSqlFacility)
+              .filter((f): f is Facility => f !== null);
+            try {
+              setItem('FACILITIES', normalized);
+            } catch {}
+            return normalized;
+          }
         }
       } catch (e) {
-        console.warn('Firestore facilities fallback:', e);
+        console.warn('SQL facilities fallback to localStorage:', e);
       }
     }
     return getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
@@ -741,89 +844,115 @@ export const FacilityService = {
   },
 
   async getBySlug(slug: string): Promise<Facility | null> {
-    if (!isDemoMode()) {
-      try {
-        const q = query(collection(db, 'facilities'), where('slug', '==', slug));
-        const snap = await getDocs(q);
-        if (!snap.empty) {
-          return { id: snap.docs[0].id, ...snap.docs[0].data() } as Facility;
-        }
-        const direct = await getDoc(doc(db, 'facilities', slug));
-        if (direct.exists()) {
-          return { id: direct.id, ...direct.data() } as Facility;
-        }
-      } catch (e) {
-        console.warn('FacilityService.getBySlug fallback:', e);
-      }
-    }
-    return getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES).find((f) => f.slug === slug || f.id === slug) || null;
+    const all = await this.getAll();
+    return all.find((f) => f.slug === slug || f.id === slug) || null;
   },
 
   async getById(id: string): Promise<Facility | null> {
-    if (!isDemoMode()) {
-      try {
-        const snap = await getDoc(doc(db, 'facilities', id));
-        if (snap.exists()) {
-          return { id: snap.id, ...snap.data() } as Facility;
-        }
-      } catch (e) {
-        console.warn('FacilityService.getById fallback:', e);
-      }
-    }
-    return getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES).find((f) => f.id === id) || null;
+    const all = await this.getAll();
+    return all.find((f) => f.id === id) || null;
   },
 
   async update(id: string, updates: Partial<Facility>): Promise<Facility> {
-    if (isDemoMode()) {
-      const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
-      const updated = list.map((f) => (f.id === id ? { ...f, ...updates } : f));
-      setItem('FACILITIES', updated);
-      return updated.find((f) => f.id === id) as Facility;
+    const cleanUpdates = stripUndefined(updates);
+    try {
+      const res = await fetch(`/api/sql/facilities/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cleanUpdates)
+      });
+      const payload = await res.json().catch(() => ({})) as { success?: boolean; data?: any; message?: string };
+      if (res.ok && payload?.success && payload.data) {
+        const saved = normalizeSqlFacility(payload.data) || ({ id, ...cleanUpdates } as Facility);
+        try {
+          const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
+          setItem('FACILITIES', list.map((f) => (f.id === id ? saved : f)));
+        } catch {}
+        logAudit('UPDATE_FACILITY', 'FACILITIES', `Cập nhật cơ sở: ${saved.name || id}`);
+        return saved;
+      }
+      if (res.status !== 503 && res.status !== 404) {
+        throw new Error(payload?.message || 'Không thể cập nhật cơ sở y tế trong SQL Server.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
-    const ref = doc(db, 'facilities', id);
-    await setDoc(ref, updates, { merge: true });
-    const snap = await getDoc(ref);
-    await logAudit('UPDATE_FACILITY', 'FACILITIES', `Cập nhật cơ sở: ${id}`);
-    return { id: snap.id, ...snap.data() } as Facility;
+
+    const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
+    const updated = list.map((f) => (f.id === id ? { ...f, ...cleanUpdates } : f));
+    setItem('FACILITIES', updated);
+    return updated.find((f) => f.id === id) as Facility;
   },
 
   async create(facility: Omit<Facility, 'id'>): Promise<Facility> {
-    if (isDemoMode()) {
-      const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
-      const newDoc: Facility = { id: `fac-${Date.now()}`, ...facility };
-      setItem('FACILITIES', [newDoc, ...list]);
-      return newDoc;
+    const cleanData = stripUndefined(facility);
+    try {
+      const res = await fetch('/api/sql/facilities', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cleanData)
+      });
+      const payload = await res.json().catch(() => ({})) as { success?: boolean; data?: any; message?: string };
+      if (res.ok && payload?.success && payload.data) {
+        const saved = normalizeSqlFacility(payload.data) || ({ id: `fac-${Date.now()}`, ...cleanData } as Facility);
+        try {
+          const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
+          setItem('FACILITIES', [saved, ...list.filter((f) => f.id !== saved.id)]);
+        } catch {}
+        logAudit('CREATE_FACILITY', 'FACILITIES', `Tạo mới cơ sở: ${saved.name}`);
+        return saved;
+      }
+      if (res.status !== 503 && res.status !== 404) {
+        throw new Error(payload?.message || 'Không thể lưu cơ sở y tế vào SQL Server.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
-    const newRef = doc(collection(db, 'facilities'));
-    const newDoc: Facility = {
-      id: newRef.id,
-      ...facility
-    };
-    await setDoc(newRef, newDoc);
-    await logAudit('CREATE_FACILITY', 'FACILITIES', `Tạo mới cơ sở: ${facility.name}`);
+
+    const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
+    const newDoc: Facility = { id: `fac-${Date.now()}`, ...cleanData };
+    setItem('FACILITIES', [newDoc, ...list]);
     return newDoc;
   },
 
   async delete(id: string): Promise<boolean> {
-    if (isDemoMode()) {
-      const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
-      setItem('FACILITIES', list.filter((f) => f.id !== id));
-      return true;
+    try {
+      const res = await fetch(`/api/sql/facilities/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      if (res.ok) {
+        try {
+          const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
+          setItem('FACILITIES', list.filter((f) => f.id !== id));
+        } catch {}
+        logAudit('DELETE_FACILITY', 'FACILITIES', `Xóa cơ sở: ${id}`);
+        return true;
+      }
+      if (res.status !== 503 && res.status !== 404) {
+        const payload = await res.json().catch(() => ({})) as { message?: string };
+        throw new Error(payload?.message || 'Không thể xóa cơ sở y tế trong SQL Server.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
-    await deleteDoc(doc(db, 'facilities', id));
-    await logAudit('DELETE_FACILITY', 'FACILITIES', `Xóa cơ sở: ${id}`);
+
+    const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
+    setItem('FACILITIES', list.filter((f) => f.id !== id));
     return true;
   },
 
   async search(params: { keyword?: string; type?: string; province?: string; specialtyId?: string }): Promise<Facility[]> {
     let list = await this.getAll();
-    if (params.type && params.type !== 'ALL') {
+    if (params.type && params.type.toLowerCase() !== 'all') {
       list = list.filter((f) => f.type === params.type);
     }
-    if (params.province && params.province !== 'ALL') {
-      list = list.filter((f) => f.address?.province?.toLowerCase().includes(params.province!.toLowerCase()));
+    if (params.province && params.province.toLowerCase() !== 'all') {
+      const p = params.province.toLowerCase().trim();
+      const shortP = p.replace(/^tp\.\s*/i, '').trim();
+      list = list.filter((f) => {
+        const hay = `${f.address?.province || ''} ${f.address?.full || ''}`.toLowerCase();
+        return hay.includes(p) || (shortP && hay.includes(shortP)) || (p.includes('hồ chí minh') && (hay.includes('tp.hcm') || hay.includes('hcm')));
+      });
     }
-    if (params.specialtyId && params.specialtyId !== 'all') {
+    if (params.specialtyId && params.specialtyId.toLowerCase() !== 'all') {
       list = list.filter((f) => f.specialtyIds?.includes(params.specialtyId!));
     }
     if (params.keyword) {
@@ -834,19 +963,45 @@ export const FacilityService = {
   }
 };
 
-// ================= SPECIALTIES API =================
+// ================= SPECIALTIES API (MS SQL Server First) =================
+function normalizeSqlSpecialty(raw: any): Specialty | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const id = String(raw.id ?? raw.Id ?? '').trim();
+  const name = String(raw.name ?? raw.Name ?? '').trim();
+  if (!id || !name) return null;
+  return {
+    id,
+    slug: String(raw.slug ?? raw.Slug ?? id),
+    name,
+    iconName: String(raw.iconName ?? raw.IconName ?? 'Stethoscope'),
+    colorBg: String(raw.colorBg ?? raw.ColorBg ?? '#EBF5FF'),
+    description: String(raw.description ?? raw.Description ?? ''),
+    order: Number(raw.order ?? raw.DisplayOrder ?? 0),
+    showHome: Boolean(raw.showHome ?? raw.ShowHome ?? true),
+    doctorCount: Number(raw.doctorCount ?? raw.DoctorCount ?? 0)
+  };
+}
+
 export const SpecialtyService = {
   async getAll(): Promise<Specialty[]> {
-    if (!isDemoMode()) {
+    if (typeof fetch !== 'undefined') {
       try {
-        const snap = await getDocs(collection(db, 'specialties'));
-        if (!snap.empty) {
-          return snap.docs
-            .map((d) => ({ id: d.id, ...d.data() } as Specialty))
-            .sort((a, b) => a.order - b.order);
+        const res = await fetch('/api/sql/specialties', { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json() as { success?: boolean; data?: any[] };
+          if (payload?.success && Array.isArray(payload.data)) {
+            const normalized = payload.data
+              .map(normalizeSqlSpecialty)
+              .filter((s): s is Specialty => s !== null)
+              .sort((a, b) => a.order - b.order);
+            try {
+              setItem('SPECIALTIES', normalized);
+            } catch {}
+            return normalized;
+          }
         }
       } catch (e) {
-        console.warn('SpecialtyService.getAll fallback:', e);
+        console.warn('SQL specialties fallback to localStorage:', e);
       }
     }
     return getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES).sort((a, b) => a.order - b.order);
@@ -868,38 +1023,88 @@ export const SpecialtyService = {
   },
 
   async update(id: string, updates: Partial<Specialty>): Promise<Specialty> {
-    if (isDemoMode()) {
-      const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
-      const updated = list.map((s) => (s.id === id ? { ...s, ...updates } : s));
-      setItem('SPECIALTIES', updated);
-      return updated.find((s) => s.id === id) as Specialty;
+    const cleanUpdates = stripUndefined(updates);
+    try {
+      const res = await fetch(`/api/sql/specialties/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cleanUpdates)
+      });
+      const payload = await res.json().catch(() => ({})) as { success?: boolean; data?: any; message?: string };
+      if (res.ok && payload?.success && payload.data) {
+        const saved = normalizeSqlSpecialty(payload.data) || ({ id, ...cleanUpdates } as Specialty);
+        try {
+          const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
+          setItem('SPECIALTIES', list.map((s) => (s.id === id ? saved : s)));
+        } catch {}
+        logAudit('UPDATE_SPECIALTY', 'SPECIALTIES', `Cập nhật chuyên khoa: ${saved.name || id}`);
+        return saved;
+      }
+      if (res.status !== 503 && res.status !== 404) {
+        throw new Error(payload?.message || 'Không thể cập nhật chuyên khoa trong SQL Server.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
-    const ref = doc(db, 'specialties', id);
-    await setDoc(ref, updates, { merge: true });
-    const snap = await getDoc(ref);
-    return { id: snap.id, ...snap.data() } as Specialty;
+
+    const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
+    const updated = list.map((s) => (s.id === id ? { ...s, ...cleanUpdates } : s));
+    setItem('SPECIALTIES', updated);
+    return updated.find((s) => s.id === id) as Specialty;
   },
 
   async create(spec: Omit<Specialty, 'id'>): Promise<Specialty> {
-    if (isDemoMode()) {
-      const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
-      const item: Specialty = { id: `spec-${Date.now()}`, ...spec };
-      setItem('SPECIALTIES', [...list, item]);
-      return item;
+    const cleanData = stripUndefined(spec);
+    try {
+      const res = await fetch('/api/sql/specialties', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cleanData)
+      });
+      const payload = await res.json().catch(() => ({})) as { success?: boolean; data?: any; message?: string };
+      if (res.ok && payload?.success && payload.data) {
+        const saved = normalizeSqlSpecialty(payload.data) || ({ id: `spec-${Date.now()}`, ...cleanData } as Specialty);
+        try {
+          const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
+          setItem('SPECIALTIES', [...list.filter((s) => s.id !== saved.id), saved]);
+        } catch {}
+        logAudit('CREATE_SPECIALTY', 'SPECIALTIES', `Tạo mới chuyên khoa: ${saved.name}`);
+        return saved;
+      }
+      if (res.status !== 503 && res.status !== 404) {
+        throw new Error(payload?.message || 'Không thể tạo chuyên khoa trong SQL Server.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
-    const newRef = doc(collection(db, 'specialties'));
-    const item: Specialty = { id: newRef.id, ...spec };
-    await setDoc(newRef, item);
+
+    const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
+    const item: Specialty = { id: `spec-${Date.now()}`, ...cleanData };
+    setItem('SPECIALTIES', [...list, item]);
     return item;
   },
 
   async delete(id: string): Promise<boolean> {
-    if (isDemoMode()) {
-      const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
-      setItem('SPECIALTIES', list.filter((s) => s.id !== id));
-      return true;
+    try {
+      const res = await fetch(`/api/sql/specialties/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      if (res.ok) {
+        try {
+          const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
+          setItem('SPECIALTIES', list.filter((s) => s.id !== id));
+        } catch {}
+        logAudit('DELETE_SPECIALTY', 'SPECIALTIES', `Xóa chuyên khoa: ${id}`);
+        return true;
+      }
+      if (res.status !== 503 && res.status !== 404) {
+        const payload = await res.json().catch(() => ({})) as { message?: string };
+        throw new Error(payload?.message || 'Không thể xóa chuyên khoa trong SQL Server.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
-    await deleteDoc(doc(db, 'specialties', id));
+
+    const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
+    setItem('SPECIALTIES', list.filter((s) => s.id !== id));
     return true;
   }
 };
@@ -1631,23 +1836,21 @@ export const ConsultationService = {
   }
 };
 
-// ================= REVIEWS API =================
+// ================= REVIEWS API (MS SQL Server First) =================
 export const ReviewService = {
   async getByTarget(targetType: 'DOCTOR' | 'FACILITY', targetId: string): Promise<Review[]> {
-    if (!isDemoMode()) {
+    if (typeof fetch !== 'undefined') {
       try {
-        const q = query(
-          collection(db, 'reviews'),
-          where('targetType', '==', targetType),
-          where('targetId', '==', targetId),
-          where('isApproved', '==', true)
-        );
-        const snap = await getDocs(q);
-        if (!snap.empty) {
-          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Review));
+        const qs = new URLSearchParams({ targetType, targetId, approvedOnly: 'true' });
+        const res = await fetch(`/api/sql/reviews?${qs.toString()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json() as { success?: boolean; data?: Review[] };
+          if (payload?.success && Array.isArray(payload.data)) {
+            return payload.data;
+          }
         }
       } catch (err) {
-        console.warn('ReviewService.getByTarget error:', err);
+        console.warn('SQL ReviewService.getByTarget fallback:', err);
       }
     }
     return getItem<Review[]>('REVIEWS', INITIAL_REVIEWS).filter(
@@ -1656,112 +1859,138 @@ export const ReviewService = {
   },
 
   async getAll(): Promise<Review[]> {
-    if (!isDemoMode()) {
+    if (typeof fetch !== 'undefined') {
       try {
-        const snap = await getDocs(collection(db, 'reviews'));
-        if (!snap.empty) {
-          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Review));
+        const res = await fetch('/api/sql/reviews', { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json() as { success?: boolean; data?: Review[] };
+          if (payload?.success && Array.isArray(payload.data)) {
+            try {
+              setItem('REVIEWS', payload.data);
+            } catch {}
+            return payload.data;
+          }
         }
       } catch (err) {
-        console.warn('ReviewService.getAll error:', err);
+        console.warn('SQL ReviewService.getAll fallback:', err);
       }
     }
     return getItem<Review[]>('REVIEWS', INITIAL_REVIEWS);
   },
 
   async create(review: Omit<Review, 'id' | 'createdAt' | 'isApproved'>): Promise<Review> {
-    if (isDemoMode()) {
-      const list = getItem<Review[]>('REVIEWS', INITIAL_REVIEWS);
-      const newRev: Review = {
-        id: `rev-${Date.now()}`,
-        ...review,
-        createdAt: new Date().toISOString(),
-        isApproved: false
-      };
-      setItem('REVIEWS', [newRev, ...list]);
-      return newRev;
+    const cleanData = stripUndefined(review);
+    try {
+      const res = await fetch('/api/sql/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...cleanData, userId: getDemoUserId() || auth.currentUser?.uid })
+      });
+      const payload = await res.json().catch(() => ({})) as { success?: boolean; data?: Review; message?: string };
+      if (res.ok && payload?.success && payload.data) {
+        try {
+          const list = getItem<Review[]>('REVIEWS', INITIAL_REVIEWS);
+          setItem('REVIEWS', [payload.data, ...list]);
+        } catch {}
+        logAudit('SUBMIT_REVIEW', 'REVIEWS', `Gửi đánh giá cho ${review.targetType} ${review.targetId}`);
+        return payload.data;
+      }
+      if (res.status !== 503 && res.status !== 404) {
+        throw new Error(payload?.message || 'Không thể lưu đánh giá vào SQL Server.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
-    const docRef = doc(collection(db, 'reviews'));
-    const newRev: Review = {
-      id: docRef.id,
-      ...review,
-      createdAt: new Date().toISOString(),
-      isApproved: false // Admin approves before it goes public
-    };
 
-    await setDoc(docRef, newRev);
-    await logAudit('SUBMIT_REVIEW', 'REVIEWS', `Gửi đánh giá cho ${review.targetType} ${review.targetId}`);
+    const list = getItem<Review[]>('REVIEWS', INITIAL_REVIEWS);
+    const newRev: Review = {
+      id: `rev-${Date.now()}`,
+      ...cleanData,
+      createdAt: new Date().toISOString(),
+      isApproved: false
+    };
+    setItem('REVIEWS', [newRev, ...list]);
     return newRev;
   },
 
   async toggleApproval(id: string, isApproved: boolean): Promise<Review> {
-    if (isDemoMode()) {
-      const list = getItem<Review[]>('REVIEWS', INITIAL_REVIEWS);
-      const updated = list.map((r) => (r.id === id ? { ...r, isApproved } : r));
-      setItem('REVIEWS', updated);
-      const found = updated.find((r) => r.id === id);
-      if (!found) throw new Error('Không tìm thấy đánh giá');
-      return found;
-    }
-    const ref = doc(db, 'reviews', id);
-    const snap = await getDoc(ref);
-    if (!snap.exists()) throw new Error('Không tìm thấy đánh giá');
-
-    await updateDoc(ref, { isApproved });
-    const rev = { id: snap.id, ...snap.data(), isApproved } as Review;
-
-    // Recalculate average rating if approved
-    if (isApproved && rev.targetType === 'DOCTOR') {
-      try {
-        const approvedSnap = await getDocs(
-          query(
-            collection(db, 'reviews'),
-            where('targetType', '==', 'DOCTOR'),
-            where('targetId', '==', rev.targetId),
-            where('isApproved', '==', true)
-          )
-        );
-        const docs = approvedSnap.docs;
-        const totalRating = docs.reduce((acc, d) => acc + (d.data().rating || 0), 0);
-        const avg = docs.length > 0 ? Number((totalRating / docs.length).toFixed(1)) : 5.0;
-        await updateDoc(doc(db, 'doctors', rev.targetId), {
-          rating: avg,
-          reviewCount: docs.length
-        });
-      } catch (err) {
-        console.warn('Could not update doctor rating stats:', err);
+    try {
+      const res = await fetch(`/api/sql/reviews/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ isApproved })
+      });
+      const payload = await res.json().catch(() => ({})) as { success?: boolean; data?: Review; message?: string };
+      if (res.ok && payload?.success && payload.data) {
+        try {
+          const list = getItem<Review[]>('REVIEWS', INITIAL_REVIEWS);
+          setItem('REVIEWS', list.map((r) => (r.id === id ? payload.data! : r)));
+        } catch {}
+        logAudit('MODERATE_REVIEW', 'REVIEWS', `Duyệt đánh giá ${id}: ${isApproved}`);
+        return payload.data;
       }
+      if (res.status !== 503 && res.status !== 404) {
+        throw new Error(payload?.message || 'Không thể cập nhật trạng thái đánh giá.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
 
-    await logAudit('MODERATE_REVIEW', 'REVIEWS', `Duyệt đánh giá ${id}: ${isApproved}`);
-    return rev;
+    const list = getItem<Review[]>('REVIEWS', INITIAL_REVIEWS);
+    const updated = list.map((r) => (r.id === id ? { ...r, isApproved } : r));
+    setItem('REVIEWS', updated);
+    const found = updated.find((r) => r.id === id);
+    if (!found) throw new Error('Không tìm thấy đánh giá');
+    return found;
   },
 
   async reply(id: string, replyText: string): Promise<Review> {
-    if (isDemoMode()) {
-      const list = getItem<Review[]>('REVIEWS', INITIAL_REVIEWS);
-      const updated = list.map((r) => (r.id === id ? { ...r, reply: replyText } : r));
-      setItem('REVIEWS', updated);
-      return updated.find((r) => r.id === id) as Review;
+    try {
+      const res = await fetch(`/api/sql/reviews/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reply: replyText })
+      });
+      const payload = await res.json().catch(() => ({})) as { success?: boolean; data?: Review; message?: string };
+      if (res.ok && payload?.success && payload.data) {
+        try {
+          const list = getItem<Review[]>('REVIEWS', INITIAL_REVIEWS);
+          setItem('REVIEWS', list.map((r) => (r.id === id ? payload.data! : r)));
+        } catch {}
+        logAudit('REPLY_REVIEW', 'REVIEWS', `Phản hồi đánh giá ${id}`);
+        return payload.data;
+      }
+      if (res.status !== 503 && res.status !== 404) {
+        throw new Error(payload?.message || 'Không thể gửi phản hồi đánh giá.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
-    const ref = doc(db, 'reviews', id);
-    await updateDoc(ref, { reply: replyText });
-    const snap = await getDoc(ref);
-    return { id: snap.id, ...snap.data() } as Review;
+
+    const list = getItem<Review[]>('REVIEWS', INITIAL_REVIEWS);
+    const updated = list.map((r) => (r.id === id ? { ...r, reply: replyText } : r));
+    setItem('REVIEWS', updated);
+    return updated.find((r) => r.id === id) as Review;
   }
 };
 
-// ================= ARTICLES & EXPERTS API =================
+// ================= ARTICLES & EXPERTS API (MS SQL Server First) =================
 export const ArticleService = {
   async getAll(): Promise<NewsArticle[]> {
-    if (!isDemoMode()) {
+    if (typeof fetch !== 'undefined') {
       try {
-        const snap = await getDocs(collection(db, 'posts'));
-        if (!snap.empty) {
-          return snap.docs.map((d) => ({ id: d.id, ...d.data() } as NewsArticle));
+        const res = await fetch('/api/sql/articles', { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json() as { success?: boolean; data?: NewsArticle[] };
+          if (payload?.success && Array.isArray(payload.data)) {
+            try {
+              setItem('ARTICLES', payload.data);
+            } catch {}
+            return payload.data;
+          }
         }
       } catch (err) {
-        console.warn('ArticleService.getAll fallback:', err);
+        console.warn('SQL ArticleService.getAll fallback:', err);
       }
     }
     return getItem<NewsArticle[]>('ARTICLES', INITIAL_ARTICLES);
@@ -1783,55 +2012,92 @@ export const ArticleService = {
   },
 
   async create(article: Omit<NewsArticle, 'id'>): Promise<NewsArticle> {
-    if (isDemoMode()) {
-      const list = getItem<NewsArticle[]>('ARTICLES', INITIAL_ARTICLES);
-      const item: NewsArticle = { id: `art-${Date.now()}`, ...article };
-      setItem('ARTICLES', [item, ...list]);
-      return item;
+    const cleanData = stripUndefined(article);
+    try {
+      const res = await fetch('/api/sql/articles', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cleanData)
+      });
+      const payload = await res.json().catch(() => ({})) as { success?: boolean; data?: NewsArticle; message?: string };
+      if (res.ok && payload?.success && payload.data) {
+        try {
+          const list = getItem<NewsArticle[]>('ARTICLES', INITIAL_ARTICLES);
+          setItem('ARTICLES', [payload.data, ...list.filter((a) => a.id !== payload.data!.id)]);
+        } catch {}
+        logAudit('CREATE_ARTICLE', 'ARTICLES', `Tạo bài viết: ${payload.data.title}`);
+        return payload.data;
+      }
+      if (res.status !== 503 && res.status !== 404) {
+        throw new Error(payload?.message || 'Không thể tạo bài viết trong SQL Server.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
-    const ref = doc(collection(db, 'posts'));
-    const item: NewsArticle = { id: ref.id, ...article };
-    await setDoc(ref, item);
-    await logAudit('CREATE_ARTICLE', 'ARTICLES', `Tạo bài viết: ${article.title}`);
+
+    const list = getItem<NewsArticle[]>('ARTICLES', INITIAL_ARTICLES);
+    const item: NewsArticle = { id: `art-${Date.now()}`, ...cleanData };
+    setItem('ARTICLES', [item, ...list]);
     return item;
   },
 
   async update(id: string, updates: Partial<NewsArticle>): Promise<NewsArticle> {
-    if (isDemoMode()) {
-      const list = getItem<NewsArticle[]>('ARTICLES', INITIAL_ARTICLES);
-      const updated = list.map((a) => (a.id === id ? { ...a, ...updates } : a));
-      setItem('ARTICLES', updated);
-      return updated.find((a) => a.id === id) as NewsArticle;
+    const cleanUpdates = stripUndefined(updates);
+    try {
+      const res = await fetch(`/api/sql/articles/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cleanUpdates)
+      });
+      const payload = await res.json().catch(() => ({})) as { success?: boolean; data?: NewsArticle; message?: string };
+      if (res.ok && payload?.success && payload.data) {
+        try {
+          const list = getItem<NewsArticle[]>('ARTICLES', INITIAL_ARTICLES);
+          setItem('ARTICLES', list.map((a) => (a.id === id ? payload.data! : a)));
+        } catch {}
+        logAudit('UPDATE_ARTICLE', 'ARTICLES', `Cập nhật bài viết ${id}`);
+        return payload.data;
+      }
+      if (res.status !== 503 && res.status !== 404) {
+        throw new Error(payload?.message || 'Không thể cập nhật bài viết trong SQL Server.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
-    const ref = doc(db, 'posts', id);
-    await setDoc(ref, updates, { merge: true });
-    const snap = await getDoc(ref);
-    await logAudit('UPDATE_ARTICLE', 'ARTICLES', `Cập nhật bài viết ${id}`);
-    return { id: snap.id, ...snap.data() } as NewsArticle;
+
+    const list = getItem<NewsArticle[]>('ARTICLES', INITIAL_ARTICLES);
+    const updated = list.map((a) => (a.id === id ? { ...a, ...cleanUpdates } : a));
+    setItem('ARTICLES', updated);
+    return updated.find((a) => a.id === id) as NewsArticle;
   },
 
   async delete(id: string): Promise<boolean> {
-    if (isDemoMode()) {
-      const list = getItem<NewsArticle[]>('ARTICLES', INITIAL_ARTICLES);
-      setItem('ARTICLES', list.filter((a) => a.id !== id));
-      return true;
+    try {
+      const res = await fetch(`/api/sql/articles/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      if (res.ok) {
+        try {
+          const list = getItem<NewsArticle[]>('ARTICLES', INITIAL_ARTICLES);
+          setItem('ARTICLES', list.filter((a) => a.id !== id));
+        } catch {}
+        logAudit('DELETE_ARTICLE', 'ARTICLES', `Xóa bài viết ${id}`);
+        return true;
+      }
+      if (res.status !== 503 && res.status !== 404) {
+        const payload = await res.json().catch(() => ({})) as { message?: string };
+        throw new Error(payload?.message || 'Không thể xóa bài viết trong SQL Server.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
-    await deleteDoc(doc(db, 'posts', id));
-    await logAudit('DELETE_ARTICLE', 'ARTICLES', `Xóa bài viết ${id}`);
+
+    const list = getItem<NewsArticle[]>('ARTICLES', INITIAL_ARTICLES);
+    setItem('ARTICLES', list.filter((a) => a.id !== id));
     return true;
   }
 };
 
 export const ExpertService = {
   async getAll(): Promise<MedicalExpert[]> {
-    try {
-      const snap = await getDocs(collection(db, 'experts'));
-      if (!snap.empty) {
-        return snap.docs.map((d) => ({ id: d.id, ...d.data() } as MedicalExpert));
-      }
-    } catch (e) {
-      console.warn('ExpertService.getAll fallback:', e);
-    }
     return INITIAL_EXPERTS;
   },
 
@@ -1844,38 +2110,36 @@ export const ExpertService = {
 // ================= VACCINES API =================
 export const VaccineService = {
   async getAll(): Promise<Vaccine[]> {
-    try {
-      const snap = await getDocs(collection(db, 'vaccines'));
-      if (!snap.empty) {
-        return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Vaccine));
-      }
-    } catch (err) {
-      console.warn('VaccineService.getAll fallback:', err);
-    }
     return INITIAL_VACCINES;
   },
 
   async updateStock(vaccineId: string, centerId: string, newStock: number): Promise<Vaccine> {
-    const ref = doc(db, 'vaccines', vaccineId);
-    await setDoc(ref, { [`stockByCenter.${centerId}`]: newStock }, { merge: true });
-    const snap = await getDoc(ref);
-    return { id: snap.id, ...snap.data() } as Vaccine;
+    const found = INITIAL_VACCINES.find((v) => v.id === vaccineId) || INITIAL_VACCINES[0];
+    return {
+      ...found,
+      stockByCenter: { ...found.stockByCenter, [centerId]: newStock }
+    };
   }
 };
 
-// ================= SYSTEM & ADMIN SETTINGS =================
+// ================= SYSTEM & ADMIN SETTINGS (MS SQL Server First) =================
 export const SystemService = {
   async getHomeSections(): Promise<HomeSectionConfig[]> {
-    if (!isDemoMode()) {
+    if (typeof fetch !== 'undefined') {
       try {
-        const snap = await getDocs(collection(db, 'homeSections'));
-        if (!snap.empty) {
-          return snap.docs
-            .map((d) => ({ id: d.id, ...d.data() } as HomeSectionConfig))
-            .sort((a, b) => a.order - b.order);
+        const res = await fetch('/api/sql/system/home-sections', { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json() as { success?: boolean; found?: boolean; data?: HomeSectionConfig[] | null };
+          if (payload?.success && payload.found && Array.isArray(payload.data)) {
+            const sorted = [...payload.data].sort((a, b) => a.order - b.order);
+            try {
+              setItem('HOME_SECTIONS', sorted);
+            } catch {}
+            return sorted;
+          }
         }
       } catch (e) {
-        console.warn('getHomeSections fallback:', e);
+        console.warn('SQL getHomeSections fallback:', e);
       }
     }
     return getItem<HomeSectionConfig[]>('HOME_SECTIONS', INITIAL_HOME_SECTIONS).sort(
@@ -1884,60 +2148,84 @@ export const SystemService = {
   },
 
   async saveHomeSections(sections: HomeSectionConfig[]): Promise<void> {
-    if (isDemoMode()) {
-      setItem('HOME_SECTIONS', sections);
-      return;
+    try {
+      const res = await fetch('/api/sql/system/home-sections', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sections })
+      });
+      if (res.ok) {
+        setItem('HOME_SECTIONS', sections);
+        logAudit('UPDATE_HOME_CONFIG', 'SYSTEM', 'Cập nhật bố cục trang chủ');
+        return;
+      }
+      if (res.status !== 503 && res.status !== 404) {
+        const payload = await res.json().catch(() => ({})) as { message?: string };
+        throw new Error(payload?.message || 'Không thể lưu cấu hình trang chủ vào SQL Server.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
-    const batch = writeBatch(db);
-    sections.forEach((sec) => {
-      const ref = doc(db, 'homeSections', sec.id);
-      batch.set(ref, sec);
-    });
-    await batch.commit();
-    await logAudit('UPDATE_HOME_CONFIG', 'SYSTEM', 'Cập nhật bố cục trang chủ');
+    setItem('HOME_SECTIONS', sections);
   },
 
   async getSettings(): Promise<SystemSetting> {
-    if (!isDemoMode()) {
+    if (typeof fetch !== 'undefined') {
       try {
-        const snap = await getDoc(doc(db, 'settings', 'global'));
-        if (snap.exists()) {
-          return snap.data() as SystemSetting;
+        const res = await fetch('/api/sql/system/settings', { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json() as { success?: boolean; found?: boolean; data?: SystemSetting | null };
+          if (payload?.success && payload.found && payload.data) {
+            try {
+              setItem('SYSTEM_SETTINGS', payload.data);
+            } catch {}
+            return payload.data;
+          }
         }
       } catch (e) {
-        console.warn('getSettings fallback:', e);
+        console.warn('SQL getSettings fallback:', e);
       }
     }
     return getItem<SystemSetting>('SYSTEM_SETTINGS', INITIAL_SYSTEM_SETTINGS);
   },
 
   async saveSettings(settings: SystemSetting): Promise<void> {
-    if (isDemoMode()) {
-      setItem('SYSTEM_SETTINGS', settings);
-      return;
+    try {
+      const res = await fetch('/api/sql/system/settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(settings)
+      });
+      if (res.ok) {
+        setItem('SYSTEM_SETTINGS', settings);
+        logAudit('UPDATE_SYSTEM_SETTINGS', 'SYSTEM', 'Cập nhật cài đặt hệ thống toàn cục');
+        return;
+      }
+      if (res.status !== 503 && res.status !== 404) {
+        const payload = await res.json().catch(() => ({})) as { message?: string };
+        throw new Error(payload?.message || 'Không thể lưu cài đặt hệ thống vào SQL Server.');
+      }
+    } catch (err: any) {
+      if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
-    await setDoc(doc(db, 'settings', 'global'), settings);
-    await logAudit('UPDATE_SYSTEM_SETTINGS', 'SYSTEM', 'Cập nhật cài đặt hệ thống toàn cục');
+    setItem('SYSTEM_SETTINGS', settings);
   },
 
   async getAuditLogs(): Promise<AuditLog[]> {
-    if (isDemoMode()) {
-      return getItem<AuditLog[]>('AUDIT_LOGS', INITIAL_AUDIT_LOGS);
-    }
-    try {
-      const snap = await getDocs(
-        query(collection(db, 'auditLogs'), orderBy('timestamp', 'desc'), limit(100))
-      );
-      return snap.docs.map((d) => ({ id: d.id, ...d.data() } as AuditLog));
-    } catch {
+    if (typeof fetch !== 'undefined') {
       try {
-        const snap2 = await getDocs(collection(db, 'auditLogs'));
-        return snap2.docs.map((d) => ({ id: d.id, ...d.data() } as AuditLog));
+        const res = await fetch('/api/sql/system/audit-logs', { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json() as { success?: boolean; data?: AuditLog[] };
+          if (payload?.success && Array.isArray(payload.data)) {
+            return payload.data;
+          }
+        }
       } catch (err) {
-        console.warn('getAuditLogs error:', err);
-        return [];
+        console.warn('SQL getAuditLogs fallback:', err);
       }
     }
+    return getItem<AuditLog[]>('AUDIT_LOGS', INITIAL_AUDIT_LOGS);
   },
 
   async logAction(action: Omit<AuditLog, 'id' | 'timestamp'>): Promise<void> {

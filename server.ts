@@ -326,8 +326,9 @@ app.get('/api/sql/doctors/:slug', async (req: Request, res: Response) => {
   }
 });
 
-// SQL API: Facilities
+// SQL API: Facilities (CRUD)
 app.get('/api/sql/facilities', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'no-store');
   try {
     const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
     const facilities = await SqlRepository.getAllFacilities();
@@ -340,8 +341,70 @@ app.get('/api/sql/facilities', async (req: Request, res: Response) => {
   }
 });
 
-// SQL API: Specialties
+app.get('/api/sql/facilities/:slug', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const { getSqlPool } = await import('./server/db/mssql.js');
+    const pool = await getSqlPool();
+    if (!pool) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const facility = await SqlRepository.getFacilityBySlug(req.params.slug);
+    if (!facility) {
+      return res.status(404).json({ error: 'NOT_FOUND', message: 'Không tìm thấy cơ sở y tế' });
+    }
+    res.json({ success: true, data: facility });
+  } catch (err: any) {
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+app.post('/api/sql/facilities', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const saved = await SqlRepository.upsertFacility(req.body || {});
+    if (!saved) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: saved });
+  } catch (err: any) {
+    console.error('SQL create facility error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể lưu cơ sở y tế vào SQL Server' });
+  }
+});
+
+app.put('/api/sql/facilities/:id', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const saved = await SqlRepository.upsertFacility({ ...(req.body || {}), id: req.params.id });
+    if (!saved) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: saved });
+  } catch (err: any) {
+    console.error('SQL update facility error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể cập nhật cơ sở y tế trong SQL Server' });
+  }
+});
+
+app.delete('/api/sql/facilities/:id', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const deleted = await SqlRepository.deleteFacility(req.params.id);
+    if (!deleted) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: deleted });
+  } catch (err: any) {
+    console.error('SQL delete facility error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể xóa cơ sở y tế trong SQL Server' });
+  }
+});
+
+// SQL API: Specialties (CRUD)
 app.get('/api/sql/specialties', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'no-store');
   try {
     const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
     const specialties = await SqlRepository.getAllSpecialties();
@@ -349,6 +412,240 @@ app.get('/api/sql/specialties', async (req: Request, res: Response) => {
       return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
     }
     res.json({ success: true, data: specialties });
+  } catch (err: any) {
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+app.post('/api/sql/specialties', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const saved = await SqlRepository.upsertSpecialty(req.body || {});
+    if (!saved) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: saved });
+  } catch (err: any) {
+    console.error('SQL create specialty error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể lưu chuyên khoa vào SQL Server' });
+  }
+});
+
+app.put('/api/sql/specialties/:id', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const saved = await SqlRepository.upsertSpecialty({ ...(req.body || {}), id: req.params.id });
+    if (!saved) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: saved });
+  } catch (err: any) {
+    console.error('SQL update specialty error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể cập nhật chuyên khoa trong SQL Server' });
+  }
+});
+
+app.delete('/api/sql/specialties/:id', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const deleted = await SqlRepository.deleteSpecialty(req.params.id);
+    if (!deleted) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: deleted });
+  } catch (err: any) {
+    console.error('SQL delete specialty error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể xóa chuyên khoa trong SQL Server' });
+  }
+});
+
+// SQL API: News Articles / CMS (CRUD)
+app.get('/api/sql/articles', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const articles = await SqlRepository.getAllArticles();
+    if (!articles) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: articles });
+  } catch (err: any) {
+    console.error('SQL getAllArticles error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+app.post('/api/sql/articles', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const saved = await SqlRepository.upsertArticle(req.body || {});
+    if (!saved) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: saved });
+  } catch (err: any) {
+    console.error('SQL create article error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể tạo bài viết trong SQL Server' });
+  }
+});
+
+app.put('/api/sql/articles/:id', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const saved = await SqlRepository.upsertArticle({ ...(req.body || {}), id: req.params.id });
+    if (!saved) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: saved });
+  } catch (err: any) {
+    console.error('SQL update article error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể cập nhật bài viết trong SQL Server' });
+  }
+});
+
+app.delete('/api/sql/articles/:id', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const deleted = await SqlRepository.deleteArticle(req.params.id);
+    if (!deleted) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: deleted });
+  } catch (err: any) {
+    console.error('SQL delete article error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể xóa bài viết trong SQL Server' });
+  }
+});
+
+// SQL API: Reviews (CRUD)
+app.get('/api/sql/reviews', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const { targetType, targetId, approvedOnly } = req.query;
+    const reviews = await SqlRepository.getReviews({
+      targetType: targetType as string | undefined,
+      targetId: targetId as string | undefined,
+      approvedOnly: approvedOnly === 'true'
+    });
+    if (!reviews) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: reviews });
+  } catch (err: any) {
+    console.error('SQL getReviews error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+app.post('/api/sql/reviews', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const created = await SqlRepository.createReview(req.body || {});
+    if (!created) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: created });
+  } catch (err: any) {
+    console.error('SQL createReview error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể lưu đánh giá vào SQL Server' });
+  }
+});
+
+app.patch('/api/sql/reviews/:id', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const updated = await SqlRepository.updateReview(req.params.id, req.body || {});
+    if (!updated) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: updated });
+  } catch (err: any) {
+    console.error('SQL updateReview error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể cập nhật đánh giá trong SQL Server' });
+  }
+});
+
+// SQL API: System Settings, Home Sections & Audit Logs
+app.get('/api/sql/system/home-sections', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const result = await SqlRepository.getHomeSections();
+    if (!result) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, found: result.found, data: result.data });
+  } catch (err: any) {
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+app.put('/api/sql/system/home-sections', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const sections = Array.isArray(req.body) ? req.body : req.body?.sections;
+    const saved = await SqlRepository.saveHomeSections(sections);
+    if (!saved) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: saved });
+  } catch (err: any) {
+    console.error('SQL saveHomeSections error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể lưu cấu hình trang chủ' });
+  }
+});
+
+app.get('/api/sql/system/settings', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const result = await SqlRepository.getSystemSettings();
+    if (!result) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, found: result.found, data: result.data });
+  } catch (err: any) {
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+app.put('/api/sql/system/settings', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const saved = await SqlRepository.saveSystemSettings(req.body || {});
+    if (!saved) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: saved });
+  } catch (err: any) {
+    console.error('SQL saveSystemSettings error:', err);
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message || 'Không thể lưu cài đặt hệ thống' });
+  }
+});
+
+app.get('/api/sql/system/audit-logs', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const logs = await SqlRepository.getAuditLogs();
+    if (!logs) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: logs });
+  } catch (err: any) {
+    res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
+  }
+});
+
+app.post('/api/sql/system/audit-logs', async (req: Request, res: Response) => {
+  try {
+    const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
+    const created = await SqlRepository.createAuditLog(req.body || {});
+    if (!created) {
+      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    }
+    res.json({ success: true, data: created });
   } catch (err: any) {
     res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
   }

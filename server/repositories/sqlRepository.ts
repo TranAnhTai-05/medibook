@@ -744,31 +744,288 @@ export const SqlRepository = {
     const query = `
       SELECT 
         f.*,
+        (SELECT [ImageUrl] FROM [dbo].[FacilityImages] WHERE [FacilityId] = f.[Id] ORDER BY [DisplayOrder] ASC FOR JSON PATH) AS ImagesJson,
         (SELECT s.[Id] FROM [dbo].[Specialties] s 
          INNER JOIN [dbo].[FacilitySpecialties] fs ON s.[Id] = fs.[SpecialtyId] 
          WHERE fs.[FacilityId] = f.[Id] FOR JSON PATH) AS SpecialtiesJson,
-        (SELECT [Id], [Name], [Category], [Price], [DurationMinutes], [Bhyt] 
+        (SELECT [Id], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description]
          FROM [dbo].[FacilityServices] WHERE [FacilityId] = f.[Id] FOR JSON PATH) AS ServicesJson,
         (SELECT [Label], [TimeRange] FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = f.[Id] FOR JSON PATH) AS WorkingHoursJson,
         (SELECT [Label], [PhoneNumber] FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = f.[Id] FOR JSON PATH) AS HotlinesJson
       FROM [dbo].[Facilities] f
-      ORDER BY f.[IsFeaturedHome] DESC, f.[Rating] DESC;
+      ORDER BY f.[IsFeaturedHome] DESC, f.[CreatedAt] DESC, f.[Rating] DESC;
     `;
     const res = await pool.request().query(query);
-    return res.recordset.map((row: any) => ({
-      ...row,
-      specialtyIds: row.SpecialtiesJson ? JSON.parse(row.SpecialtiesJson).map((s: any) => s.Id) : [],
-      services: row.ServicesJson ? JSON.parse(row.ServicesJson) : [],
-      workingHours: row.WorkingHoursJson ? JSON.parse(row.WorkingHoursJson) : [],
-      hotlines: row.HotlinesJson ? JSON.parse(row.HotlinesJson) : [],
-      address: {
-        full: row.FullAddress,
-        province: row.Province,
-        district: row.District,
-        ward: row.Ward,
-        coordinates: { lat: row.Latitude, lng: row.Longitude }
+    return res.recordset.map((row: any) => {
+      const images = row.ImagesJson
+        ? JSON.parse(row.ImagesJson).map((img: any) => img.ImageUrl).filter(Boolean)
+        : [];
+      const services = row.ServicesJson
+        ? JSON.parse(row.ServicesJson).map((srv: any) => ({
+            id: srv.Id,
+            name: srv.Name,
+            category: srv.Category || 'Khám bệnh',
+            price: Number(srv.Price ?? 0),
+            durationMinutes: Number(srv.DurationMinutes ?? 30),
+            bhyt: Boolean(srv.Bhyt),
+            description: srv.Description || undefined
+          }))
+        : [];
+      const workingHours = row.WorkingHoursJson
+        ? JSON.parse(row.WorkingHoursJson).map((wh: any) => ({
+            label: wh.Label || '',
+            time: wh.TimeRange || ''
+          }))
+        : [];
+      const hotlines = row.HotlinesJson
+        ? JSON.parse(row.HotlinesJson).map((hl: any) => ({
+            label: hl.Label || '',
+            number: hl.PhoneNumber || ''
+          }))
+        : [];
+
+      return {
+        id: row.Id,
+        slug: row.Slug,
+        type: row.Type || 'HOSPITAL',
+        name: row.Name,
+        slogan: row.Slogan || '',
+        logo: row.Logo || '',
+        coverImage: row.CoverImage || '',
+        images: images.length > 0 ? images : (row.CoverImage ? [row.CoverImage] : []),
+        address: {
+          full: row.FullAddress || '',
+          province: row.Province || 'TP. Hồ Chí Minh',
+          district: row.District || '',
+          ward: row.Ward || '',
+          coordinates: {
+            lat: Number(row.Latitude ?? 10.7769),
+            lng: Number(row.Longitude ?? 106.7009)
+          }
+        },
+        workingHours,
+        hotlines,
+        specialtyIds: row.SpecialtiesJson ? JSON.parse(row.SpecialtiesJson).map((s: any) => s.Id) : [],
+        services,
+        noticeModalContent: row.NoticeModalContent || undefined,
+        intro: row.Intro || '',
+        rating: Number(row.Rating ?? 5),
+        reviewCount: Number(row.ReviewCount ?? 0),
+        isFeaturedHome: Boolean(row.IsFeaturedHome),
+        adminUserId: row.AdminUserId || undefined
+      };
+    });
+  },
+
+  async getFacilityBySlug(slugOrId: string) {
+    const all = await this.getAllFacilities();
+    if (!all) return null;
+    const key = String(slugOrId || '').trim();
+    return all.find((f: any) => f.slug === key || f.id === key) || null;
+  },
+
+  async upsertFacility(data: any) {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+
+    const id = String(data.id || `fac-${Date.now()}`).trim().slice(0, 64);
+    const existing = await this.getFacilityBySlug(id);
+
+    const name = String(data.name ?? existing?.name ?? '').trim().slice(0, 256);
+    if (!name) throw new Error('Tên cơ sở y tế không được để trống');
+
+    const rawType = String(data.type ?? existing?.type ?? 'HOSPITAL').toUpperCase();
+    const type = ['HOSPITAL', 'CLINIC', 'VACCINATION'].includes(rawType) ? rawType : 'HOSPITAL';
+
+    let slug = String(data.slug ?? existing?.slug ?? '')
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 128);
+    if (!slug) {
+      slug = `co-so-${Date.now().toString(36)}`.slice(0, 128);
+    }
+
+    const address = data.address ?? existing?.address ?? {};
+    const fullAddress = String(address.full ?? data.fullAddress ?? existing?.address?.full ?? 'TP. Hồ Chí Minh').slice(0, 500);
+    const province = String(address.province ?? data.province ?? existing?.address?.province ?? 'TP. Hồ Chí Minh').slice(0, 100);
+    const district = String(address.district ?? data.district ?? existing?.address?.district ?? 'Quận 1').slice(0, 100);
+    const ward = String(address.ward ?? data.ward ?? existing?.address?.ward ?? 'Phường Bến Nghé').slice(0, 100);
+    const lat = address.coordinates?.lat ?? existing?.address?.coordinates?.lat ?? 10.7769;
+    const lng = address.coordinates?.lng ?? existing?.address?.coordinates?.lng ?? 106.7009;
+
+    const transaction = new sql.Transaction(pool);
+    await transaction.begin();
+
+    try {
+      const slugCheck = await new sql.Request(transaction)
+        .input('slug', sql.NVarChar(128), slug)
+        .input('id', sql.NVarChar(64), id)
+        .query(`SELECT TOP 1 [Id] FROM [dbo].[Facilities] WHERE [Slug] = @slug AND [Id] <> @id;`);
+      if (slugCheck.recordset.length > 0) {
+        slug = `${slug.slice(0, 118)}-${Date.now().toString(36).slice(-4)}`;
       }
-    }));
+
+      await new sql.Request(transaction)
+        .input('id', sql.NVarChar(64), id)
+        .input('slug', sql.NVarChar(128), slug)
+        .input('type', sql.NVarChar(32), type)
+        .input('name', sql.NVarChar(256), name)
+        .input('slogan', sql.NVarChar(500), String(data.slogan ?? existing?.slogan ?? '').slice(0, 500))
+        .input('logo', sql.NVarChar(sql.MAX), String(data.logo ?? existing?.logo ?? ''))
+        .input('coverImage', sql.NVarChar(sql.MAX), String(data.coverImage ?? existing?.coverImage ?? ''))
+        .input('fullAddress', sql.NVarChar(500), fullAddress)
+        .input('province', sql.NVarChar(100), province)
+        .input('district', sql.NVarChar(100), district)
+        .input('ward', sql.NVarChar(100), ward)
+        .input('lat', sql.Decimal(10, 7), Number(lat) || 10.7769)
+        .input('lng', sql.Decimal(10, 7), Number(lng) || 106.7009)
+        .input('noticeModalContent', sql.NVarChar(sql.MAX), data.noticeModalContent ?? existing?.noticeModalContent ?? null)
+        .input('intro', sql.NVarChar(sql.MAX), String(data.intro ?? existing?.intro ?? ''))
+        .input('rating', sql.Decimal(3, 2), Number(data.rating ?? existing?.rating ?? 5.0))
+        .input('reviewCount', sql.Int, Number(data.reviewCount ?? existing?.reviewCount ?? 0))
+        .input('isFeaturedHome', sql.Bit, (data.isFeaturedHome ?? existing?.isFeaturedHome ?? false) ? 1 : 0)
+        .input('adminUserId', sql.NVarChar(64), data.adminUserId ?? existing?.adminUserId ?? null)
+        .query(`
+          MERGE [dbo].[Facilities] WITH (HOLDLOCK) AS target
+          USING (SELECT @id AS [Id]) AS source
+          ON target.[Id] = source.[Id]
+          WHEN MATCHED THEN
+            UPDATE SET
+              [Slug] = @slug,
+              [Type] = @type,
+              [Name] = @name,
+              [Slogan] = @slogan,
+              [Logo] = @logo,
+              [CoverImage] = @coverImage,
+              [FullAddress] = @fullAddress,
+              [Province] = @province,
+              [District] = @district,
+              [Ward] = @ward,
+              [Latitude] = @lat,
+              [Longitude] = @lng,
+              [NoticeModalContent] = @noticeModalContent,
+              [Intro] = @intro,
+              [Rating] = @rating,
+              [ReviewCount] = @reviewCount,
+              [IsFeaturedHome] = @isFeaturedHome,
+              [AdminUserId] = @adminUserId
+          WHEN NOT MATCHED THEN
+            INSERT (
+              [Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage],
+              [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude],
+              [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId]
+            )
+            VALUES (
+              @id, @slug, @type, @name, @slogan, @logo, @coverImage,
+              @fullAddress, @province, @district, @ward, @lat, @lng,
+              @noticeModalContent, @intro, @rating, @reviewCount, @isFeaturedHome, @adminUserId
+            );
+        `);
+
+      if (Array.isArray(data.images)) {
+        await new sql.Request(transaction)
+          .input('facilityId', sql.NVarChar(64), id)
+          .query(`DELETE FROM [dbo].[FacilityImages] WHERE [FacilityId] = @facilityId;`);
+        for (let i = 0; i < data.images.length; i++) {
+          const url = String(data.images[i] || '').trim();
+          if (!url) continue;
+          await new sql.Request(transaction)
+            .input('facilityId', sql.NVarChar(64), id)
+            .input('imageUrl', sql.NVarChar(sql.MAX), url)
+            .input('displayOrder', sql.Int, i)
+            .query(`INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (@facilityId, @imageUrl, @displayOrder);`);
+        }
+      }
+
+      if (Array.isArray(data.specialtyIds)) {
+        await new sql.Request(transaction)
+          .input('facilityId', sql.NVarChar(64), id)
+          .query(`DELETE FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = @facilityId;`);
+        const uniqueSpecIds = Array.from(
+          new Set<string>(data.specialtyIds.map((s: any) => String(s || '').trim()).filter(Boolean))
+        );
+        for (const specId of uniqueSpecIds) {
+          await new sql.Request(transaction)
+            .input('facilityId', sql.NVarChar(64), id)
+            .input('specialtyId', sql.NVarChar(64), specId.slice(0, 64))
+            .query(`
+              IF EXISTS (SELECT 1 FROM [dbo].[Specialties] WHERE [Id] = @specialtyId)
+                INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (@facilityId, @specialtyId);
+            `);
+        }
+      }
+
+      if (Array.isArray(data.workingHours)) {
+        await new sql.Request(transaction)
+          .input('facilityId', sql.NVarChar(64), id)
+          .query(`DELETE FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = @facilityId;`);
+        for (const wh of data.workingHours) {
+          if (!wh?.label && !wh?.time) continue;
+          await new sql.Request(transaction)
+            .input('facilityId', sql.NVarChar(64), id)
+            .input('label', sql.NVarChar(100), String(wh.label || '').slice(0, 100))
+            .input('timeRange', sql.NVarChar(100), String(wh.time || wh.timeRange || '').slice(0, 100))
+            .query(`INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (@facilityId, @label, @timeRange);`);
+        }
+      }
+
+      if (Array.isArray(data.hotlines)) {
+        await new sql.Request(transaction)
+          .input('facilityId', sql.NVarChar(64), id)
+          .query(`DELETE FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = @facilityId;`);
+        for (const hl of data.hotlines) {
+          if (!hl?.number && !hl?.phoneNumber) continue;
+          await new sql.Request(transaction)
+            .input('facilityId', sql.NVarChar(64), id)
+            .input('label', sql.NVarChar(100), String(hl.label || 'Tổng đài').slice(0, 100))
+            .input('phoneNumber', sql.NVarChar(50), String(hl.number || hl.phoneNumber || '').slice(0, 50))
+            .query(`INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (@facilityId, @label, @phoneNumber);`);
+        }
+      }
+
+      if (Array.isArray(data.services)) {
+        await new sql.Request(transaction)
+          .input('facilityId', sql.NVarChar(64), id)
+          .query(`DELETE FROM [dbo].[FacilityServices] WHERE [FacilityId] = @facilityId;`);
+        for (let i = 0; i < data.services.length; i++) {
+          const srv = data.services[i];
+          if (!srv?.name) continue;
+          const srvId = String(srv.id || `srv-${id}-${i + 1}-${Date.now().toString(36)}`).slice(0, 64);
+          await new sql.Request(transaction)
+            .input('id', sql.NVarChar(64), srvId)
+            .input('facilityId', sql.NVarChar(64), id)
+            .input('name', sql.NVarChar(256), String(srv.name).slice(0, 256))
+            .input('category', sql.NVarChar(100), String(srv.category || 'Khám bệnh').slice(0, 100))
+            .input('price', sql.Decimal(18, 2), Number(srv.price ?? 0))
+            .input('durationMinutes', sql.Int, Number(srv.durationMinutes ?? 30))
+            .input('bhyt', sql.Bit, srv.bhyt ? 1 : 0)
+            .input('description', sql.NVarChar(sql.MAX), srv.description ? String(srv.description) : null)
+            .query(`
+              INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+              VALUES (@id, @facilityId, @name, @category, @price, @durationMinutes, @bhyt, @description);
+            `);
+        }
+      }
+
+      await transaction.commit();
+      return await this.getFacilityBySlug(id);
+    } catch (err) {
+      await transaction.rollback();
+      throw err;
+    }
+  },
+
+  async deleteFacility(id: string) {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+
+    const cleanId = String(id || '').trim().slice(0, 64);
+    await pool.request()
+      .input('id', sql.NVarChar(64), cleanId)
+      .query(`DELETE FROM [dbo].[Facilities] WHERE [Id] = @id;`);
+    return { deleted: true, id: cleanId };
   },
 
   // SPECIALTIES
@@ -776,9 +1033,90 @@ export const SqlRepository = {
     const pool = await getSqlPool();
     if (!pool) return null;
 
-    const query = `SELECT * FROM [dbo].[Specialties] ORDER BY [DisplayOrder] ASC;`;
+    const query = `SELECT * FROM [dbo].[Specialties] ORDER BY [DisplayOrder] ASC, [Name] ASC;`;
     const res = await pool.request().query(query);
-    return res.recordset;
+    return res.recordset.map((row: any) => ({
+      id: row.Id,
+      slug: row.Slug,
+      name: row.Name,
+      iconName: row.IconName || 'Stethoscope',
+      colorBg: row.ColorBg || '#EBF5FF',
+      description: row.Description || '',
+      order: Number(row.DisplayOrder ?? 0),
+      showHome: Boolean(row.ShowHome),
+      doctorCount: Number(row.DoctorCount ?? 0)
+    }));
+  },
+
+  async upsertSpecialty(data: any) {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+
+    const id = String(data.id || `spec-${Date.now()}`).trim().slice(0, 64);
+    const allSpecs = await this.getAllSpecialties();
+    const existing = allSpecs?.find((s: any) => s.id === id) || null;
+
+    const name = String(data.name ?? existing?.name ?? '').trim().slice(0, 256);
+    if (!name) throw new Error('Tên chuyên khoa không được để trống');
+
+    let slug = String(data.slug ?? existing?.slug ?? '')
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 128);
+    if (!slug) slug = `chuyen-khoa-${Date.now().toString(36)}`.slice(0, 128);
+
+    const slugCheck = await pool.request()
+      .input('slug', sql.NVarChar(128), slug)
+      .input('id', sql.NVarChar(64), id)
+      .query(`SELECT TOP 1 [Id] FROM [dbo].[Specialties] WHERE [Slug] = @slug AND [Id] <> @id;`);
+    if (slugCheck.recordset.length > 0) {
+      slug = `${slug.slice(0, 118)}-${Date.now().toString(36).slice(-4)}`;
+    }
+
+    await pool.request()
+      .input('id', sql.NVarChar(64), id)
+      .input('slug', sql.NVarChar(128), slug)
+      .input('name', sql.NVarChar(256), name)
+      .input('iconName', sql.NVarChar(64), String(data.iconName ?? existing?.iconName ?? 'Stethoscope').slice(0, 64))
+      .input('colorBg', sql.NVarChar(32), String(data.colorBg ?? existing?.colorBg ?? '#EBF5FF').slice(0, 32))
+      .input('description', sql.NVarChar(sql.MAX), String(data.description ?? existing?.description ?? ''))
+      .input('displayOrder', sql.Int, Number(data.order ?? existing?.order ?? 0))
+      .input('showHome', sql.Bit, (data.showHome ?? existing?.showHome ?? true) ? 1 : 0)
+      .input('doctorCount', sql.Int, Number(data.doctorCount ?? existing?.doctorCount ?? 0))
+      .query(`
+        MERGE [dbo].[Specialties] WITH (HOLDLOCK) AS target
+        USING (SELECT @id AS [Id]) AS source
+        ON target.[Id] = source.[Id]
+        WHEN MATCHED THEN
+          UPDATE SET
+            [Slug] = @slug,
+            [Name] = @name,
+            [IconName] = @iconName,
+            [ColorBg] = @colorBg,
+            [Description] = @description,
+            [DisplayOrder] = @displayOrder,
+            [ShowHome] = @showHome,
+            [DoctorCount] = @doctorCount
+        WHEN NOT MATCHED THEN
+          INSERT ([Id], [Slug], [Name], [IconName], [ColorBg], [Description], [DisplayOrder], [ShowHome], [DoctorCount])
+          VALUES (@id, @slug, @name, @iconName, @colorBg, @description, @displayOrder, @showHome, @doctorCount);
+      `);
+
+    const updatedList = await this.getAllSpecialties();
+    return updatedList?.find((s: any) => s.id === id) || null;
+  },
+
+  async deleteSpecialty(id: string) {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+
+    const cleanId = String(id || '').trim().slice(0, 64);
+    await pool.request()
+      .input('id', sql.NVarChar(64), cleanId)
+      .query(`DELETE FROM [dbo].[Specialties] WHERE [Id] = @id;`);
+    return { deleted: true, id: cleanId };
   },
 
   // APPOINTMENTS
@@ -1452,6 +1790,558 @@ export const SqlRepository = {
       `);
 
     return normalized;
+  },
+
+  // NEWS ARTICLES (CMS)
+  async getAllArticles() {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+
+    const query = `
+      SELECT
+        a.*,
+        (SELECT [TagName] FROM [dbo].[ArticleTags] WHERE [ArticleId] = a.[Id] FOR JSON PATH) AS TagsJson
+      FROM [dbo].[NewsArticles] a
+      ORDER BY a.[UpdatedAt] DESC, a.[CreatedAt] DESC;
+    `;
+    const res = await pool.request().query(query);
+    return res.recordset.map((row: any) => {
+      let references: string[] = [];
+      if (row.ReferencesList) {
+        try {
+          const parsed = JSON.parse(row.ReferencesList);
+          if (Array.isArray(parsed)) references = parsed.map(String);
+        } catch {
+          references = String(row.ReferencesList)
+            .split('\n')
+            .map((s) => s.trim())
+            .filter(Boolean);
+        }
+      }
+
+      const tags = row.TagsJson
+        ? JSON.parse(row.TagsJson).map((t: any) => t.TagName).filter(Boolean)
+        : [];
+
+      return {
+        id: row.Id,
+        slug: row.Slug,
+        title: row.Title,
+        summary: row.Summary || '',
+        content: row.Content || '',
+        category: row.Category || 'TIN_TUC',
+        coverImage: row.CoverImage || '',
+        authorName: row.AuthorName || 'Ban Biên Tập MediBook',
+        medicalReviewer: {
+          name: row.ReviewerName || 'BS. CKII Trần Quốc Huy',
+          title: row.ReviewerTitle || 'Cố vấn chuyên môn y khoa',
+          avatar: row.ReviewerAvatar || ''
+        },
+        updatedAt: row.UpdatedAt
+          ? new Date(row.UpdatedAt).toISOString()
+          : (row.CreatedAt ? new Date(row.CreatedAt).toISOString() : new Date().toISOString()),
+        tags,
+        views: Number(row.Views ?? 0),
+        status: row.Status || 'PUBLISHED',
+        references
+      };
+    });
+  },
+
+  async upsertArticle(data: any) {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+
+    const id = String(data.id || `art-${Date.now()}`).trim().slice(0, 64);
+    const all = await this.getAllArticles();
+    const existing = all?.find((a: any) => a.id === id) || null;
+
+    const title = String(data.title ?? existing?.title ?? '').trim().slice(0, 500);
+    if (!title) throw new Error('Tiêu đề bài viết không được để trống');
+
+    let slug = String(data.slug ?? existing?.slug ?? '')
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 128);
+    if (!slug) slug = `tin-tuc-${Date.now().toString(36)}`.slice(0, 128);
+
+    const validCategories = ['THUOC', 'DUOC_LIEU', 'BENH', 'CO_THE', 'TIN_TUC'];
+    const rawCat = String(data.category ?? existing?.category ?? 'TIN_TUC').toUpperCase();
+    const category = validCategories.includes(rawCat) ? rawCat : 'TIN_TUC';
+
+    const validStatuses = ['DRAFT', 'PENDING', 'PUBLISHED', 'SCHEDULED'];
+    const rawStatus = String(data.status ?? existing?.status ?? 'PUBLISHED').toUpperCase();
+    const status = validStatuses.includes(rawStatus) ? rawStatus : 'PUBLISHED';
+
+    const reviewer = data.medicalReviewer ?? existing?.medicalReviewer ?? {};
+    const referencesArr = Array.isArray(data.references)
+      ? data.references
+      : (existing?.references ?? []);
+
+    const transaction = new sql.Transaction(pool);
+    await transaction.begin();
+
+    try {
+      const slugCheck = await new sql.Request(transaction)
+        .input('slug', sql.NVarChar(128), slug)
+        .input('id', sql.NVarChar(64), id)
+        .query(`SELECT TOP 1 [Id] FROM [dbo].[NewsArticles] WHERE [Slug] = @slug AND [Id] <> @id;`);
+      if (slugCheck.recordset.length > 0) {
+        slug = `${slug.slice(0, 118)}-${Date.now().toString(36).slice(-4)}`;
+      }
+
+      await new sql.Request(transaction)
+        .input('id', sql.NVarChar(64), id)
+        .input('slug', sql.NVarChar(128), slug)
+        .input('title', sql.NVarChar(500), title)
+        .input('summary', sql.NVarChar(sql.MAX), String(data.summary ?? existing?.summary ?? ''))
+        .input('content', sql.NVarChar(sql.MAX), String(data.content ?? existing?.content ?? ''))
+        .input('category', sql.NVarChar(50), category)
+        .input('coverImage', sql.NVarChar(sql.MAX), String(data.coverImage ?? existing?.coverImage ?? ''))
+        .input('authorName', sql.NVarChar(256), String(data.authorName ?? existing?.authorName ?? 'Ban Biên Tập MediBook').slice(0, 256))
+        .input('reviewerName', sql.NVarChar(256), reviewer?.name ? String(reviewer.name).slice(0, 256) : null)
+        .input('reviewerTitle', sql.NVarChar(128), reviewer?.title ? String(reviewer.title).slice(0, 128) : null)
+        .input('reviewerAvatar', sql.NVarChar(sql.MAX), reviewer?.avatar ? String(reviewer.avatar) : null)
+        .input('views', sql.Int, Number(data.views ?? existing?.views ?? 0))
+        .input('status', sql.NVarChar(32), status)
+        .input('referencesList', sql.NVarChar(sql.MAX), JSON.stringify(referencesArr))
+        .query(`
+          MERGE [dbo].[NewsArticles] WITH (HOLDLOCK) AS target
+          USING (SELECT @id AS [Id]) AS source
+          ON target.[Id] = source.[Id]
+          WHEN MATCHED THEN
+            UPDATE SET
+              [Slug] = @slug,
+              [Title] = @title,
+              [Summary] = @summary,
+              [Content] = @content,
+              [Category] = @category,
+              [CoverImage] = @coverImage,
+              [AuthorName] = @authorName,
+              [ReviewerName] = @reviewerName,
+              [ReviewerTitle] = @reviewerTitle,
+              [ReviewerAvatar] = @reviewerAvatar,
+              [Views] = @views,
+              [Status] = @status,
+              [ReferencesList] = @referencesList,
+              [UpdatedAt] = SYSUTCDATETIME()
+          WHEN NOT MATCHED THEN
+            INSERT (
+              [Id], [Slug], [Title], [Summary], [Content], [Category], [CoverImage],
+              [AuthorName], [ReviewerName], [ReviewerTitle], [ReviewerAvatar],
+              [Views], [Status], [ReferencesList]
+            )
+            VALUES (
+              @id, @slug, @title, @summary, @content, @category, @coverImage,
+              @authorName, @reviewerName, @reviewerTitle, @reviewerAvatar,
+              @views, @status, @referencesList
+            );
+        `);
+
+      if (Array.isArray(data.tags)) {
+        await new sql.Request(transaction)
+          .input('articleId', sql.NVarChar(64), id)
+          .query(`DELETE FROM [dbo].[ArticleTags] WHERE [ArticleId] = @articleId;`);
+        const uniqueTags = Array.from(
+          new Set<string>(data.tags.map((t: any) => String(t || '').trim()).filter(Boolean))
+        );
+        for (const tag of uniqueTags) {
+          await new sql.Request(transaction)
+            .input('articleId', sql.NVarChar(64), id)
+            .input('tagName', sql.NVarChar(100), tag.slice(0, 100))
+            .query(`INSERT INTO [dbo].[ArticleTags] ([ArticleId], [TagName]) VALUES (@articleId, @tagName);`);
+        }
+      }
+
+      await transaction.commit();
+      const refreshed = await this.getAllArticles();
+      return refreshed?.find((a: any) => a.id === id) || null;
+    } catch (err) {
+      await transaction.rollback();
+      throw err;
+    }
+  },
+
+  async deleteArticle(id: string) {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+
+    const cleanId = String(id || '').trim().slice(0, 64);
+    await pool.request()
+      .input('id', sql.NVarChar(64), cleanId)
+      .query(`DELETE FROM [dbo].[NewsArticles] WHERE [Id] = @id;`);
+    return { deleted: true, id: cleanId };
+  },
+
+  // REVIEWS
+  async getReviews(filters?: { targetType?: string; targetId?: string; approvedOnly?: boolean }) {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+
+    let whereClause = '1=1';
+    const req = pool.request();
+    if (filters?.targetType) {
+      whereClause += ' AND [TargetType] = @targetType';
+      req.input('targetType', sql.NVarChar(32), String(filters.targetType).toUpperCase());
+    }
+    if (filters?.targetId) {
+      whereClause += ' AND [TargetId] = @targetId';
+      req.input('targetId', sql.NVarChar(64), String(filters.targetId).slice(0, 64));
+    }
+    if (filters?.approvedOnly) {
+      whereClause += ' AND [IsApproved] = 1';
+    }
+
+    const res = await req.query(`
+      SELECT * FROM [dbo].[Reviews]
+      WHERE ${whereClause}
+      ORDER BY [CreatedAt] DESC;
+    `);
+    return res.recordset.map((row: any) => ({
+      id: row.Id,
+      targetType: row.TargetType || 'DOCTOR',
+      targetId: row.TargetId,
+      authorName: row.AuthorName || 'Người bệnh ẩn danh',
+      rating: Number(row.Rating ?? 5),
+      comment: row.Comment || '',
+      createdAt: row.CreatedAt ? new Date(row.CreatedAt).toISOString() : new Date().toISOString(),
+      isApproved: Boolean(row.IsApproved),
+      reply: row.Reply || undefined
+    }));
+  },
+
+  async createReview(data: any) {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+
+    const id = String(data.id || `rev-${Date.now()}`).slice(0, 64);
+    const targetType = String(data.targetType || 'DOCTOR').toUpperCase() === 'FACILITY' ? 'FACILITY' : 'DOCTOR';
+    const targetId = String(data.targetId || '').trim().slice(0, 64);
+    if (!targetId) throw new Error('Thiếu mã đối tượng đánh giá');
+
+    const rating = Math.min(5, Math.max(1, Math.round(Number(data.rating ?? 5))));
+    const authorName = String(data.authorName || 'Người bệnh').trim().slice(0, 256);
+    const comment = String(data.comment || '').trim();
+    const isApproved = data.isApproved === true ? 1 : 0;
+
+    let validUserId: string | null = null;
+    if (data.userId) {
+      const uCheck = await pool.request()
+        .input('uid', sql.NVarChar(64), String(data.userId).slice(0, 64))
+        .query(`SELECT TOP 1 [Id] FROM [dbo].[Users] WHERE [Id] = @uid;`);
+      if (uCheck.recordset.length > 0) validUserId = uCheck.recordset[0].Id;
+    }
+
+    await pool.request()
+      .input('id', sql.NVarChar(64), id)
+      .input('targetType', sql.NVarChar(32), targetType)
+      .input('targetId', sql.NVarChar(64), targetId)
+      .input('userId', sql.NVarChar(64), validUserId)
+      .input('authorName', sql.NVarChar(256), authorName)
+      .input('rating', sql.Int, rating)
+      .input('comment', sql.NVarChar(sql.MAX), comment)
+      .input('isApproved', sql.Bit, isApproved)
+      .query(`
+        INSERT INTO [dbo].[Reviews] ([Id], [TargetType], [TargetId], [UserId], [AuthorName], [Rating], [Comment], [IsApproved])
+        VALUES (@id, @targetType, @targetId, @userId, @authorName, @rating, @comment, @isApproved);
+      `);
+
+    return {
+      id,
+      targetType,
+      targetId,
+      authorName,
+      rating,
+      comment,
+      createdAt: new Date().toISOString(),
+      isApproved: Boolean(isApproved),
+      reply: undefined
+    };
+  },
+
+  async updateReview(id: string, updates: { isApproved?: boolean; reply?: string }) {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+
+    const cleanId = String(id || '').trim().slice(0, 64);
+    const existingRes = await pool.request()
+      .input('id', sql.NVarChar(64), cleanId)
+      .query(`SELECT TOP 1 * FROM [dbo].[Reviews] WHERE [Id] = @id;`);
+    if (existingRes.recordset.length === 0) {
+      throw new Error('Không tìm thấy đánh giá');
+    }
+    const existing = existingRes.recordset[0];
+    const nextApproved = updates.isApproved !== undefined ? (updates.isApproved ? 1 : 0) : (existing.IsApproved ? 1 : 0);
+    const nextReply = updates.reply !== undefined ? updates.reply : existing.Reply;
+
+    await pool.request()
+      .input('id', sql.NVarChar(64), cleanId)
+      .input('isApproved', sql.Bit, nextApproved)
+      .input('reply', sql.NVarChar(sql.MAX), nextReply ?? null)
+      .query(`
+        UPDATE [dbo].[Reviews]
+        SET [IsApproved] = @isApproved, [Reply] = @reply
+        WHERE [Id] = @id;
+      `);
+
+    // Recalculate rating stats when approval status changes
+    if (updates.isApproved !== undefined) {
+      const targetType = existing.TargetType;
+      const targetId = existing.TargetId;
+      const statsRes = await pool.request()
+        .input('targetType', sql.NVarChar(32), targetType)
+        .input('targetId', sql.NVarChar(64), targetId)
+        .query(`
+          SELECT COUNT(*) AS Cnt, AVG(CAST([Rating] AS DECIMAL(5, 2))) AS AvgRating
+          FROM [dbo].[Reviews]
+          WHERE [TargetType] = @targetType AND [TargetId] = @targetId AND [IsApproved] = 1;
+        `);
+      const cnt = Number(statsRes.recordset[0]?.Cnt ?? 0);
+      const avg = cnt > 0 ? Number(Number(statsRes.recordset[0]?.AvgRating ?? 5).toFixed(2)) : 5.0;
+
+      if (targetType === 'DOCTOR') {
+        await pool.request()
+          .input('targetId', sql.NVarChar(64), targetId)
+          .input('rating', sql.Decimal(3, 2), avg)
+          .input('cnt', sql.Int, cnt)
+          .query(`UPDATE [dbo].[Doctors] SET [Rating] = @rating, [ReviewCount] = @cnt WHERE [Id] = @targetId;`);
+      } else if (targetType === 'FACILITY') {
+        await pool.request()
+          .input('targetId', sql.NVarChar(64), targetId)
+          .input('rating', sql.Decimal(3, 2), avg)
+          .input('cnt', sql.Int, cnt)
+          .query(`UPDATE [dbo].[Facilities] SET [Rating] = @rating, [ReviewCount] = @cnt WHERE [Id] = @targetId;`);
+      }
+    }
+
+    return {
+      id: existing.Id,
+      targetType: existing.TargetType || 'DOCTOR',
+      targetId: existing.TargetId,
+      authorName: existing.AuthorName || 'Người bệnh',
+      rating: Number(existing.Rating ?? 5),
+      comment: existing.Comment || '',
+      createdAt: existing.CreatedAt ? new Date(existing.CreatedAt).toISOString() : new Date().toISOString(),
+      isApproved: Boolean(nextApproved),
+      reply: nextReply || undefined
+    };
+  },
+
+  // HOME SECTIONS CONFIG (Stored in [dbo].[SystemSettings])
+  async getHomeSections() {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+
+    const res = await pool.request()
+      .input('key', sql.NVarChar(100), 'home_sections_config')
+      .query(`SELECT TOP 1 [SettingValue] FROM [dbo].[SystemSettings] WHERE [SettingKey] = @key;`);
+
+    if (res.recordset.length === 0) {
+      return { found: false, data: null };
+    }
+    try {
+      const parsed = JSON.parse(res.recordset[0].SettingValue);
+      return { found: Array.isArray(parsed), data: Array.isArray(parsed) ? parsed : null };
+    } catch {
+      return { found: false, data: null };
+    }
+  },
+
+  async saveHomeSections(sections: any[]) {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+    if (!Array.isArray(sections)) throw new Error('Danh sách cấu hình trang chủ không hợp lệ');
+
+    await pool.request()
+      .input('key', sql.NVarChar(100), 'home_sections_config')
+      .input('val', sql.NVarChar(sql.MAX), JSON.stringify(sections))
+      .input('desc', sql.NVarChar(256), 'Cấu hình bố cục các mục trên Trang chủ MediBook')
+      .query(`
+        MERGE [dbo].[SystemSettings] WITH (HOLDLOCK) AS target
+        USING (SELECT @key AS [SettingKey]) AS source
+        ON target.[SettingKey] = source.[SettingKey]
+        WHEN MATCHED THEN
+          UPDATE SET [SettingValue] = @val, [Description] = @desc, [UpdatedAt] = SYSUTCDATETIME()
+        WHEN NOT MATCHED THEN
+          INSERT ([SettingKey], [SettingValue], [Description], [UpdatedAt])
+          VALUES (@key, @val, @desc, SYSUTCDATETIME());
+      `);
+    return sections;
+  },
+
+  // GLOBAL SYSTEM SETTINGS (Stored in [dbo].[SystemSettings])
+  async getSystemSettings() {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+
+    const settingKeys = [
+      'companyName',
+      'hotline',
+      'workingHours',
+      'email',
+      'address',
+      'businessLicense',
+      'editorInCharge',
+      'cancellationHoursLimit',
+      'convenienceFee',
+      'reservationTimeoutMinutes',
+      'enabledPaymentMethods',
+      'isMaintenanceMode'
+    ];
+    const res = await pool.request().query(`
+      SELECT [SettingKey], [SettingValue]
+      FROM [dbo].[SystemSettings]
+      WHERE [SettingKey] IN (${settingKeys.map((k) => `N'${k}'`).join(', ')});
+    `);
+
+    if (res.recordset.length === 0) {
+      return { found: false, data: null };
+    }
+
+    const map = new Map<string, string>();
+    for (const row of res.recordset) {
+      map.set(row.SettingKey, row.SettingValue);
+    }
+
+    let enabledPaymentMethods: any = {
+      MOMO: false,
+      ZALOPAY: false,
+      VNPAY: false,
+      ATM_CARD: false,
+      AT_FACILITY: true
+    };
+    if (map.has('enabledPaymentMethods')) {
+      try {
+        enabledPaymentMethods = JSON.parse(map.get('enabledPaymentMethods')!);
+      } catch {}
+    }
+
+    return {
+      found: true,
+      data: {
+        companyName: map.get('companyName') ?? 'CÔNG TY CỔ PHẦN Y TẾ THÔNG MINH MEDIBOOK VIỆT NAM',
+        hotline: map.get('hotline') ?? '1900 2805',
+        workingHours: map.get('workingHours') ?? '07:00 - 21:00 (Thứ 2 - Chủ Nhật)',
+        email: map.get('email') ?? 'hotro@medibook.vn',
+        address: map.get('address') ?? 'TP. Hồ Chí Minh',
+        businessLicense: map.get('businessLicense') ?? '',
+        editorInCharge: map.get('editorInCharge') ?? '',
+        cancellationHoursLimit: Number(map.get('cancellationHoursLimit') ?? 4),
+        convenienceFee: Number(map.get('convenienceFee') ?? 20000),
+        reservationTimeoutMinutes: Number(map.get('reservationTimeoutMinutes') ?? 10),
+        enabledPaymentMethods,
+        isMaintenanceMode: map.get('isMaintenanceMode') === 'true'
+      }
+    };
+  },
+
+  async saveSystemSettings(settings: Record<string, any>) {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+
+    const allowedKeys = [
+      'companyName',
+      'hotline',
+      'workingHours',
+      'email',
+      'address',
+      'businessLicense',
+      'editorInCharge',
+      'cancellationHoursLimit',
+      'convenienceFee',
+      'reservationTimeoutMinutes',
+      'enabledPaymentMethods',
+      'isMaintenanceMode'
+    ];
+
+    const transaction = new sql.Transaction(pool);
+    await transaction.begin();
+
+    try {
+      for (const key of allowedKeys) {
+        if (settings[key] === undefined) continue;
+        const val = typeof settings[key] === 'object'
+          ? JSON.stringify(settings[key])
+          : String(settings[key]);
+
+        await new sql.Request(transaction)
+          .input('key', sql.NVarChar(100), key)
+          .input('val', sql.NVarChar(sql.MAX), val)
+          .query(`
+            MERGE [dbo].[SystemSettings] WITH (HOLDLOCK) AS target
+            USING (SELECT @key AS [SettingKey]) AS source
+            ON target.[SettingKey] = source.[SettingKey]
+            WHEN MATCHED THEN
+              UPDATE SET [SettingValue] = @val, [UpdatedAt] = SYSUTCDATETIME()
+            WHEN NOT MATCHED THEN
+              INSERT ([SettingKey], [SettingValue], [Description], [UpdatedAt])
+              VALUES (@key, @val, N'MediBook system configuration', SYSUTCDATETIME());
+          `);
+      }
+      await transaction.commit();
+      const refreshed = await this.getSystemSettings();
+      return refreshed?.data || settings;
+    } catch (err) {
+      await transaction.rollback();
+      throw err;
+    }
+  },
+
+  // AUDIT LOGS
+  async getAuditLogs() {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+
+    const res = await pool.request().query(`
+      SELECT TOP 100 [Id], [Timestamp], [UserEmail], [UserRole], [Action], [Module], [Details]
+      FROM [dbo].[AuditLogs]
+      ORDER BY [Timestamp] DESC;
+    `);
+    return res.recordset.map((row: any) => ({
+      id: row.Id,
+      timestamp: row.Timestamp ? new Date(row.Timestamp).toISOString() : new Date().toISOString(),
+      userEmail: row.UserEmail || 'Hệ thống',
+      userRole: row.UserRole || 'SUPER_ADMIN',
+      action: row.Action || '',
+      module: row.Module || 'SYSTEM',
+      details: row.Details || ''
+    }));
+  },
+
+  async createAuditLog(data: { userEmail?: string; userRole?: string; action: string; module: string; details?: string }) {
+    const pool = await getSqlPool();
+    if (!pool) return null;
+
+    const id = `log-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`.slice(0, 64);
+    const userEmail = String(data.userEmail || 'admin@medibook.vn').slice(0, 256);
+    const userRole = String(data.userRole || 'SUPER_ADMIN').slice(0, 32);
+    const action = String(data.action || 'ACTION').slice(0, 100);
+    const moduleName = String(data.module || 'SYSTEM').slice(0, 100);
+    const details = String(data.details || '');
+
+    await pool.request()
+      .input('id', sql.NVarChar(64), id)
+      .input('userEmail', sql.NVarChar(256), userEmail)
+      .input('userRole', sql.NVarChar(32), userRole)
+      .input('action', sql.NVarChar(100), action)
+      .input('module', sql.NVarChar(100), moduleName)
+      .input('details', sql.NVarChar(sql.MAX), details)
+      .query(`
+        INSERT INTO [dbo].[AuditLogs] ([Id], [UserEmail], [UserRole], [Action], [Module], [Details])
+        VALUES (@id, @userEmail, @userRole, @action, @module, @details);
+      `);
+
+    return {
+      id,
+      timestamp: new Date().toISOString(),
+      userEmail,
+      userRole,
+      action,
+      module: moduleName,
+      details
+    };
   },
 
   // STATS
