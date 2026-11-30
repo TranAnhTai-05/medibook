@@ -35,6 +35,7 @@ export default function AdminAppointmentsPage() {
   const [selectedApt, setSelectedApt] = useState<Appointment | null>(null);
   const [statusModalApt, setStatusModalApt] = useState<Appointment | null>(null);
   const [newStatus, setNewStatus] = useState<AppointmentStatus>('CONFIRMED');
+  const [newPaymentStatus, setNewPaymentStatus] = useState<Appointment['paymentStatus']>('UNPAID');
 
   const loadData = useCallback(async (showSpinner = true) => {
     if (showSpinner) setLoading(true);
@@ -128,8 +129,20 @@ export default function AdminAppointmentsPage() {
 
   const handleUpdateStatus = async () => {
     if (!statusModalApt) return;
-    await appointmentService.updateStatus(statusModalApt.id, newStatus);
-    setAppointments(prev => prev.map(a => a.id === statusModalApt.id ? { ...a, status: newStatus } : a));
+    const updated = await appointmentService.updateStatus(
+      statusModalApt.id,
+      newStatus,
+      undefined,
+      undefined,
+      newPaymentStatus
+    );
+    setAppointments(prev =>
+      prev.map(a =>
+        a.id === statusModalApt.id
+          ? { ...a, status: updated?.status || newStatus, paymentStatus: updated?.paymentStatus || newPaymentStatus }
+          : a
+      )
+    );
     setStatusModalApt(null);
     showToast('success', `Đã cập nhật trạng thái lịch khám #${statusModalApt.bookingCode}`);
   };
@@ -298,7 +311,7 @@ export default function AdminAppointmentsPage() {
                       <td className="px-4 py-3.5">
                         <span className="font-bold text-gray-900 block">{(apt.totalAmount || apt.consultationFee || 0).toLocaleString('vi-VN')} đ</span>
                         <span className={`text-[10px] font-semibold ${apt.paymentStatus === 'PAID' ? 'text-emerald-600' : 'text-amber-600'}`}>
-                          {apt.paymentStatus === 'PAID' ? 'Đã thanh toán' : 'Chưa thanh toán'}
+                          {apt.paymentStatus === 'PAID' ? 'Đã thanh toán tại quầy' : 'Chưa thanh toán'}
                         </span>
                       </td>
                       <td className="px-4 py-3.5">
@@ -311,6 +324,7 @@ export default function AdminAppointmentsPage() {
                         >
                           {apt.status === 'COMPLETED' ? 'Đã khám' :
                            apt.status === 'CONFIRMED' ? 'Đã duyệt' :
+                           apt.status === 'CHECKED_IN' ? 'Đã check-in' :
                            apt.status === 'CANCELLED' ? 'Đã hủy' : 'Chờ khám'}
                         </Badge>
                       </td>
@@ -320,6 +334,7 @@ export default function AdminAppointmentsPage() {
                           onClick={() => {
                             setStatusModalApt(apt);
                             setNewStatus(apt.status);
+                            setNewPaymentStatus(apt.paymentStatus || 'UNPAID');
                           }}
                           title="Đổi trạng thái"
                           className="p-1.5 rounded-lg text-gray-400 hover:text-primary hover:bg-gray-100 transition-colors cursor-pointer"
@@ -395,7 +410,7 @@ export default function AdminAppointmentsPage() {
             <h3 className="text-base font-bold text-gray-900 mb-2">Đổi trạng thái #{statusModalApt.bookingCode}</h3>
             <p className="text-xs text-gray-500 mb-4">Người bệnh: {statusModalApt.patientProfile?.fullName}</p>
 
-            <div className="space-y-2 mb-6">
+            <div className="space-y-2 mb-4">
               {[
                 { val: 'CONFIRMED', label: 'Đã xác nhận' },
                 { val: 'COMPLETED', label: 'Đã khám xong' },
@@ -420,6 +435,32 @@ export default function AdminAppointmentsPage() {
                   {newStatus === opt.val && <Check className="w-4 h-4 text-primary" />}
                 </label>
               ))}
+            </div>
+
+            <div className="pt-3 mb-6 border-t border-gray-100">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2">
+                Trạng thái thanh toán
+              </p>
+              <label
+                className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer text-xs transition-colors ${
+                  newPaymentStatus === 'PAID'
+                    ? 'border-emerald-500 bg-emerald-50/70 font-bold text-emerald-700'
+                    : 'border-gray-200 text-gray-700 hover:bg-gray-50'
+                }`}
+              >
+                <div>
+                  <span className="block">Đã thanh toán tiền tại quầy</span>
+                  <span className="text-[11px] font-normal text-gray-500">
+                    Số tiền: {(statusModalApt.totalAmount || statusModalApt.consultationFee || 0).toLocaleString('vi-VN')} đ
+                  </span>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={newPaymentStatus === 'PAID'}
+                  onChange={(e) => setNewPaymentStatus(e.target.checked ? 'PAID' : 'UNPAID')}
+                  className="w-4 h-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                />
+              </label>
             </div>
 
             <div className="flex justify-end gap-2">

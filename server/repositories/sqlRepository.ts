@@ -1417,6 +1417,7 @@ export const SqlRepository = {
 
   async updateAppointment(id: string, updates: {
     status?: string;
+    paymentStatus?: string;
     cancelReason?: string;
     notes?: string;
     prescriptionSummary?: string;
@@ -1438,9 +1439,15 @@ export const SqlRepository = {
       ? updates.status.toUpperCase()
       : current.status;
 
+    const validPaymentStatuses = ['UNPAID', 'PAID', 'REFUNDED'];
+    const nextPaymentStatus = updates.paymentStatus && validPaymentStatuses.includes(updates.paymentStatus.toUpperCase())
+      ? updates.paymentStatus.toUpperCase()
+      : (current.paymentStatus || 'UNPAID');
+
     const req = pool.request()
       .input('id', sql.NVarChar(64), current.id)
       .input('status', sql.NVarChar(32), nextStatus)
+      .input('paymentStatus', sql.NVarChar(32), nextPaymentStatus)
       .input('cancelReason', sql.NVarChar(sql.MAX), nextStatus === 'CANCELLED' ? (updates.cancelReason || 'Người dùng hủy lịch') : (current.cancelReason || null))
       .input('cancelledAt', sql.DateTime2, nextStatus === 'CANCELLED' ? new Date() : null)
       .input('notes', sql.NVarChar(sql.MAX), updates.notes !== undefined ? updates.notes : (current.notes || null))
@@ -1452,6 +1459,7 @@ export const SqlRepository = {
       UPDATE [dbo].[Appointments]
       SET
         [Status] = @status,
+        [PaymentStatus] = @paymentStatus,
         [CancelReason] = @cancelReason,
         [CancelledAt] = COALESCE(@cancelledAt, [CancelledAt]),
         [Notes] = @notes,

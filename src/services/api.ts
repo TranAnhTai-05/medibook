@@ -1234,13 +1234,19 @@ export const AppointmentService = {
     id: string,
     status: AppointmentStatus,
     reason?: string,
-    notes?: string
+    notes?: string,
+    paymentStatus?: Appointment['paymentStatus']
   ): Promise<Appointment> {
     try {
       const response = await fetch(`/api/sql/appointments/${encodeURIComponent(id)}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status, cancelReason: reason, notes })
+        body: JSON.stringify({
+          status,
+          cancelReason: reason,
+          notes,
+          ...(paymentStatus ? { paymentStatus } : {})
+        })
       });
       const payload = await response.json().catch(() => ({})) as { success?: boolean; data?: Appointment };
       if (response.ok && payload?.success && payload.data) {
@@ -1261,6 +1267,7 @@ export const AppointmentService = {
     const updated: Appointment = {
       ...current,
       status,
+      ...(paymentStatus ? { paymentStatus } : {}),
       notes: notes || current.notes,
       ...(status === 'CANCELLED'
         ? { cancelReason: reason || 'Người dùng hủy lịch', cancelledAt: new Date().toISOString() }

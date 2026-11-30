@@ -66,8 +66,16 @@ export default function AdminDashboardPage() {
   }, [isFacilityAdmin, user?.facilityId]);
 
   const totalRevenue = appointments
-    .filter(a => a.paymentStatus === 'PAID')
+    .filter(a => a.paymentStatus === 'PAID' && a.status !== 'CANCELLED')
     .reduce((sum, a) => sum + (a.totalAmount || a.consultationFee || 0), 0);
+
+  const paidAppointmentsCount = appointments.filter(
+    a => a.paymentStatus === 'PAID' && a.status !== 'CANCELLED'
+  ).length;
+
+  const formattedRevenue = totalRevenue > 0
+    ? `${totalRevenue.toLocaleString('vi-VN')} đ`
+    : '0 đ';
 
   const recentApts = appointments.slice(0, 6);
 
@@ -116,10 +124,12 @@ export default function AdminDashboardPage() {
             </div>
           </div>
           <div className="mt-3">
-            <span className="text-2xl font-bold text-gray-900">{(totalRevenue / 1000000).toFixed(1)} tr</span>
+            <span className="text-2xl font-bold text-gray-900">{formattedRevenue}</span>
             <div className="flex items-center gap-1.5 text-xs text-emerald-600 mt-1">
               <TrendingUp className="w-3.5 h-3.5" />
-              <span>Qua cổng thanh toán trực tuyến</span>
+              <span>
+                Đã thanh toán tại quầy{paidAppointmentsCount > 0 ? ` (${paidAppointmentsCount} ca)` : ''}
+              </span>
             </div>
           </div>
         </div>
