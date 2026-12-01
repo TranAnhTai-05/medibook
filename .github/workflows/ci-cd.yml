@@ -27,15 +27,50 @@ jobs:
       - name: Build Docker image
         run: docker build --tag bookingcare:ci .
 
-  deploy-render:
+  deploy-ec2:
     needs: verify
-    if: github.ref == 'refs/heads/main' && vars.RENDER_DEPLOY_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && vars.EC2_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Render deploy
+      - uses: actions/checkout@v4
+      - name: Deploy to EC2 over SSH
         env:
-          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          EC2_KNOWN_HOSTS: ${{ secrets.EC2_KNOWN_HOSTS }}
+          EC2_SSH_PORT: ${{ secrets.EC2_SSH_PORT }}
         run: |
-          test -n "$RENDER_DEPLOY_HOOK_URL"
-          curl --fail --silent --show-error --request POST "$RENDER_DEPLOY_HOOK_URL" --output /dev/null
-          echo "Render deploy triggered."
+          set -euo pipefail
+          : "${EC2_HOST:?Add the EC2_HOST GitHub secret}"
+          : "${EC2_USER:?Add the EC2_USER GitHub secret}"
+          : "${EC2_SSH_KEY:?Add the EC2_SSH_KEY GitHub secret}"
+          : "${EC2_KNOWN_HOSTS:?Add the EC2_KNOWN_HOSTS GitHub secret}"
+          SSH_PORT="${EC2_SSH_PORT:-22}"
+
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$EC2_SSH_KEY" > "$HOME/.ssh/id_ed25519"
+          printf '%s\n' "$EC2_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/id_ed25519" "$HOME/.ssh/known_hosts"
+
+          ARCHIVE="/tmp/bookingcare-${GITHUB_SHA}.tar.gz"
+          tar \
+            --exclude='./.git' \
+            --exclude='./node_modules' \
+            --exclude='./dist' \
+            --exclude='./.env' \
+            --exclude='./.env.*' \
+            -czf "$ARCHIVE" .
+
+          scp -i "$HOME/.ssh/id_ed25519" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -P "$SSH_PORT" \
+            "$ARCHIVE" "$EC2_USER@$EC2_HOST:/tmp/bookingcare-${GITHUB_SHA}.tar.gz"
+
+          ssh -i "$HOME/.ssh/id_ed25519" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -p "$SSH_PORT" \
+            "$EC2_USER@$EC2_HOST" \
+            "mkdir -p ~/bookingcare && tar -xzf /tmp/bookingcare-${GITHUB_SHA}.tar.gz -C ~/bookingcare && rm /tmp/bookingcare-${GITHUB_SHA}.tar.gz && cd ~/bookingcare && docker compose up --build -d"
