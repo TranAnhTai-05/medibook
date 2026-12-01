@@ -1,0 +1,40 @@
+stages:
+  - verify
+  - deploy
+
+variables:
+  NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/.npm"
+
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - .npm/
+
+verify:
+  stage: verify
+  image: node:24-bookworm-slim
+  script:
+    - npm ci --prefer-offline
+    - npm run lint
+    - npm run build
+
+deploy_render:
+  stage: deploy
+  image: node:24-bookworm-slim
+  script:
+    - |
+      node -e '
+        fetch(process.env.RENDER_DEPLOY_HOOK_URL, { method: "POST" })
+          .then((response) => {
+            if (!response.ok) throw new Error("Render returned HTTP " + response.status);
+            console.log("Render deploy triggered.");
+          })
+          .catch((error) => {
+            console.error("Render deploy failed:", error.message);
+            process.exitCode = 1;
+          });
+      '
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $RENDER_DEPLOY_HOOK_URL'
+      when: on_success
+    - when: never
