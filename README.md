@@ -86,3 +86,5 @@ Tạo Blueprint mới trong Render và kết nối repository có file `render.y
 GitLab CI chạy `npm run lint` và `npm run build` khi có commit. Để tự động deploy Render sau khi pipeline thành công trên nhánh mặc định, tạo Render Deploy Hook và lưu URL đó trong GitLab CI/CD Variables với tên `RENDER_DEPLOY_HOOK_URL` (Masked; Protected nếu nhánh mặc định được bảo vệ).
 
 GitHub Actions workflow tại `.github/workflows/ci-cd.yml` chạy lint, production build và Docker build khi push/PR vào `main`. Để deploy lên EC2 hiện có, bật Actions variable `EC2_DEPLOY_ENABLED=true` và thêm các repository secrets `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY`, `EC2_KNOWN_HOSTS` (cùng `EC2_SSH_PORT` nếu không dùng cổng 22). Trên EC2 cần cài Docker Compose và tạo `~/bookingcare/.env` trước lần deploy đầu; workflow không gửi `.env` lên máy chủ.
+
+Trên EC2 Ubuntu, cài Docker và Compose bằng `sudo apt update && sudo apt install -y docker.io docker-compose-v2 && sudo systemctl enable --now docker`. Workflow gọi `sudo -n docker compose`, nên user SSH cần quyền sudo không yêu cầu mật khẩu.
