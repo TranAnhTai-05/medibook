@@ -67,3 +67,18 @@ sqlcmd -S "localhost" -E -C -f 65001 -i ".\sql\02_seed.sql"
 ```
 
 Thay `-E` bằng `-U`/`-P` nếu dùng SQL Server Authentication. Không chạy seed bằng `sqlcmd -i` mặc định vì codepage hệ thống có thể làm hỏng dấu tiếng Việt.
+
+## 5. Chạy bằng Docker
+
+Tạo file `.env` từ `.env.example` và điền cấu hình cần thiết, sau đó chạy:
+
+```powershell
+docker compose up --build -d
+```
+
+Mặc định ứng dụng mở tại `http://localhost:3001`. Đổi cổng host bằng biến `HOST_PORT`, ví dụ `$env:HOST_PORT=8080; docker compose up --build -d`.
+Dừng ứng dụng bằng `docker compose down`. Các biến `VITE_FIREBASE_*` được dùng khi build giao diện; các biến còn lại trong `.env` được truyền vào container khi chạy.
+
+## 6. Deploy lên Render
+
+Tạo Blueprint mới trong Render và kết nối repository có file `render.yaml`. Điền các biến được Render yêu cầu trong phần Environment; không commit `.env` hoặc đưa bí mật vào Docker build args. Render sẽ build từ `Dockerfile` và health-check tại `/api/medical-assistant/status`.
