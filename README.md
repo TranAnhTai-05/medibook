@@ -84,3 +84,5 @@ Dừng ứng dụng bằng `docker compose down`. Các biến `VITE_FIREBASE_*` 
 Tạo Blueprint mới trong Render và kết nối repository có file `render.yaml`. Điền các biến được Render yêu cầu trong phần Environment; không commit `.env` hoặc đưa bí mật vào Docker build args. Render sẽ build từ `Dockerfile` và health-check tại `/api/medical-assistant/status`.
 
 GitLab CI chạy `npm run lint` và `npm run build` khi có commit. Để tự động deploy Render sau khi pipeline thành công trên nhánh mặc định, tạo Render Deploy Hook và lưu URL đó trong GitLab CI/CD Variables với tên `RENDER_DEPLOY_HOOK_URL` (Masked; Protected nếu nhánh mặc định được bảo vệ).
+
+GitHub Actions workflow tại `.github/workflows/ci-cd.yml` chạy lint, production build và Docker build khi push/PR vào `main`. Để bật Render deploy trong GitHub, thêm repository secret `RENDER_DEPLOY_HOOK_URL` và Actions variable `RENDER_DEPLOY_ENABLED=true`.
