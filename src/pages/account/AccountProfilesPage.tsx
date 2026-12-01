@@ -17,15 +17,15 @@ export const AccountProfilesPage: React.FC = () => {
 
   const [formData, setFormData] = useState({
     fullName: '',
-    dob: '1990-01-01',
+    dob: '',
     gender: 'NAM' as 'NAM' | 'NU' | 'KHAC',
     phone: '',
     identityCard: '',
     healthInsuranceCode: '',
     relationship: 'BAN_THAN' as any,
     province: 'TP. Hồ Chí Minh',
-    district: 'Quận 3',
-    ward: 'Phường Võ Thị Sáu',
+    district: '',
+    ward: '',
     street: '',
     weight: 60,
     height: 165
@@ -39,6 +39,14 @@ export const AccountProfilesPage: React.FC = () => {
 
   useEffect(() => {
     loadProfiles();
+    const handleStorageUpdate = (e: Event) => {
+      const customEvt = e as CustomEvent;
+      if (customEvt.detail?.key === 'PATIENT_PROFILES') {
+        loadProfiles();
+      }
+    };
+    window.addEventListener('medibook:storage_updated', handleStorageUpdate);
+    return () => window.removeEventListener('medibook:storage_updated', handleStorageUpdate);
   }, [user]);
 
   const handleOpenModal = (profile?: PatientProfile) => {
@@ -52,26 +60,27 @@ export const AccountProfilesPage: React.FC = () => {
         identityCard: profile.identityCard || '',
         healthInsuranceCode: profile.healthInsuranceCode || '',
         relationship: profile.relationship,
-        province: profile.address.province,
-        district: profile.address.district,
-        ward: profile.address.ward,
-        street: profile.address.street,
+        province: profile.address.province || 'TP. Hồ Chí Minh',
+        district: profile.address.district || '',
+        ward: profile.address.ward || '',
+        street: profile.address.street || '',
         weight: profile.weight || 60,
         height: profile.height || 165
       });
     } else {
+      const hasSelfProfile = profiles.some((p) => p.relationship === 'BAN_THAN');
       setEditingProfile(null);
       setFormData({
-        fullName: '',
-        dob: '1995-01-01',
+        fullName: !hasSelfProfile ? (user?.name || '') : '',
+        dob: '',
         gender: 'NAM',
         phone: user?.phone || '',
         identityCard: '',
         healthInsuranceCode: '',
-        relationship: 'NGUOI_THAN',
+        relationship: hasSelfProfile ? 'NGUOI_THAN' : 'BAN_THAN',
         province: 'TP. Hồ Chí Minh',
-        district: 'Quận 1',
-        ward: 'Phường Bến Nghé',
+        district: '',
+        ward: '',
         street: '',
         weight: 60,
         height: 165
@@ -158,7 +167,25 @@ export const AccountProfilesPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {profiles.map((p) => (
+        {profiles.length === 0 ? (
+          <div className="sm:col-span-2 bg-white rounded-3xl p-8 border border-dashed border-slate-200 text-center space-y-3">
+            <User className="w-10 h-10 text-slate-300 mx-auto" />
+            <h3 className="text-sm font-bold text-slate-800">Bạn chưa cập nhật hồ sơ bệnh nhân nào</h3>
+            <p className="text-xs text-slate-500 max-w-md mx-auto">
+              Hãy thêm hồ sơ của bản thân hoặc người thân với thông tin chính xác để đặt lịch khám nhanh chóng.
+            </p>
+            <div>
+              <Button size="sm" variant="primary" leftIcon={<Plus className="w-4 h-4" />} onClick={() => handleOpenModal()}>
+                Cập nhật hồ sơ ngay
+              </Button>
+            </div>
+          </div>
+        ) : profiles.map((p) => {
+          const fullAddr = [p.address?.street, p.address?.ward, p.address?.district, p.address?.province]
+            .map((part) => (part || '').trim())
+            .filter(Boolean)
+            .join(', ');
+          return (
           <div
             key={p.id}
             className="bg-white rounded-3xl p-5 border border-slate-100 shadow-xs flex flex-col justify-between space-y-4"
@@ -174,7 +201,7 @@ export const AccountProfilesPage: React.FC = () => {
               </div>
 
               <div className="space-y-1 text-slate-500">
-                <p>Ngày sinh: <strong className="text-slate-700">{p.dob}</strong> · {p.gender === 'NAM' ? 'Nam' : 'Nữ'}</p>
+                <p>Ngày sinh: <strong className="text-slate-700">{p.dob || 'Chưa cập nhật'}</strong> · {p.gender === 'NAM' ? 'Nam' : p.gender === 'NU' ? 'Nữ' : 'Khác'}</p>
                 <p className="flex items-center gap-1.5">
                   <Phone className="w-3.5 h-3.5 text-slate-400" />
                   <span>{p.phone}</span>
@@ -183,10 +210,12 @@ export const AccountProfilesPage: React.FC = () => {
                 {p.healthInsuranceCode && (
                   <p className="text-emerald-700 font-semibold">Mã BHYT: {p.healthInsuranceCode}</p>
                 )}
-                <p className="flex items-start gap-1.5 text-slate-400">
-                  <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
-                  <span>{p.address.street}, {p.address.ward}, {p.address.district}, {p.address.province}</span>
-                </p>
+                {fullAddr && (
+                  <p className="flex items-start gap-1.5 text-slate-400">
+                    <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+                    <span>{fullAddr}</span>
+                  </p>
+                )}
               </div>
             </div>
 
@@ -207,7 +236,8 @@ export const AccountProfilesPage: React.FC = () => {
               )}
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Edit/Create Modal */}
@@ -305,6 +335,34 @@ export const AccountProfilesPage: React.FC = () => {
             </div>
           </div>
 
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block font-bold text-slate-700 mb-1">Tỉnh / Thành phố</label>
+              <select
+                value={formData.province}
+                onChange={(e) => setFormData({ ...formData, province: e.target.value })}
+                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl"
+              >
+                <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                <option value="Hà Nội">Hà Nội</option>
+                <option value="Đà Nẵng">Đà Nẵng</option>
+                <option value="Bình Dương">Bình Dương</option>
+                <option value="Đắk Lắk">Đắk Lắk</option>
+                <option value="Tỉnh thành khác">Tỉnh thành khác</option>
+              </select>
+            </div>
+            <div>
+              <label className="block font-bold text-slate-700 mb-1">Quận / Huyện</label>
+              <input
+                type="text"
+                value={formData.district}
+                onChange={(e) => setFormData({ ...formData, district: e.target.value })}
+                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl"
+                placeholder="Quận / Huyện"
+              />
+            </div>
+          </div>
+
           <div>
             <label className="block font-bold text-slate-700 mb-1">Địa chỉ thường trú</label>
             <input
@@ -312,7 +370,7 @@ export const AccountProfilesPage: React.FC = () => {
               value={formData.street}
               onChange={(e) => setFormData({ ...formData, street: e.target.value })}
               className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl"
-              placeholder="Số nhà, tên đường..."
+              placeholder="Số nhà, tên đường, phường/xã..."
             />
           </div>
 

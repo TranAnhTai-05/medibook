@@ -9,7 +9,7 @@ import { INITIAL_REVIEWS } from '../data/reviews';
 import { INITIAL_VACCINES } from '../data/vaccines';
 import { INITIAL_HOME_SECTIONS, INITIAL_SYSTEM_SETTINGS, INITIAL_FAQS, INITIAL_AUDIT_LOGS } from '../data/system';
 
-export const DATA_VERSION = 'medibook_v6_1000_patients';
+export const DATA_VERSION = 'medibook_v7_113_hospitals';
 
 export const STORAGE_KEYS = {
   VERSION: 'medibook_data_version',
@@ -149,12 +149,14 @@ export function getItem<T>(key: keyof typeof STORAGE_KEYS, defaultValue: T): T {
   }
 }
 
-export function setItem<T>(key: keyof typeof STORAGE_KEYS, value: T): void {
+export function setItem<T>(key: keyof typeof STORAGE_KEYS, value: T, notify = true): void {
   if (typeof window === 'undefined') return;
 
   try {
     localStorage.setItem(STORAGE_KEYS[key], JSON.stringify(value));
-    window.dispatchEvent(new CustomEvent('medibook:storage_updated', { detail: { key, value } }));
+    if (notify) {
+      window.dispatchEvent(new CustomEvent('medibook:storage_updated', { detail: { key, value } }));
+    }
   } catch (e: any) {
     console.error('Storage error', e);
     if (e.name === 'QuotaExceededError' || e.code === 22) {

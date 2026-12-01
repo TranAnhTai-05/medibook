@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, MessageSquare, Video } from 'lucide-react';
+import { ArrowRight, MessageSquare } from 'lucide-react';
 import { Doctor } from '../../types';
 import { ImageWithFallback } from '../ui/ImageWithFallback';
 import { DoctorAvatar } from '../ui/DoctorAvatar';
@@ -27,7 +27,7 @@ export const OnlineConsultSection: React.FC<OnlineConsultSectionProps> = ({ doct
               Tư vấn trực tuyến với Bác sĩ
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Kết nối bác sĩ chuyên khoa qua Chat hoặc Video call không khoảng cách
+              Kết nối và nhắn tin trực tiếp với bác sĩ chuyên khoa không khoảng cách
             </p>
           </div>
 
@@ -76,29 +76,20 @@ export const OnlineConsultSection: React.FC<OnlineConsultSectionProps> = ({ doct
 
                 <div className="pt-2 border-t border-slate-100 flex justify-between text-xs text-slate-600 mb-4">
                   <span>Phí tư vấn:</span>
-                  <span className="font-bold text-[#1A73E8]">
-                    {(doc.onlinePrice || 200000).toLocaleString('vi-VN')} đ/phiên
+                  <span className="font-bold text-emerald-600">
+                    Miễn phí
                   </span>
                 </div>
               </div>
 
-              {/* Action buttons: Chat ngay & Gọi video */}
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  onClick={() => navigate(`/tu-van-truc-tuyen?doc=${doc.id}&type=CHAT`)}
-                  className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-blue-50 text-[#1A73E8] hover:bg-blue-100 text-xs font-semibold transition-colors cursor-pointer"
-                >
-                  <MessageSquare className="w-3.5 h-3.5" />
-                  <span>Chat ngay</span>
-                </button>
-                <button
-                  onClick={() => navigate(`/tu-van-truc-tuyen?doc=${doc.id}&type=VIDEO`)}
-                  className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#1A73E8] text-white hover:bg-[#1557B0] text-xs font-semibold transition-colors cursor-pointer"
-                >
-                  <Video className="w-3.5 h-3.5" />
-                  <span>Gọi video</span>
-                </button>
-              </div>
+              {/* Action button: Chat ngay */}
+              <button
+                onClick={() => navigate(`/tu-van-truc-tuyen?doc=${doc.id}`)}
+                className="w-full flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#1A73E8] text-white hover:bg-[#1557B0] text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <MessageSquare className="w-3.5 h-3.5" />
+                <span>Chat ngay</span>
+              </button>
             </div>
           ))}
         </div>

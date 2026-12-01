@@ -109,6 +109,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       const email = fbUser.email?.toLowerCase() || '';
+      localStorage.removeItem('medibook_demo_user');
       const isBootstrapAdmin = BOOTSTRAP_ADMIN_EMAILS.some((adminEmail) => adminEmail.toLowerCase() === email);
 
       const userDocRef = doc(db, 'users', fbUser.uid);
@@ -286,24 +287,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = async (email: string, pass: string): Promise<{ success: boolean; message?: string; warning?: string; user?: User }> => {
     const cleanEmail = email.trim().toLowerCase();
     const cleanPassword = pass;
-    if (cleanEmail === 'admin@demo.vn') {
-      const demoUser = quickLogin('SUPER_ADMIN');
-      return { success: true, user: demoUser };
-    }
-    if (cleanEmail === 'bacsi@demo.vn') {
-      const demoUser = quickLogin('DOCTOR');
-      return { success: true, user: demoUser };
-    }
-    if (cleanEmail === 'coso@demo.vn') {
-      const demoUser = quickLogin('FACILITY_ADMIN');
-      return { success: true, user: demoUser };
-    }
-    if (cleanEmail === 'bientap@demo.vn') {
-      const demoUser = quickLogin('EDITOR');
-      return { success: true, user: demoUser };
-    }
-    if (cleanEmail === 'benhnhan@demo.vn') {
-      const demoUser = quickLogin('PATIENT');
+    const demoRoles: Record<string, UserRole> = {
+      'admin@demo.vn': 'SUPER_ADMIN',
+      'bacsi@demo.vn': 'DOCTOR',
+      'coso@demo.vn': 'FACILITY_ADMIN',
+      'bientap@demo.vn': 'EDITOR',
+      'benhnhan@demo.vn': 'PATIENT'
+    };
+    if (demoRoles[cleanEmail]) {
+      if (auth.currentUser) {
+        try {
+          await signOut(auth);
+        } catch {
+          // ignore firebase signout error
+        }
+      }
+      const demoUser = quickLogin(demoRoles[cleanEmail]);
       return { success: true, user: demoUser };
     }
 
@@ -532,27 +531,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         mustChangePassword: false
       });
 
-      // Default personal profile creation so patient can immediately book
-      try {
-        await addDoc(collection(db, 'users', uid, 'patientProfiles'), {
-          userId: uid,
-          fullName: data.name.trim(),
-          phone: data.phone.trim(),
-          dob: '1995-01-01',
-          gender: 'NAM',
-          relationship: 'BAN_THAN',
-          address: {
-            province: 'TP. Hồ Chí Minh',
-            district: 'Quận 1',
-            ward: 'Phường Bến Nghé',
-            street: 'Tại nhà'
-          },
-          weight: 60,
-          height: 165
-        });
-      } catch (profErr) {
-        console.warn('Initial profile creation warning:', profErr);
-      }
+      // Do NOT pre-create fake placeholder patient profiles; PatientOnboardingModal prompts user to fill or skip.
 
       // Send initial welcome notification safely
       try {

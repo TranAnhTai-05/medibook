@@ -108,6 +108,7 @@ export interface Doctor {
   position: string;
   workplace: string;
   facilityId?: string;
+  facilityProvince?: string;
   userId?: string;
   email?: string;
   accountPassword?: string;

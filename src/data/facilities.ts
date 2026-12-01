@@ -6,6 +6,7 @@ import {
   CLINIC_COVER_DENTAL,
   buildFacilityGallery
 } from './images';
+import { EXTRA_HOSPITALS } from './extraHospitals';
 
 /**
  * Danh sách Cơ sở Y tế MediBook (100% tên thương hiệu hư cấu):
@@ -811,5 +812,6 @@ export const INITIAL_FACILITIES: Facility[] = [
     rating: 4.8,
     reviewCount: 185,
     isFeaturedHome: false
-  }
+  },
+  ...EXTRA_HOSPITALS
 ];

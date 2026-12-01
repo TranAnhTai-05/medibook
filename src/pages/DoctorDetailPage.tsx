@@ -55,6 +55,8 @@ export const DoctorDetailPage: React.FC = () => {
 
   useEffect(() => {
     if (!slug) return;
+    setActiveTab('info');
+    setShowFullIntro(false);
     const fetchDoc = () => {
       DoctorService.getBySlug(slug).then((doc) => {
         if (doc) {
@@ -263,8 +265,8 @@ export const DoctorDetailPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Sticky Tab Navigation */}
-        <div className="sticky top-[72px] z-30 bg-white pt-6 mt-6 border-t border-slate-100 flex items-center gap-6 overflow-x-auto no-scrollbar text-sm font-semibold">
+        {/* Tab Navigation */}
+        <div className="pt-6 mt-6 border-t border-slate-100 flex items-center gap-6 overflow-x-auto no-scrollbar text-sm font-semibold">
           {[
             { key: 'info', label: 'Thông tin' },
             { key: 'intro', label: 'Giới thiệu' },
@@ -273,7 +275,8 @@ export const DoctorDetailPage: React.FC = () => {
           ].map((tab) => (
             <button
               key={tab.key}
-              onClick={() => setActiveTab(tab.key as any)}
+              type="button"
+              onClick={() => setActiveTab(tab.key as 'info' | 'intro' | 'diseases' | 'reviews')}
               className={`pb-3 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === tab.key
                   ? 'border-[#1A73E8] text-[#1A73E8]'
@@ -288,122 +291,231 @@ export const DoctorDetailPage: React.FC = () => {
 
       {/* Main Grid: Details (Left 7) + Booking Scheduler Strip (Right 5) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Column: Clinical Content */}
+        {/* Left Column: Clinical Content controlled by activeTab */}
         <div className="lg:col-span-7 space-y-6">
-          {/* Lưu ý cho bệnh nhân */}
-          <div className="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-xs text-amber-900 leading-relaxed">
-            <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-            <div>
-              <p className="font-bold">Lưu ý khi đặt lịch:</p>
-              <p className="mt-0.5">{doctor.bookingNotice || 'Nếu bạn bận đột xuất không thể đến đúng hẹn, vui lòng hủy lịch trước ít nhất 4 giờ trong mục Lịch khám để nhường slot cho người bệnh khác.'}</p>
-            </div>
-          </div>
+          {activeTab === 'info' && (
+            <>
+              {/* Lưu ý cho bệnh nhân */}
+              <div className="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-xs text-amber-900 leading-relaxed">
+                <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold">Lưu ý khi đặt lịch:</p>
+                  <p className="mt-0.5">{doctor.bookingNotice || 'Nếu bạn bận đột xuất không thể đến đúng hẹn, vui lòng hủy lịch trước ít nhất 4 giờ trong mục Lịch khám để nhường slot cho người bệnh khác.'}</p>
+                </div>
+              </div>
 
-          {/* Giới thiệu */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs space-y-3">
-            <h3 className="text-base font-bold text-slate-900">Giới thiệu về Bác sĩ</h3>
-            <p className={`text-xs sm:text-sm text-slate-600 leading-relaxed ${!showFullIntro ? 'line-clamp-4' : ''}`}>
-              {doctor.intro}
-            </p>
-            <button
-              onClick={() => setShowFullIntro(!showFullIntro)}
-              className="text-xs font-bold text-[#1A73E8] hover:underline cursor-pointer"
-            >
-              {showFullIntro ? 'Thu gọn' : 'Xem thêm toàn bộ tiểu sử'}
-            </button>
-          </div>
-
-          {/* Chuyên khám (Bệnh lý tiếp nhận) */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs space-y-3">
-            <h3 className="text-base font-bold text-slate-900">Các bệnh lý chuyên sâu</h3>
-            <div className="flex flex-wrap gap-2">
-              {doctor.diseasesTreated.map((disease, i) => (
-                <span
-                  key={i}
-                  className="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-100 text-xs font-medium text-slate-700"
-                >
-                  ✓ {disease}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Quá trình Đào tạo & Kinh nghiệm */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs space-y-5">
-            <div>
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
-                <GraduationCap className="w-5 h-5 text-[#1A73E8]" />
-                <span>Quá trình đào tạo</span>
-              </h3>
-              <div className="space-y-3 border-l-2 border-blue-100 ml-2.5 pl-4">
-                {doctor.training.map((t, i) => (
-                  <div key={i} className="text-xs space-y-0.5 relative">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#1A73E8] absolute -left-[21px] top-1" />
-                    <span className="font-bold text-slate-800">{t.year}: </span>
-                    <span className="font-semibold text-slate-700">{t.title}</span>
-                    <p className="text-slate-500">{t.institution}</p>
+              {/* Thông tin hành nghề & Nơi công tác */}
+              <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs space-y-4">
+                <h3 className="text-base font-bold text-slate-900">Thông tin khám & Nơi công tác</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+                    <span className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">Chức danh / Vị trí</span>
+                    <p className="font-bold text-slate-800">{doctor.title} · {doctor.position}</p>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-3 border-t border-slate-100">
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
-                <Briefcase className="w-5 h-5 text-emerald-600" />
-                <span>Kinh nghiệm làm việc</span>
-              </h3>
-              <div className="space-y-3 border-l-2 border-emerald-100 ml-2.5 pl-4">
-                {doctor.experience.map((e, i) => (
-                  <div key={i} className="text-xs space-y-0.5 relative">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 absolute -left-[21px] top-1" />
-                    <span className="font-bold text-slate-800">{e.period}: </span>
-                    <span className="font-semibold text-slate-700">{e.role}</span>
-                    <p className="text-slate-500">{e.workplace}</p>
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+                    <span className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">Kinh nghiệm chuyên môn</span>
+                    <p className="font-bold text-slate-800">{doctor.experienceYears} năm kinh nghiệm</p>
                   </div>
-                ))}
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1 sm:col-span-2">
+                    <span className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">Cơ sở công tác & Địa chỉ</span>
+                    <p className="font-bold text-slate-800">{doctor.workplace || 'Đang cập nhật'}</p>
+                    <p className="text-slate-500 flex items-center gap-1 pt-0.5">
+                      <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <span>{doctor.clinicAddress || 'Đang cập nhật địa chỉ phòng khám'}</span>
+                    </p>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
 
-          {/* Reviews List */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="text-base font-bold text-slate-900">
-                Đánh giá từ người bệnh ({reviews.length})
-              </h3>
-              <div className="flex items-center gap-1.5 text-sm font-bold text-amber-600">
-                <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
-                <span>{doctor.rating} / 5.0</span>
-              </div>
-            </div>
-
-            {reviews.length > 0 ? (
-              <div className="space-y-4">
-                {reviews.map((rev) => (
-                  <div key={rev.id} className="p-3.5 bg-slate-50 rounded-xl space-y-2 text-xs">
-                    <div className="flex justify-between items-center">
-                      <span className="font-bold text-slate-800">{rev.authorName}</span>
-                      <span className="text-slate-400">
-                        {new Date(rev.createdAt).toLocaleDateString('vi-VN')}
-                      </span>
-                    </div>
-                    <div className="flex text-amber-500">
-                      {'★'.repeat(rev.rating)}
-                    </div>
-                    <p className="text-slate-600">{rev.comment}</p>
-                    {rev.reply && (
-                      <div className="mt-2 p-2 bg-white rounded-lg border border-slate-100 text-[11px] text-slate-500">
-                        <strong className="text-[#1A73E8]">Phản hồi từ Bác sĩ: </strong>
-                        {rev.reply}
-                      </div>
+              {/* Tóm tắt Giới thiệu */}
+              <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs space-y-3">
+                <h3 className="text-base font-bold text-slate-900">Giới thiệu nhanh</h3>
+                {doctor.intro && doctor.intro.trim() ? (
+                  <>
+                    <p className={`text-xs sm:text-sm text-slate-600 leading-relaxed ${!showFullIntro ? 'line-clamp-4' : ''}`}>
+                      {doctor.intro}
+                    </p>
+                    {doctor.intro.length > 220 && (
+                      <button
+                        type="button"
+                        onClick={() => setShowFullIntro(!showFullIntro)}
+                        className="text-xs font-bold text-[#1A73E8] hover:underline cursor-pointer"
+                      >
+                        {showFullIntro ? 'Thu gọn' : 'Xem thêm toàn bộ tiểu sử'}
+                      </button>
                     )}
-                  </div>
-                ))}
+                  </>
+                ) : (
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    {doctor.title} {doctor.fullName} hiện đang công tác tại {doctor.workplace || 'hệ thống MediBook'} với {doctor.experienceYears} năm kinh nghiệm thăm khám và điều trị chuyên khoa.
+                  </p>
+                )}
               </div>
-            ) : (
-              <p className="text-xs text-slate-400 py-3 text-center">Chưa có đánh giá nào</p>
-            )}
-          </div>
+            </>
+          )}
+
+          {activeTab === 'intro' && (
+            <>
+              {/* Tiểu sử & Giới thiệu chi tiết */}
+              <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs space-y-3">
+                <h3 className="text-base font-bold text-slate-900">Giới thiệu về Bác sĩ</h3>
+                {doctor.intro && doctor.intro.trim() ? (
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line">
+                    {doctor.intro}
+                  </p>
+                ) : (
+                  <p className="text-xs text-slate-400 italic">
+                    Bác sĩ chưa cập nhật bài giới thiệu tiểu sử chi tiết.
+                  </p>
+                )}
+              </div>
+
+              {/* Quá trình Đào tạo & Kinh nghiệm */}
+              <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs space-y-5">
+                <div>
+                  <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+                    <GraduationCap className="w-5 h-5 text-[#1A73E8]" />
+                    <span>Quá trình đào tạo</span>
+                  </h3>
+                  {doctor.training && doctor.training.length > 0 ? (
+                    <div className="space-y-3 border-l-2 border-blue-100 ml-2.5 pl-4">
+                      {doctor.training.map((t, i) => (
+                        <div key={i} className="text-xs space-y-0.5 relative">
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#1A73E8] absolute -left-[21px] top-1" />
+                          <span className="font-bold text-slate-800">{t.year}: </span>
+                          <span className="font-semibold text-slate-700">{t.title}</span>
+                          <p className="text-slate-500">{t.institution}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-slate-400 italic">Đang cập nhật thông tin đào tạo chuyên môn.</p>
+                  )}
+                </div>
+
+                <div className="pt-3 border-t border-slate-100">
+                  <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+                    <Briefcase className="w-5 h-5 text-emerald-600" />
+                    <span>Kinh nghiệm làm việc</span>
+                  </h3>
+                  {doctor.experience && doctor.experience.length > 0 ? (
+                    <div className="space-y-3 border-l-2 border-emerald-100 ml-2.5 pl-4">
+                      {doctor.experience.map((e, i) => (
+                        <div key={i} className="text-xs space-y-0.5 relative">
+                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 absolute -left-[21px] top-1" />
+                          <span className="font-bold text-slate-800">{e.period}: </span>
+                          <span className="font-semibold text-slate-700">{e.role}</span>
+                          <p className="text-slate-500">{e.workplace}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-slate-400 italic">Đang cập nhật quá trình công tác.</p>
+                  )}
+                </div>
+
+                {doctor.awards && doctor.awards.length > 0 && (
+                  <div className="pt-3 border-t border-slate-100">
+                    <h3 className="text-base font-bold text-slate-900 mb-3">Giải thưởng & Thành tựu</h3>
+                    <ul className="space-y-2 text-xs text-slate-700">
+                      {doctor.awards.map((a, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                          <span><strong className="text-slate-900">{a.year}:</strong> {a.title}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+
+          {activeTab === 'diseases' && (
+            <>
+              {/* Chuyên khoa phụ trách */}
+              <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs space-y-3">
+                <h3 className="text-base font-bold text-slate-900">Chuyên khoa phụ trách</h3>
+                {doctor.specialtyIds && doctor.specialtyIds.length > 0 ? (
+                  <div className="flex flex-wrap gap-2">
+                    {doctor.specialtyIds.map((sid) => (
+                      <Link
+                        key={sid}
+                        to={`/dat-kham/bac-si/tim-kiem?chuyen-khoa=${sid}`}
+                        className="px-3.5 py-1.5 rounded-xl bg-blue-50 border border-blue-100 text-xs font-semibold text-[#1A73E8] hover:bg-blue-100 transition-colors"
+                      >
+                        {sid.replace(/-/g, ' ')}
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-xs text-slate-400 italic">Chưa gắn danh mục chuyên khoa.</p>
+                )}
+              </div>
+
+              {/* Chuyên khám (Bệnh lý tiếp nhận) */}
+              <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs space-y-3">
+                <h3 className="text-base font-bold text-slate-900">Các bệnh lý chuyên sâu</h3>
+                {doctor.diseasesTreated && doctor.diseasesTreated.length > 0 ? (
+                  <div className="flex flex-wrap gap-2">
+                    {doctor.diseasesTreated.map((disease, i) => (
+                      <span
+                        key={i}
+                        className="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-100 text-xs font-medium text-slate-700"
+                      >
+                        ✓ {disease}
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    Bác sĩ tiếp nhận thăm khám, chẩn đoán và tư vấn điều trị các bệnh lý thuộc chuyên khoa {doctor.specialtyIds.map((s) => s.replace(/-/g, ' ')).join(', ') || 'chuyên sâu'}.
+                  </p>
+                )}
+              </div>
+            </>
+          )}
+
+          {activeTab === 'reviews' && (
+            <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 className="text-base font-bold text-slate-900">
+                  Đánh giá từ người bệnh ({reviews.length})
+                </h3>
+                <div className="flex items-center gap-1.5 text-sm font-bold text-amber-600">
+                  <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
+                  <span>{doctor.rating} / 5.0</span>
+                </div>
+              </div>
+
+              {reviews.length > 0 ? (
+                <div className="space-y-4">
+                  {reviews.map((rev) => (
+                    <div key={rev.id} className="p-3.5 bg-slate-50 rounded-xl space-y-2 text-xs">
+                      <div className="flex justify-between items-center">
+                        <span className="font-bold text-slate-800">{rev.authorName}</span>
+                        <span className="text-slate-400">
+                          {new Date(rev.createdAt).toLocaleDateString('vi-VN')}
+                        </span>
+                      </div>
+                      <div className="flex text-amber-500">
+                        {'★'.repeat(rev.rating)}
+                      </div>
+                      <p className="text-slate-600">{rev.comment}</p>
+                      {rev.reply && (
+                        <div className="mt-2 p-2 bg-white rounded-lg border border-slate-100 text-[11px] text-slate-500">
+                          <strong className="text-[#1A73E8]">Phản hồi từ Bác sĩ: </strong>
+                          {rev.reply}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-slate-400 py-6 text-center">Chưa có đánh giá nào cho bác sĩ này</p>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Right Sticky Column: Interactive Booking Scheduler Box */}

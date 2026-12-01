@@ -13,7 +13,7 @@ import {
   LogOut,
   LayoutDashboard,
   Bot,
-  Video,
+  MessageSquare,
   Newspaper,
   QrCode,
   Bell
@@ -164,7 +164,7 @@ export const Header: React.FC = () => {
             </div>
 
             <Link to="/tu-van-truc-tuyen" className="flex items-center gap-1 hover:text-[#1A73E8] transition-colors">
-              <Video className="w-4 h-4 text-emerald-600" />
+              <MessageSquare className="w-4 h-4 text-emerald-600" />
               <span>Tư vấn trực tuyến</span>
             </Link>
 
@@ -378,7 +378,7 @@ export const Header: React.FC = () => {
             onClick={() => setIsMobileMenuOpen(false)}
             className="flex items-center gap-2 py-2 text-sm font-semibold text-slate-800"
           >
-            <Video className="w-4 h-4 text-emerald-600" />
+            <MessageSquare className="w-4 h-4 text-emerald-600" />
             <span>Tư vấn trực tuyến</span>
           </Link>
 

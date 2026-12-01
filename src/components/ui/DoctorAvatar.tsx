@@ -63,10 +63,10 @@ export const DoctorAvatar: React.FC<DoctorAvatarProps> = ({
   // Tính toán kích thước theo pixel
   const pixelSize = typeof size === 'number' ? size : SIZE_PRESETS[size] || 120;
   
-  // Kích thước badge ≈ 23% avatar (120px -> ~28px; 96px -> ~22px; 64px -> ~16-18px; 40px -> ~14px)
-  const badgeSize = Math.max(16, Math.round(pixelSize * 0.25));
-  const checkIconSize = Math.max(9, Math.round(badgeSize * 0.58));
-  const borderWidth = 3;
+  // Kích thước badge tỉ lệ hài hòa theo avatar, đặt gọn trên viền dưới-phải và luôn nằm trên lớp ảnh
+  const badgeSize = Math.max(18, Math.round(pixelSize * 0.27));
+  const checkIconSize = Math.max(10, Math.round(badgeSize * 0.56));
+  const borderWidth = pixelSize >= 96 ? 3 : 2;
   
   const initials = getDoctorInitials(name, alt);
   const optimizedSrc = optimizeDoctorPhotoUrl(src);
@@ -120,12 +120,12 @@ export const DoctorAvatar: React.FC<DoctorAvatarProps> = ({
         <div
           className={`absolute z-30 rounded-full bg-[#1A73E8] text-white flex items-center justify-center shadow-lg pointer-events-none ${badgeClassName}`}
           style={{
-            bottom: '-2%',
-            right: '-2%',
+            bottom: '2%',
+            right: '2%',
             width: `${badgeSize}px`,
             height: `${badgeSize}px`,
             border: `${borderWidth}px solid #FFFFFF`,
-            boxShadow: '0 1px 3px rgba(0,0,0,0.2)'
+            boxShadow: '0 2px 4px rgba(0,0,0,0.18)'
           }}
           title="Bác sĩ đã xác thực chứng chỉ hành nghề"
           aria-label="Đã xác thực"

@@ -76,7 +76,7 @@ export const DevRoutesPage: React.FC = () => {
       title: '2. Dịch vụ & Tin tức y tế (Features & News)',
       icon: <Compass className="w-5 h-5 text-emerald-600" />,
       routes: [
-        { name: 'Tư vấn trực tuyến', path: ROUTES.onlineConsult(), desc: 'Khám từ xa qua Video/Chat' },
+        { name: 'Tư vấn trực tuyến', path: ROUTES.onlineConsult(), desc: 'Tư vấn từ xa qua Chat' },
         { name: 'Trợ lý y khoa', path: ROUTES.medicalAssistant(), desc: 'Hỗ trợ tra cứu sức khỏe' },
         { name: 'Danh sách tin tức', path: ROUTES.newsList(), desc: 'Tin y tế chính thống' },
         { name: 'Chi tiết bài viết tin tức', path: ROUTES.newsDetail(articleSlug), desc: `Bài viết mẫu (${articleSlug})` },

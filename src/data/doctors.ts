@@ -1,4 +1,5 @@
 import { Doctor } from '../types';
+import { INITIAL_FACILITIES } from './facilities';
 import {
   DOCTOR_PHOTOS_MALE,
   DOCTOR_PHOTOS_FEMALE,
@@ -360,14 +361,15 @@ const FACILITY_MAP: { id: string; name: string }[] = [
   { id: 'bv-van-hanh-dn', name: 'Bệnh viện Đa khoa Quốc tế Vạn Hạnh Đà Nẵng' },
   { id: 'bv-tue-tinh-tn', name: 'Bệnh viện Đa khoa Tuệ Tĩnh Tây Nguyên' },
   { id: 'pk-phuc-an', name: 'Phòng khám Đa khoa Phúc An' },
-  { id: 'pk-anh-duong', name: 'Phòng khám Đa khoa Ánh Dương Sài Gòn' },
-  { id: 'pk-hy-vong', name: 'Phòng khám Quốc tế Hy Vọng' },
+  { id: 'pk-tan-binh', name: 'Phòng khám Đa khoa Tân Bình Hà Nội' },
+  { id: 'pk-quoc-te-an-lanh', name: 'Phòng khám Đa khoa Quốc tế An Lành' },
   { id: 'pk-da-lieu-saigon', name: 'Phòng khám Chuyên khoa Da liễu Sài Gòn' },
   { id: 'pk-co-xuong-khop-drknee', name: 'Phòng khám Cơ Xương Khớp & Cột Sống Phục Hưng' },
   { id: 'pk-mat-troi-nho', name: 'Phòng khám Nhi khoa Mặt Trời Nhỏ' },
-  { id: 'pk-mat-quang-minh', name: 'Bệnh viện Mắt Sài Gòn Quang Minh' },
+  { id: 'pk-tim-mach-thang-long', name: 'Phòng khám Tim Mạch Thăng Long Hà Nội' },
   { id: 'pk-nha-khoa-nu-cuoi-xanh', name: 'Phòng khám Nha khoa Nụ Cười Xanh' }
 ];
+const FACILITY_LOOKUP = new Map(INITIAL_FACILITIES.map((f) => [f.id, f]));
 
 // Phân bổ ảnh Unsplash cho các bác sĩ featured tiếp theo (từ index 9 đến 20)
 // Không để trùng ảnh giữa các card hiển thị cạnh nhau
@@ -393,6 +395,7 @@ for (let i = 9; i <= 60; i++) {
   const specKey1 = i === 16 ? 'rang-ham-mat' : SPECIALTY_KEYS[i % SPECIALTY_KEYS.length];
   const specKey2 = SPECIALTY_KEYS[(i + 7) % SPECIALTY_KEYS.length];
   const facObj = FACILITY_MAP[i % FACILITY_MAP.length];
+  const facDetail = FACILITY_LOOKUP.get(facObj.id);
 
   let avatarUrl = '';
 
@@ -438,7 +441,8 @@ for (let i = 9; i <= 60; i++) {
     position: i % 4 === 0 ? 'Trưởng Đơn vị Thăm khám' : i % 3 === 0 ? 'Phó Trưởng Khoa Khám' : 'Bác sĩ Chuyên khoa Cấp cao',
     workplace: facObj.name,
     facilityId: facObj.id,
-    clinicAddress: 'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM',
+    facilityProvince: facDetail?.address?.province,
+    clinicAddress: facDetail?.address?.full || 'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM',
     specialtyIds: [specKey1, specKey2],
     diseasesTreated: [
       `Bệnh lý ${specKey1} mạn tính`,

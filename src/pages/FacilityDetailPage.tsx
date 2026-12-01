@@ -120,8 +120,8 @@ export const FacilityDetailPage: React.FC = () => {
       {/* Gallery & Header Box */}
       <div className="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm">
         {/* Banner Images Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2 p-2 h-72 md:h-80 bg-slate-100">
-          <div className="md:col-span-2 h-full overflow-hidden rounded-2xl relative">
+        <div className="grid grid-cols-1 md:grid-cols-3 grid-rows-1 gap-2 p-2 h-64 sm:h-72 md:h-80 bg-slate-100 overflow-hidden">
+          <div className="md:col-span-2 h-full min-h-0 overflow-hidden rounded-2xl relative">
             <ImageWithFallback
               src={facility.coverImage}
               alt={facility.name}
@@ -129,8 +129,8 @@ export const FacilityDetailPage: React.FC = () => {
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="hidden md:grid grid-rows-2 gap-2 h-full">
-            <div className="overflow-hidden rounded-2xl relative">
+          <div className="hidden md:grid grid-rows-2 gap-2 h-full min-h-0 overflow-hidden">
+            <div className="h-full min-h-0 overflow-hidden rounded-2xl relative">
               <ImageWithFallback
                 src={facility.images[1] || facility.coverImage}
                 alt={facility.name}
@@ -138,16 +138,13 @@ export const FacilityDetailPage: React.FC = () => {
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="overflow-hidden rounded-2xl relative bg-slate-900/40">
+            <div className="h-full min-h-0 overflow-hidden rounded-2xl relative">
               <ImageWithFallback
                 src={facility.images[2] || facility.coverImage}
                 alt={facility.name}
                 fallbackType="facility"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-black/40 flex items-center justify-center text-white text-sm font-bold">
-                +12 hình ảnh
-              </div>
             </div>
           </div>
         </div>
@@ -161,7 +158,7 @@ export const FacilityDetailPage: React.FC = () => {
                   src={facility.logo}
                   alt={facility.name}
                   fallbackType="facility"
-                  className="w-full h-full object-cover rounded-xl"
+                  className="w-full h-full object-contain rounded-xl"
                 />
               </div>
               <div className="space-y-1">

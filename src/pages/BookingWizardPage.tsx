@@ -96,14 +96,14 @@ export const BookingWizardPage: React.FC = () => {
   // New Profile Form State
   const [newProfileData, setNewProfileData] = useState({
     fullName: '',
-    dob: '1995-01-01',
+    dob: '',
     gender: 'NAM' as 'NAM' | 'NU' | 'KHAC',
     phone: '',
     identityCard: '',
     healthInsuranceCode: '',
     province: 'TP. Hồ Chí Minh',
-    district: 'Quận 1',
-    ward: 'Phường Bến Nghé',
+    district: '',
+    ward: '',
     street: '',
     relationship: 'BAN_THAN' as any,
     weight: 60,
@@ -329,17 +329,17 @@ export const BookingWizardPage: React.FC = () => {
     try {
       const newProf = await PatientProfileService.addProfile({
         userId: targetUserId,
-        fullName: newProfileData.fullName || 'Bệnh nhân',
-        dob: newProfileData.dob || '1995-01-01',
+        fullName: newProfileData.fullName.trim(),
+        dob: newProfileData.dob,
         gender: newProfileData.gender || 'NAM',
-        phone: newProfileData.phone || user?.phone || '0901234567',
+        phone: newProfileData.phone.trim() || user?.phone || '',
         identityCard: newProfileData.identityCard || '',
         healthInsuranceCode: newProfileData.healthInsuranceCode || '',
         address: {
           province: newProfileData.province || 'TP. Hồ Chí Minh',
-          district: newProfileData.district || 'Quận 1',
-          ward: newProfileData.ward || 'Phường Bến Nghé',
-          street: newProfileData.street || 'Địa chỉ gia đình'
+          district: newProfileData.district.trim(),
+          ward: newProfileData.ward.trim(),
+          street: newProfileData.street.trim()
         },
         relationship: newProfileData.relationship || 'BAN_THAN',
         weight: newProfileData.weight || 60,
@@ -816,6 +816,19 @@ export const BookingWizardPage: React.FC = () => {
                   Đăng nhập bằng SĐT / Email
                 </Button>
               </div>
+            </div>
+          ) : profiles.length === 0 ? (
+            <div className="p-8 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200 space-y-3">
+              <UserIcon className="w-10 h-10 text-slate-300 mx-auto" />
+              <p className="text-sm font-bold text-slate-800">
+                Bạn chưa có hồ sơ bệnh nhân nào
+              </p>
+              <p className="text-xs text-slate-500">
+                Vui lòng tạo hồ sơ bệnh nhân để tiếp tục đặt lịch khám.
+              </p>
+              <Button size="sm" variant="primary" leftIcon={<Plus className="w-4 h-4" />} onClick={() => setShowAddProfileModal(true)}>
+                Tạo hồ sơ bệnh nhân ngay
+              </Button>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

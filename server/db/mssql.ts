@@ -15,6 +15,8 @@ const sqlConfig: sql.config = {
     trustServerCertificate: process.env.MSSQL_TRUST_SERVER_CERTIFICATE !== 'false',
     enableArithAbort: true
   },
+  connectionTimeout: 15000,
+  requestTimeout: 30000,
   pool: {
     max: 10,
     min: 0,
@@ -23,12 +25,18 @@ const sqlConfig: sql.config = {
 };
 
 let pool: sql.ConnectionPool | null = null;
-let isConnected = false;
+let poolPromise: Promise<sql.ConnectionPool | null> | null = null;
 
-// Get or initialize SQL connection pool
+// Get or initialize SQL connection pool (deduplicated across concurrent callers)
 export async function getSqlPool(): Promise<sql.ConnectionPool | null> {
-  if (pool && isConnected) {
+  if (pool && pool.connected) {
     return pool;
+  }
+  if (pool && !pool.connected && !pool.connecting) {
+    try {
+      await pool.close();
+    } catch {}
+    pool = null;
   }
 
   // If no password or server specified in env, consider SQL server not configured yet
@@ -36,16 +44,33 @@ export async function getSqlPool(): Promise<sql.ConnectionPool | null> {
     return null;
   }
 
-  try {
-    pool = await new sql.ConnectionPool(sqlConfig).connect();
-    isConnected = true;
-    console.log(`[MSSQL] Successfully connected to MS SQL Server at ${sqlConfig.server}:${sqlConfig.port}/${sqlConfig.database}`);
-    return pool;
-  } catch (error) {
-    isConnected = false;
-    console.warn('[MSSQL] Connection warning:', (error as any)?.message || error);
-    return null;
+  if (poolPromise) {
+    return poolPromise;
   }
+
+  poolPromise = new sql.ConnectionPool(sqlConfig)
+    .connect()
+    .then((connectedPool) => {
+      pool = connectedPool;
+      connectedPool.on('error', (err) => {
+        console.warn('[MSSQL] Pool error, resetting pool:', err?.message || err);
+        if (pool === connectedPool) {
+          pool = null;
+        }
+      });
+      console.log(`[MSSQL] Successfully connected to MS SQL Server at ${sqlConfig.server}:${sqlConfig.port}/${sqlConfig.database}`);
+      return connectedPool;
+    })
+    .catch((error) => {
+      pool = null;
+      console.warn('[MSSQL] Connection warning:', (error as any)?.message || error);
+      return null;
+    })
+    .finally(() => {
+      poolPromise = null;
+    });
+
+  return poolPromise;
 }
 
 // Check database connection status

@@ -5,6 +5,7 @@ import { Doctor, Facility, Specialty } from '../types';
 import { DoctorService, FacilityService, SpecialtyService } from '../services/api';
 import { SpecialtyIcon } from '../components/ui/SpecialtyIcon';
 import { ImageWithFallback } from '../components/ui/ImageWithFallback';
+import { DoctorAvatar } from '../components/ui/DoctorAvatar';
 import { Button } from '../components/ui/Button';
 import { ROUTES } from '../lib/routes';
 
@@ -18,15 +19,27 @@ export const BookingLandingPage: React.FC = () => {
   const [specialties, setSpecialties] = useState<Specialty[]>([]);
 
   useEffect(() => {
-    Promise.all([
-      DoctorService.getAll(),
-      FacilityService.getAll(),
-      SpecialtyService.getAll()
-    ]).then(([d, f, s]) => {
-      setDoctors(d);
-      setFacilities(f);
-      setSpecialties(s);
-    });
+    const load = () => {
+      Promise.all([
+        DoctorService.getAll(),
+        FacilityService.getAll(),
+        SpecialtyService.getAll()
+      ]).then(([d, f, s]) => {
+        setDoctors(d);
+        setFacilities(f);
+        setSpecialties(s);
+      });
+    };
+    load();
+
+    const handleStorageUpdate = (e: Event) => {
+      const customEvt = e as CustomEvent;
+      if (customEvt.detail?.key === 'FACILITIES' || customEvt.detail?.key === 'DOCTORS') {
+        load();
+      }
+    };
+    window.addEventListener('medibook:storage_updated', handleStorageUpdate);
+    return () => window.removeEventListener('medibook:storage_updated', handleStorageUpdate);
   }, [loai]);
 
   const config = {
@@ -137,7 +150,7 @@ export const BookingLandingPage: React.FC = () => {
             to={`/dat-kham/${loai}/tim-kiem`}
             className="text-xs sm:text-sm font-semibold text-[#1A73E8] hover:underline"
           >
-            Xem tất cả &rarr;
+            Xem tất cả ({loai === 'bac-si' ? doctors.length : facilities.filter((f) => f.type === config.targetType).length}) &rarr;
           </Link>
         </div>
 
@@ -149,18 +162,14 @@ export const BookingLandingPage: React.FC = () => {
                 className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm card-hover flex flex-col justify-between"
               >
                 <div className="flex flex-col items-center text-center">
-                  <div className="relative mb-3">
-                    <ImageWithFallback
+                  <div className="mb-3">
+                    <DoctorAvatar
                       src={doc.avatar}
+                      name={doc.fullName}
                       alt={doc.fullName}
-                      fallbackType="doctor"
-                      className="w-20 h-20 rounded-full object-cover ring-2 ring-blue-50"
+                      size={80}
+                      isVerified={doc.isVerified}
                     />
-                    {doc.isVerified && (
-                      <span className="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-[#1A73E8] text-white flex items-center justify-center text-[10px] shadow-sm">
-                        ✓
-                      </span>
-                    )}
                   </div>
                   <h3 className="text-sm font-bold text-slate-900 line-clamp-1 hover:text-[#1A73E8]">
                     <Link to={`/dat-kham/bac-si/${doc.slug}`}>

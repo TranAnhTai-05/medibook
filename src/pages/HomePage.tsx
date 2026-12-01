@@ -50,9 +50,10 @@ export const HomePage: React.FC = () => {
         ]);
 
         if (isMounted) {
+          const featuredHospitals = hospList.filter((h) => h.isFeaturedHome);
           setDoctors(docList);
           setSpecialties(specList);
-          setHospitals(hospList);
+          setHospitals((featuredHospitals.length > 0 ? featuredHospitals : hospList).slice(0, 12));
           setClinics(clinList);
           setArticles(artList);
           setExperts(expList);
@@ -69,14 +70,19 @@ export const HomePage: React.FC = () => {
       }
     }
 
-    async function refreshDoctors() {
+    async function refreshOverview() {
       try {
-        const [docList, cnts] = await Promise.all([
+        const [docList, hospList, clinList, cnts] = await Promise.all([
           DoctorService.getForHome(),
+          FacilityService.getByType('HOSPITAL'),
+          FacilityService.getByType('CLINIC'),
           StatsService.getOverviewCounts()
         ]);
         if (isMounted) {
+          const featuredHospitals = hospList.filter((h) => h.isFeaturedHome);
           setDoctors(docList);
+          setHospitals((featuredHospitals.length > 0 ? featuredHospitals : hospList).slice(0, 12));
+          setClinics(clinList);
           setCounts({
             doctorsCount: cnts.doctorsCount,
             hospitalsCount: cnts.hospitalsCount,
@@ -84,7 +90,7 @@ export const HomePage: React.FC = () => {
           });
         }
       } catch (err) {
-        console.error('Error refreshing HomePage doctors:', err);
+        console.error('Error refreshing HomePage data:', err);
       }
     }
 
@@ -92,25 +98,34 @@ export const HomePage: React.FC = () => {
 
     const handleCustomStorageUpdate = (e: Event) => {
       const customEvt = e as CustomEvent;
-      if (customEvt.detail?.key === 'DOCTORS' || customEvt.detail?.key === 'DELETED_DOCTORS') {
-        refreshDoctors();
+      if (
+        customEvt.detail?.key === 'DOCTORS' ||
+        customEvt.detail?.key === 'DELETED_DOCTORS' ||
+        customEvt.detail?.key === 'FACILITIES'
+      ) {
+        refreshOverview();
       }
     };
 
     const handleNativeStorageUpdate = (e: StorageEvent) => {
-      if (!e.key || e.key === STORAGE_KEYS.DOCTORS || e.key === STORAGE_KEYS.DELETED_DOCTORS) {
-        refreshDoctors();
+      if (
+        !e.key ||
+        e.key === STORAGE_KEYS.DOCTORS ||
+        e.key === STORAGE_KEYS.DELETED_DOCTORS ||
+        e.key === STORAGE_KEYS.FACILITIES
+      ) {
+        refreshOverview();
       }
     };
 
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'visible') {
-        refreshDoctors();
+        refreshOverview();
       }
     };
 
     const handleWindowFocus = () => {
-      refreshDoctors();
+      refreshOverview();
     };
 
     window.addEventListener('medibook:storage_updated', handleCustomStorageUpdate);

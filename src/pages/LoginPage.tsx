@@ -23,18 +23,33 @@ export const LoginPage: React.FC = () => {
 
   const from = (location.state as any)?.from?.pathname;
 
+  const getSafePostLoginPath = (role?: string, preferredFrom?: string) => {
+    const cleanFrom =
+      preferredFrom && preferredFrom !== '/dang-nhap' && preferredFrom !== '/login'
+        ? preferredFrom
+        : '';
+
+    if (role === 'DOCTOR') {
+      return cleanFrom && cleanFrom.startsWith('/bac-si-portal') ? cleanFrom : '/bac-si-portal';
+    }
+    if (role === 'SUPER_ADMIN' || role === 'FACILITY_ADMIN' || role === 'EDITOR') {
+      return cleanFrom && !cleanFrom.startsWith('/tai-khoan') ? cleanFrom : '/admin';
+    }
+    if (
+      cleanFrom &&
+      !cleanFrom.startsWith('/admin') &&
+      !cleanFrom.startsWith('/quan-tri') &&
+      !cleanFrom.startsWith('/bac-si-portal')
+    ) {
+      return cleanFrom;
+    }
+    return '/tai-khoan';
+  };
+
   // Auto redirect if already authenticated
   useEffect(() => {
     if (!isAuthLoading && isAuthenticated && user) {
-      if (user.role === 'DOCTOR') {
-        navigate('/bac-si-portal', { replace: true });
-      } else if (user.role === 'SUPER_ADMIN' || user.role === 'FACILITY_ADMIN' || user.role === 'EDITOR') {
-        navigate('/admin', { replace: true });
-      } else if (from && from !== '/dang-nhap' && from !== '/login') {
-        navigate(from, { replace: true });
-      } else {
-        navigate('/tai-khoan', { replace: true });
-      }
+      navigate(getSafePostLoginPath(user.role, from), { replace: true });
     }
   }, [isAuthLoading, isAuthenticated, user, navigate, from]);
 
@@ -58,10 +73,8 @@ export const LoginPage: React.FC = () => {
         navigate('/bac-si-portal', { replace: true });
       } else if (role === 'SUPER_ADMIN' || role === 'FACILITY_ADMIN' || role === 'EDITOR' || cleanEmail.includes('admin') || cleanEmail.includes('coso') || cleanEmail.includes('editor') || cleanEmail.includes('bientap')) {
         navigate('/admin', { replace: true });
-      } else if (from && from !== '/dang-nhap' && from !== '/login') {
-        navigate(from, { replace: true });
       } else {
-        navigate('/tai-khoan', { replace: true });
+        navigate(getSafePostLoginPath(role, from), { replace: true });
       }
     } else {
       showToast(res.message || 'Đăng nhập thất bại', 'error');
@@ -75,11 +88,7 @@ export const LoginPage: React.FC = () => {
 
     if (res.success) {
       showToast('Đăng nhập bằng Google thành công!', 'success');
-      if (from) {
-        navigate(from, { replace: true });
-      } else {
-        navigate('/admin');
-      }
+      // Role-based redirect is handled automatically by the useEffect once auth profile resolves.
     } else {
       showToast(res.message || 'Không thể đăng nhập bằng Google', 'error');
     }

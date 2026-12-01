@@ -331,6 +331,12 @@ function normalizeSqlDoctor(raw: any, seed?: Doctor): Doctor | null {
   const rawStatus = raw?.status ?? raw?.Status ?? seed?.status ?? 'ACTIVE';
   const rawCreatedAt = raw?.createdAt ?? raw?.CreatedAt ?? seed?.createdAt;
   const createdAtIso = rawCreatedAt ? new Date(rawCreatedAt).toISOString() : undefined;
+  const legacyPlaceholderAddress = 'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM';
+  const rawClinicAddr = String(raw?.clinicAddress ?? raw?.ClinicAddress ?? '').trim();
+  const resolvedClinicAddr =
+    rawClinicAddr && rawClinicAddr !== legacyPlaceholderAddress
+      ? rawClinicAddr
+      : (raw?.FacilityFullAddress || seed?.clinicAddress || rawClinicAddr || '');
 
   return {
     ...(seed || {}),
@@ -344,10 +350,11 @@ function normalizeSqlDoctor(raw: any, seed?: Doctor): Doctor | null {
     position: raw?.position ?? raw?.Position ?? seed?.position ?? 'Bác sĩ điều trị',
     workplace: raw?.workplace ?? raw?.Workplace ?? raw?.FacilityName ?? seed?.workplace ?? '',
     facilityId: raw?.facilityId ?? raw?.FacilityId ?? seed?.facilityId,
+    facilityProvince: raw?.facilityProvince ?? raw?.FacilityProvince ?? seed?.facilityProvince,
     userId: raw?.userId ?? raw?.DoctorUserId ?? seed?.userId,
     email: raw?.email ?? raw?.DoctorEmail ?? seed?.email,
     accountPassword: raw?.accountPassword ?? raw?.DoctorPassword ?? seed?.accountPassword,
-    clinicAddress: raw?.clinicAddress ?? raw?.ClinicAddress ?? raw?.FacilityFullAddress ?? seed?.clinicAddress ?? '',
+    clinicAddress: resolvedClinicAddr,
     specialtyIds: rawSpecIds.length ? rawSpecIds : (seed?.specialtyIds || []),
     diseasesTreated: rawDiseases.length ? rawDiseases : (seed?.diseasesTreated || []),
     intro: raw?.intro ?? raw?.Intro ?? seed?.intro ?? '',
@@ -376,7 +383,44 @@ function normalizeSqlDoctor(raw: any, seed?: Doctor): Doctor | null {
   };
 }
 
-async function fetchMergedDoctors(): Promise<Doctor[]> {
+const READ_CACHE_TTL_MS = 15_000;
+
+interface MemoryCacheSlot<T> {
+  data: T[] | null;
+  ts: number;
+  inFlight: Promise<T[]> | null;
+}
+
+const doctorsCache: MemoryCacheSlot<Doctor> = { data: null, ts: 0, inFlight: null };
+const facilitiesCache: MemoryCacheSlot<Facility> = { data: null, ts: 0, inFlight: null };
+const specialtiesCache: MemoryCacheSlot<Specialty> = { data: null, ts: 0, inFlight: null };
+
+function invalidateMemoryCache<T>(slot: MemoryCacheSlot<T>) {
+  slot.data = null;
+  slot.ts = 0;
+  slot.inFlight = null;
+}
+
+async function withMemoryCache<T>(slot: MemoryCacheSlot<T>, loader: () => Promise<T[]>): Promise<T[]> {
+  if (slot.data && Date.now() - slot.ts < READ_CACHE_TTL_MS) {
+    return slot.data;
+  }
+  if (slot.inFlight) {
+    return slot.inFlight;
+  }
+  slot.inFlight = loader()
+    .then((result) => {
+      slot.data = result;
+      slot.ts = Date.now();
+      return result;
+    })
+    .finally(() => {
+      slot.inFlight = null;
+    });
+  return slot.inFlight;
+}
+
+async function loadMergedDoctorsFromSource(): Promise<Doctor[]> {
   // 1. Primary source of truth: MS SQL Server (/api/sql/doctors), no Firebase dependency
   const sqlDoctors = await fetchSqlDoctors();
   if (sqlDoctors !== null) {
@@ -399,17 +443,28 @@ async function fetchMergedDoctors(): Promise<Doctor[]> {
   // 2. Fallback when SQL Server is offline (503 / unreachable): localStorage only (no Firebase)
   const deletedIds = getDeletedDoctorIds();
   const localDoctors = getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS);
+  const facilityById = new Map(INITIAL_FACILITIES.map((f) => [f.id, f]));
   const validLocalDoctors: Doctor[] = [];
 
   for (const doctor of localDoctors) {
     if (!doctor?.id || !doctor?.fullName || deletedIds.has(doctor.id)) continue;
+    const fac = doctor.facilityId ? facilityById.get(doctor.facilityId) : undefined;
+    const clinicAddr = doctor.clinicAddress && doctor.clinicAddress !== 'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM'
+      ? doctor.clinicAddress
+      : (fac?.address?.full || doctor.clinicAddress || '');
     validLocalDoctors.push({
       ...doctor,
+      clinicAddress: clinicAddr,
+      facilityProvince: doctor.facilityProvince || fac?.address?.province,
       status: ((doctor.status || 'ACTIVE').toUpperCase() as Doctor['status'])
     });
   }
 
   return sortDoctorsForDisplay(validLocalDoctors);
+}
+
+async function fetchMergedDoctors(): Promise<Doctor[]> {
+  return withMemoryCache(doctorsCache, loadMergedDoctorsFromSource);
 }
 
 export const DoctorService = {
@@ -486,7 +541,7 @@ export const DoctorService = {
       const p = params.province.toLowerCase().trim();
       const shortP = p.replace(/^tp\.\s*/i, '').trim();
       list = list.filter((d) => {
-        const hay = `${d.clinicAddress || ''} ${d.workplace || ''}`.toLowerCase();
+        const hay = `${d.facilityProvince || ''} ${d.clinicAddress || ''} ${d.workplace || ''}`.toLowerCase();
         return hay.includes(p) || (shortP && hay.includes(shortP)) || (p.includes('hồ chí minh') && (hay.includes('tp.hcm') || hay.includes('hcm') || hay.includes('sài gòn')));
       });
     }
@@ -574,6 +629,8 @@ export const DoctorService = {
       console.warn('Could not sync updated doctor to localStorage:', storageErr);
     }
 
+    invalidateMemoryCache(doctorsCache);
+    invalidateMemoryCache(specialtiesCache);
     return mergedDoctor;
   },
 
@@ -609,6 +666,8 @@ export const DoctorService = {
       console.warn('Could not sync created doctor to localStorage:', storageErr);
     }
 
+    invalidateMemoryCache(doctorsCache);
+    invalidateMemoryCache(specialtiesCache);
     return newDoc;
   },
 
@@ -640,6 +699,8 @@ export const DoctorService = {
       console.warn('Could not remove deleted doctor user from localStorage:', userStorageErr);
     }
 
+    invalidateMemoryCache(doctorsCache);
+    invalidateMemoryCache(specialtiesCache);
     return true;
   },
 
@@ -811,26 +872,29 @@ function normalizeSqlFacility(raw: any): Facility | null {
 
 export const FacilityService = {
   async getAll(): Promise<Facility[]> {
-    if (typeof fetch !== 'undefined') {
-      try {
-        const res = await fetch('/api/sql/facilities', { cache: 'no-store' });
-        if (res.ok) {
-          const payload = await res.json() as { success?: boolean; data?: any[] };
-          if (payload?.success && Array.isArray(payload.data)) {
-            const normalized = payload.data
-              .map(normalizeSqlFacility)
-              .filter((f): f is Facility => f !== null);
-            try {
-              setItem('FACILITIES', normalized);
-            } catch {}
-            return normalized;
+    return withMemoryCache(facilitiesCache, async () => {
+      if (typeof fetch !== 'undefined') {
+        try {
+          const res = await fetch('/api/sql/facilities', { cache: 'no-store' });
+          if (res.ok) {
+            const payload = await res.json() as { success?: boolean; data?: any[] };
+            if (payload?.success && Array.isArray(payload.data)) {
+              const normalized = payload.data
+                .map(normalizeSqlFacility)
+                .filter((f): f is Facility => f !== null);
+              try {
+                // Silent cache write: passive reads must not fire storage_updated and loop UI listeners.
+                setItem('FACILITIES', normalized, false);
+              } catch {}
+              return normalized;
+            }
           }
+        } catch (e) {
+          console.warn('SQL facilities fallback to localStorage:', e);
         }
-      } catch (e) {
-        console.warn('SQL facilities fallback to localStorage:', e);
       }
-    }
-    return getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
+      return getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
+    });
   },
 
   async getByType(type: 'HOSPITAL' | 'CLINIC' | 'VACCINATION'): Promise<Facility[]> {
@@ -844,6 +908,22 @@ export const FacilityService = {
   },
 
   async getBySlug(slug: string): Promise<Facility | null> {
+    if (facilitiesCache.data && Date.now() - facilitiesCache.ts < READ_CACHE_TTL_MS) {
+      const hit = facilitiesCache.data.find((f) => f.slug === slug || f.id === slug);
+      if (hit) return hit;
+    }
+    if (typeof fetch !== 'undefined') {
+      try {
+        const res = await fetch(`/api/sql/facilities/${encodeURIComponent(slug)}`, { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json() as { success?: boolean; data?: any };
+          if (payload?.success && payload.data) {
+            const normalized = normalizeSqlFacility(payload.data);
+            if (normalized) return normalized;
+          }
+        }
+      } catch {}
+    }
     const all = await this.getAll();
     return all.find((f) => f.slug === slug || f.id === slug) || null;
   },
@@ -864,9 +944,11 @@ export const FacilityService = {
       const payload = await res.json().catch(() => ({})) as { success?: boolean; data?: any; message?: string };
       if (res.ok && payload?.success && payload.data) {
         const saved = normalizeSqlFacility(payload.data) || ({ id, ...cleanUpdates } as Facility);
+        invalidateMemoryCache(facilitiesCache);
         try {
           const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
-          setItem('FACILITIES', list.map((f) => (f.id === id ? saved : f)));
+          const existsInCache = list.some((f) => f.id === id);
+          setItem('FACILITIES', existsInCache ? list.map((f) => (f.id === id ? saved : f)) : [saved, ...list]);
         } catch {}
         logAudit('UPDATE_FACILITY', 'FACILITIES', `Cập nhật cơ sở: ${saved.name || id}`);
         return saved;
@@ -878,6 +960,7 @@ export const FacilityService = {
       if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
 
+    invalidateMemoryCache(facilitiesCache);
     const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
     const updated = list.map((f) => (f.id === id ? { ...f, ...cleanUpdates } : f));
     setItem('FACILITIES', updated);
@@ -895,6 +978,7 @@ export const FacilityService = {
       const payload = await res.json().catch(() => ({})) as { success?: boolean; data?: any; message?: string };
       if (res.ok && payload?.success && payload.data) {
         const saved = normalizeSqlFacility(payload.data) || ({ id: `fac-${Date.now()}`, ...cleanData } as Facility);
+        invalidateMemoryCache(facilitiesCache);
         try {
           const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
           setItem('FACILITIES', [saved, ...list.filter((f) => f.id !== saved.id)]);
@@ -909,6 +993,7 @@ export const FacilityService = {
       if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
 
+    invalidateMemoryCache(facilitiesCache);
     const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
     const newDoc: Facility = { id: `fac-${Date.now()}`, ...cleanData };
     setItem('FACILITIES', [newDoc, ...list]);
@@ -919,6 +1004,7 @@ export const FacilityService = {
     try {
       const res = await fetch(`/api/sql/facilities/${encodeURIComponent(id)}`, { method: 'DELETE' });
       if (res.ok) {
+        invalidateMemoryCache(facilitiesCache);
         try {
           const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
           setItem('FACILITIES', list.filter((f) => f.id !== id));
@@ -934,6 +1020,7 @@ export const FacilityService = {
       if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
 
+    invalidateMemoryCache(facilitiesCache);
     const list = getItem<Facility[]>('FACILITIES', INITIAL_FACILITIES);
     setItem('FACILITIES', list.filter((f) => f.id !== id));
     return true;
@@ -984,27 +1071,39 @@ function normalizeSqlSpecialty(raw: any): Specialty | null {
 
 export const SpecialtyService = {
   async getAll(): Promise<Specialty[]> {
-    if (typeof fetch !== 'undefined') {
-      try {
-        const res = await fetch('/api/sql/specialties', { cache: 'no-store' });
-        if (res.ok) {
-          const payload = await res.json() as { success?: boolean; data?: any[] };
-          if (payload?.success && Array.isArray(payload.data)) {
-            const normalized = payload.data
-              .map(normalizeSqlSpecialty)
-              .filter((s): s is Specialty => s !== null)
-              .sort((a, b) => a.order - b.order);
-            try {
-              setItem('SPECIALTIES', normalized);
-            } catch {}
-            return normalized;
+    return withMemoryCache(specialtiesCache, async () => {
+      if (typeof fetch !== 'undefined') {
+        try {
+          const res = await fetch('/api/sql/specialties', { cache: 'no-store' });
+          if (res.ok) {
+            const payload = await res.json() as { success?: boolean; data?: any[] };
+            if (payload?.success && Array.isArray(payload.data)) {
+              const normalized = payload.data
+                .map(normalizeSqlSpecialty)
+                .filter((s): s is Specialty => s !== null)
+                .sort((a, b) => a.order - b.order);
+              try {
+                setItem('SPECIALTIES', normalized, false);
+              } catch {}
+              return normalized;
+            }
           }
+        } catch (e) {
+          console.warn('SQL specialties fallback to localStorage:', e);
         }
-      } catch (e) {
-        console.warn('SQL specialties fallback to localStorage:', e);
       }
-    }
-    return getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES).sort((a, b) => a.order - b.order);
+      const deletedIds = getDeletedDoctorIds();
+      const localDoctors = getItem<Doctor[]>('DOCTORS', INITIAL_DOCTORS).filter(
+        (d) => d?.id && !deletedIds.has(d.id) && isDoctorActive(d)
+      );
+      const localSpecialties = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
+      return localSpecialties
+        .map((s) => ({
+          ...s,
+          doctorCount: localDoctors.filter((d) => d.specialtyIds?.includes(s.id) || d.specialtyIds?.includes(s.slug)).length
+        }))
+        .sort((a, b) => a.order - b.order);
+    });
   },
 
   async getHomeSpecialties(): Promise<Specialty[]> {
@@ -1033,6 +1132,7 @@ export const SpecialtyService = {
       const payload = await res.json().catch(() => ({})) as { success?: boolean; data?: any; message?: string };
       if (res.ok && payload?.success && payload.data) {
         const saved = normalizeSqlSpecialty(payload.data) || ({ id, ...cleanUpdates } as Specialty);
+        invalidateMemoryCache(specialtiesCache);
         try {
           const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
           setItem('SPECIALTIES', list.map((s) => (s.id === id ? saved : s)));
@@ -1047,6 +1147,7 @@ export const SpecialtyService = {
       if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
 
+    invalidateMemoryCache(specialtiesCache);
     const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
     const updated = list.map((s) => (s.id === id ? { ...s, ...cleanUpdates } : s));
     setItem('SPECIALTIES', updated);
@@ -1064,6 +1165,7 @@ export const SpecialtyService = {
       const payload = await res.json().catch(() => ({})) as { success?: boolean; data?: any; message?: string };
       if (res.ok && payload?.success && payload.data) {
         const saved = normalizeSqlSpecialty(payload.data) || ({ id: `spec-${Date.now()}`, ...cleanData } as Specialty);
+        invalidateMemoryCache(specialtiesCache);
         try {
           const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
           setItem('SPECIALTIES', [...list.filter((s) => s.id !== saved.id), saved]);
@@ -1078,6 +1180,7 @@ export const SpecialtyService = {
       if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
 
+    invalidateMemoryCache(specialtiesCache);
     const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
     const item: Specialty = { id: `spec-${Date.now()}`, ...cleanData };
     setItem('SPECIALTIES', [...list, item]);
@@ -1088,6 +1191,7 @@ export const SpecialtyService = {
     try {
       const res = await fetch(`/api/sql/specialties/${encodeURIComponent(id)}`, { method: 'DELETE' });
       if (res.ok) {
+        invalidateMemoryCache(specialtiesCache);
         try {
           const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
           setItem('SPECIALTIES', list.filter((s) => s.id !== id));
@@ -1103,6 +1207,7 @@ export const SpecialtyService = {
       if (err?.message && !err.message.includes('Failed to fetch')) throw err;
     }
 
+    invalidateMemoryCache(specialtiesCache);
     const list = getItem<Specialty[]>('SPECIALTIES', INITIAL_SPECIALTIES);
     setItem('SPECIALTIES', list.filter((s) => s.id !== id));
     return true;
@@ -1405,27 +1510,34 @@ export const AppointmentService = {
 export const PatientProfileService = {
   async getByUserId(userId: string): Promise<PatientProfile[]> {
     if (isDemoMode()) {
-      return getItem<PatientProfile[]>('PATIENT_PROFILES', []).filter((p) => p.userId === userId);
+      const localList = getItem<PatientProfile[]>('PATIENT_PROFILES', INITIAL_PATIENT_PROFILES);
+      return localList.filter((p) => p.userId === userId);
     }
     try {
       const snap = await getDocs(collection(db, 'users', userId, 'patientProfiles'));
       const list = snap.docs.map((d) => ({ id: d.id, ...d.data() } as PatientProfile));
-      if (list.length > 0) return list;
+      try {
+        const localAll = getItem<PatientProfile[]>('PATIENT_PROFILES', []);
+        const otherUsers = localAll.filter((p) => p.userId !== userId);
+        setItem('PATIENT_PROFILES', [...otherUsers, ...list], false);
+      } catch {}
+      return list;
     } catch (e) {
       console.warn('PatientProfileService.getByUserId error:', e);
     }
 
-    // Check local storage fallback
+    // Check local storage fallback only if Firestore fails
     try {
       const local = localStorage.getItem('medibook_patient_profiles_v1');
       if (local) {
         const parsed = JSON.parse(local) as PatientProfile[];
-        const userProfiles = parsed.filter(p => p.userId === userId || userId === 'user-patient-demo');
-        if (userProfiles.length > 0) return userProfiles;
+        return parsed.filter((p) => p.userId === userId);
       }
     } catch {}
 
-    return INITIAL_PATIENT_PROFILES.filter(p => p.userId === userId || userId === 'user-patient-demo');
+    return userId === 'user-patient-demo'
+      ? INITIAL_PATIENT_PROFILES.filter((p) => p.userId === userId)
+      : [];
   },
 
   async create(profile: Omit<PatientProfile, 'id'>): Promise<PatientProfile> {
@@ -1435,10 +1547,10 @@ export const PatientProfileService = {
       ...profile,
       userId: uid,
       address: {
-        province: profile.address?.province || 'TP. Hồ Chí Minh',
-        district: profile.address?.district || 'Quận 1',
-        ward: profile.address?.ward || 'Phường Bến Nghé',
-        street: profile.address?.street || 'Tại nhà'
+        province: (profile.address?.province || '').trim(),
+        district: (profile.address?.district || '').trim(),
+        ward: (profile.address?.ward || '').trim(),
+        street: (profile.address?.street || '').trim()
       }
     });
 
@@ -1461,8 +1573,8 @@ export const PatientProfileService = {
     // Save to localStorage as well
     try {
       const list = getItem<PatientProfile[]>('PATIENT_PROFILES', [...INITIAL_PATIENT_PROFILES]);
-      setItem('PATIENT_PROFILES', [...list, created]);
-      localStorage.setItem('medibook_patient_profiles_v1', JSON.stringify([...list, created]));
+      const nextList = [...list.filter((p) => p.id !== created.id), created];
+      setItem('PATIENT_PROFILES', nextList);
     } catch {}
 
     return created;
@@ -1486,9 +1598,16 @@ export const PatientProfileService = {
     }
 
     const docRef = doc(db, 'users', user.uid, 'patientProfiles', id);
-    await updateDoc(docRef, updates);
+    await updateDoc(docRef, stripUndefined(updates));
     const snap = await getDoc(docRef);
-    return { id: snap.id, ...snap.data() } as PatientProfile;
+    const updatedProfile = { id: snap.id, ...snap.data() } as PatientProfile;
+    try {
+      const list = getItem<PatientProfile[]>('PATIENT_PROFILES', []);
+      const exists = list.some((p) => p.id === id);
+      const nextList = exists ? list.map((p) => (p.id === id ? updatedProfile : p)) : [...list, updatedProfile];
+      setItem('PATIENT_PROFILES', nextList);
+    } catch {}
+    return updatedProfile;
   },
 
   async updateProfile(id: string, updates: Partial<PatientProfile>): Promise<PatientProfile> {
@@ -1506,6 +1625,10 @@ export const PatientProfileService = {
     }
 
     await deleteDoc(doc(db, 'users', user.uid, 'patientProfiles', id));
+    try {
+      const list = getItem<PatientProfile[]>('PATIENT_PROFILES', []);
+      setItem('PATIENT_PROFILES', list.filter((p) => p.id !== id));
+    } catch {}
     return true;
   },
 
@@ -1873,7 +1996,7 @@ export const ReviewService = {
           const payload = await res.json() as { success?: boolean; data?: Review[] };
           if (payload?.success && Array.isArray(payload.data)) {
             try {
-              setItem('REVIEWS', payload.data);
+              setItem('REVIEWS', payload.data, false);
             } catch {}
             return payload.data;
           }
@@ -1991,7 +2114,7 @@ export const ArticleService = {
           const payload = await res.json() as { success?: boolean; data?: NewsArticle[] };
           if (payload?.success && Array.isArray(payload.data)) {
             try {
-              setItem('ARTICLES', payload.data);
+              setItem('ARTICLES', payload.data, false);
             } catch {}
             return payload.data;
           }
@@ -2140,7 +2263,7 @@ export const SystemService = {
           if (payload?.success && payload.found && Array.isArray(payload.data)) {
             const sorted = [...payload.data].sort((a, b) => a.order - b.order);
             try {
-              setItem('HOME_SECTIONS', sorted);
+              setItem('HOME_SECTIONS', sorted, false);
             } catch {}
             return sorted;
           }
@@ -2184,7 +2307,7 @@ export const SystemService = {
           const payload = await res.json() as { success?: boolean; found?: boolean; data?: SystemSetting | null };
           if (payload?.success && payload.found && payload.data) {
             try {
-              setItem('SYSTEM_SETTINGS', payload.data);
+              setItem('SYSTEM_SETTINGS', payload.data, false);
             } catch {}
             return payload.data;
           }

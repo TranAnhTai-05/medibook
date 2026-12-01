@@ -92,8 +92,11 @@ function RequireDoctor({ children }: { children: React.ReactNode }) {
 
   if (isLoading) return null;
 
-  if (!isAuthenticated || (user?.role !== 'DOCTOR' && user?.role !== 'SUPER_ADMIN')) {
+  if (!isAuthenticated || !user) {
     return <Navigate to="/dang-nhap" state={{ from: location }} replace />;
+  }
+  if (user.role !== 'DOCTOR' && user.role !== 'SUPER_ADMIN') {
+    return <Navigate to="/" replace />;
   }
   return <>{children}</>;
 }
@@ -105,8 +108,11 @@ function RequireAdmin({ children }: { children: React.ReactNode }) {
   if (isLoading) return null;
 
   const adminRoles = ['SUPER_ADMIN', 'FACILITY_ADMIN', 'EDITOR'];
-  if (!isAuthenticated || !user || !adminRoles.includes(user.role)) {
+  if (!isAuthenticated || !user) {
     return <Navigate to="/dang-nhap" state={{ from: location }} replace />;
+  }
+  if (!adminRoles.includes(user.role)) {
+    return <Navigate to="/" replace />;
   }
   return <>{children}</>;
 }

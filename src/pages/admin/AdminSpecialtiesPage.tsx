@@ -165,7 +165,7 @@ export default function AdminSpecialtiesPage() {
                         <SpecialtyIcon iconName={item.iconName} name={item.name} size={36} />
                         <div>
                           <span className="font-bold text-gray-900 text-sm block">{item.name}</span>
-                          <span className="text-[11px] text-gray-400">{item.doctorCount || 12} bác sĩ trực tuyến</span>
+                          <span className="text-[11px] text-gray-400">{item.doctorCount ?? 0} bác sĩ trực tuyến</span>
                         </div>
                       </div>
                     </td>

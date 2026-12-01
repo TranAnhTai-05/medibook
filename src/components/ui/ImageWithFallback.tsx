@@ -75,7 +75,7 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
   const roundedClass = isCircle ? 'rounded-full' : className.includes('rounded-') ? '' : 'rounded-none';
 
   return (
-    <div className={`relative overflow-hidden ${className} ${roundedClass}`}>
+    <div className={`relative isolate overflow-hidden ${className} ${roundedClass}`}>
       {/* Skeleton Shimmer while loading */}
       {!isLoaded && (
         <div className="absolute inset-0 bg-slate-200/80 animate-pulse z-0" />

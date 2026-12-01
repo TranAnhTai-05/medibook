@@ -7164,6 +7164,6519 @@ BEGIN
     INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'tc-medivac-hai-chau', N'nhi-khoa');
 END
 
+
+-- Extra 105 Hospitals across 5 provinces and 40 specialties
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-1')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-1', N'bv-hcm-da-khoa-sai-gon-nam', N'HOSPITAL', N'Bệnh viện Đa khoa Sài Gòn Nam', N'Y đức vẹn toàn - Chăm sóc chuẩn quốc tế', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-27%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230891B2%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2322D3EE%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-27%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-27)%22%20filter%3D%22url(%23shadow-27)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ESN%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 115 Hai Bà Trưng, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận 1', N'Phường Bến Nghé', 10.7514, 106.6724, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Sài Gòn Nam và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Sài Gòn Nam tọa lạc tại Quận 1, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nhi khoa, Sản phụ khoa, Ngoại tổng quát, Vô sinh hiếm muộn) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 95, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-1', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-1', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-1', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-1', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-1', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-1', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-1', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-1', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-1', N'Tổng đài đặt khám', N'028 3821 00');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-1-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-1-1', N'bv-hcm-1', N'Khám Nhi khoa tổng quát & Hô hấp trẻ em', N'Nhi khoa', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-1-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-1-2', N'bv-hcm-1', N'Khám Sản Phụ khoa & Siêu âm thai 4D', N'Sản phụ khoa', 320000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-1-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-1-3', N'bv-hcm-1', N'Khám Ngoại tổng quát & Hội chẩn phẫu thuật nội soi', N'Ngoại khoa', 300000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-1' AND [SpecialtyId] = N'nhi-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-1', N'nhi-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-1' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-1', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-1' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-1', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-1' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-1', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-2')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-2', N'bv-hcm-tim-mach-gia-dinh', N'HOSPITAL', N'Bệnh viện Chuyên khoa Tim Mạch Gia Định', N'Trái tim khỏe mạnh - Cuộc sống an vui', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-28%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23DC2626%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F87171%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-28%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-28)%22%20filter%3D%22url(%23shadow-28)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ET%C4%90%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 240 Cách Mạng Tháng Tám, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận 3', N'Phường Võ Thị Sáu', 10.7599, 106.7009, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Chuyên khoa Tim Mạch Gia Định và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Chuyên khoa Tim Mạch Gia Định tọa lạc tại Quận 3, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Da liễu, Tiêu hoá, Răng - Hàm - Mặt, Lao - bệnh phổi) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 118, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-2', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-2', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-2', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-2', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-2', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-2', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-2', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-2', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-2', N'Tổng đài đặt khám', N'028 3821 17');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-2-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-2-1', N'bv-hcm-2', N'Khám Da liễu chuyên sâu & Soi da', N'Da liễu', 250000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-2-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-2-2', N'bv-hcm-2', N'Khám Tiêu hoá - Gan mật & Tư vấn nội soi', N'Tiêu hoá', 300000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-2-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-2-3', N'bv-hcm-2', N'Khám Răng Hàm Mặt & Chụp phim toàn hàm Panorama', N'Răng Hàm Mặt', 240000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-2' AND [SpecialtyId] = N'da-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-2', N'da-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-2' AND [SpecialtyId] = N'tieu-hoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-2', N'tieu-hoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-2' AND [SpecialtyId] = N'rang-ham-mat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-2', N'rang-ham-mat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-2' AND [SpecialtyId] = N'lao-benh-phoi')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-2', N'lao-benh-phoi');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-3')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-3', N'bv-hcm-phu-san-nhi-dong-tam', N'HOSPITAL', N'Bệnh viện Phụ Sản & Nhi Đồng Tâm', N'Nâng niu mầm sống - Vẹn tròn hạnh phúc', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-29%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FBBF24%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-29%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-29)%22%20filter%3D%22url(%23shadow-29)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EPT%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 386 Nguyễn Trãi, Phường 12, Quận 5, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận 5', N'Phường 12', 10.7684, 106.7294, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Phụ Sản & Nhi Đồng Tâm và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Phụ Sản & Nhi Đồng Tâm tọa lạc tại Quận 5, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Cơ xương khớp, Dị ứng - miễn dịch, Nội thận, Nhãn khoa) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 141, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-3', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-3', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-3', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-3', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-3', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-3', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-3', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-3', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-3', N'Tổng đài đặt khám', N'028 3821 34');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-3-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-3-1', N'bv-hcm-3', N'Khám Cơ xương khớp & Đo loãng xương', N'Cơ xương khớp', 280000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-3-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-3-2', N'bv-hcm-3', N'Tầm soát Dị ứng & Test dị nguyên', N'Dị ứng - Miễn dịch', 350000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-3-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-3-3', N'bv-hcm-3', N'Khám Nội thận, Tiết niệu & Đánh giá chức năng lọc cầu thận', N'Nội thận', 310000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-3' AND [SpecialtyId] = N'co-xuong-khop')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-3', N'co-xuong-khop');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-3' AND [SpecialtyId] = N'di-ung-mien-dich')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-3', N'di-ung-mien-dich');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-3' AND [SpecialtyId] = N'noi-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-3', N'noi-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-3' AND [SpecialtyId] = N'nhan-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-3', N'nhan-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-4')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-4', N'bv-hcm-da-khoa-phu-my-hung', N'HOSPITAL', N'Bệnh viện Đa khoa Phú Mỹ Hưng', N'Công nghệ hiện đại - Phục vụ tận tâm', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-30%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231A73E8%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2360A5FA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-30%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-30)%22%20filter%3D%22url(%23shadow-30)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EPH%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 92 Nguyễn Lương Bằng, Phường Tân Phú, Quận 7, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận 7', N'Phường Tân Phú', 10.7769, 106.6914, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Phú Mỹ Hưng và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Phú Mỹ Hưng tọa lạc tại Quận 7, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Gây mê hồi sức, Tai - mũi - họng, Tâm thần, Ngoại tiết niệu) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 164, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-4')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-4', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-4', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-4', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-4', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-4', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-4', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-4')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-4', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-4', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-4')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-4', N'Tổng đài đặt khám', N'028 3821 51');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-4-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-4-1', N'bv-hcm-4', N'Khám tiền mê & Tư vấn giảm đau sau phẫu thuật', N'Gây mê hồi sức', 300000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-4-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-4-2', N'bv-hcm-4', N'Khám Tai Mũi Họng & Nội soi ống mềm', N'Tai Mũi Họng', 260000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-4-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-4-3', N'bv-hcm-4', N'Khám Tâm thần học, Rối loạn giấc ngủ & Lo âu', N'Sức khỏe tâm thần', 360000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-4' AND [SpecialtyId] = N'gay-me-hoi-suc')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-4', N'gay-me-hoi-suc');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-4' AND [SpecialtyId] = N'tai-mui-hong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-4', N'tai-mui-hong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-4' AND [SpecialtyId] = N'tam-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-4', N'tam-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-4' AND [SpecialtyId] = N'ngoai-tiet-nieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-4', N'ngoai-tiet-nieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-5')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-5', N'bv-hcm-chinh-hinh-tan-son-nhat', N'HOSPITAL', N'Bệnh viện Chỉnh Hình & Phục Hồi Tân Sơn Nhất', N'Khôi phục vận động - Trở lại cuộc sống', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-31%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230D9488%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232DD4BF%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-31%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-31)%22%20filter%3D%22url(%23shadow-31)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ECN%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 418 Thành Thái, Phường 14, Quận 10, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận 10', N'Phường 14', 10.7854, 106.7199, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Chỉnh Hình & Phục Hồi Tân Sơn Nhất và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Chỉnh Hình & Phục Hồi Tân Sơn Nhất tọa lạc tại Quận 10, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Ung bướu, Tim mạch, Xét nghiệm, Ngoại thần kinh) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 187, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-5')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-5', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-5', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-5', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-5', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-5', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-5', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-5')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-5', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-5', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-5')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-5', N'Tổng đài đặt khám', N'028 3821 68');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-5-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-5-1', N'bv-hcm-5', N'Tầm soát Ung thư sớm & Hội chẩn chuyên khoa', N'Ung bướu', 500000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-5-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-5-2', N'bv-hcm-5', N'Khám Tim mạch, ECG & Siêu âm Doppler tim', N'Tim mạch', 420000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-5-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-5-3', N'bv-hcm-5', N'Gói Xét nghiệm Sinh hóa máu & Tầm soát tổng quát', N'Xét nghiệm', 480000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-5' AND [SpecialtyId] = N'ung-buou')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-5', N'ung-buou');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-5' AND [SpecialtyId] = N'tim-mach')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-5', N'tim-mach');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-5' AND [SpecialtyId] = N'xet-nghiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-5', N'xet-nghiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-5' AND [SpecialtyId] = N'ngoai-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-5', N'ngoai-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-6')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-6', N'bv-hcm-ung-buou-phuong-dong', N'HOSPITAL', N'Bệnh viện Ung Bướu & Xạ Trị Phương Đông', N'Đồng hành chiến thắng bệnh hiểm nghèo', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-32%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%237C3AED%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23A78BFA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-32%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-32)%22%20filter%3D%22url(%23shadow-32)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EU%C4%90%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 142 Điện Biên Phủ, Phường 25, Quận Bình Thạnh, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận Bình Thạnh', N'Phường 25', 10.7939, 106.6819, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Ung Bướu & Xạ Trị Phương Đông và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Ung Bướu & Xạ Trị Phương Đông tọa lạc tại Quận Bình Thạnh, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Lão khoa, Chấn thương chỉnh hình, Tâm lý, Dinh dưỡng) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 210, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-6')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-6', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-6', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-6', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-6', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-6', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-6', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-6')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-6', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-6', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-6')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-6', N'Tổng đài đặt khám', N'028 3821 85');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-6-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-6-1', N'bv-hcm-6', N'Khám Lão khoa toàn diện cho người cao tuổi', N'Lão khoa', 280000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-6-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-6-2', N'bv-hcm-6', N'Khám Chấn thương chỉnh hình & Tư vấn thay khớp', N'Chỉnh hình', 350000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-6-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-6-3', N'bv-hcm-6', N'Tham vấn Tâm lý lâm sàng & Trị liệu nhận thức', N'Tâm lý', 400000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-6' AND [SpecialtyId] = N'lao-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-6', N'lao-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-6' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-6', N'chan-thuong-chinh-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-6' AND [SpecialtyId] = N'tam-ly')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-6', N'tam-ly');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-6' AND [SpecialtyId] = N'dinh-duong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-6', N'dinh-duong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-7')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-7', N'bv-hcm-mat-ben-thanh', N'HOSPITAL', N'Bệnh viện Mắt & Nhãn Khoa Bến Thành', N'Đôi mắt sáng khỏe - Tầm nhìn tương lai', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-33%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232563EB%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2338BDF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-33%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-33)%22%20filter%3D%22url(%23shadow-33)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EMT%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 66 Quốc Hương, Phường Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'TP. Thủ Đức', N'Phường Thảo Điền', 10.8024, 106.7104, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Mắt & Nhãn Khoa Bến Thành và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Mắt & Nhãn Khoa Bến Thành tọa lạc tại TP. Thủ Đức, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Hồi sức cấp cứu, Ngoại tổng quát, Ngôn ngữ trị liệu, Phẫu thuật tạo hình) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 233, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-7')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-7', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-7', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-7', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-7', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-7', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-7', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-7')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-7', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-7', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-7')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-7', N'Tổng đài đặt khám', N'028 3822 02');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-7-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-7-1', N'bv-hcm-7', N'Khám sàng lọc cấp cứu & Đánh giá chức năng sống', N'Cấp cứu', 320000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-7-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-7-2', N'bv-hcm-7', N'Khám Ngoại tổng quát & Hội chẩn phẫu thuật nội soi', N'Ngoại khoa', 300000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-7-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-7-3', N'bv-hcm-7', N'Đánh giá & Can thiệp Ngôn ngữ trị liệu', N'Ngôn ngữ trị liệu', 290000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-7' AND [SpecialtyId] = N'hoi-suc-cap-cuu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-7', N'hoi-suc-cap-cuu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-7' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-7', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-7' AND [SpecialtyId] = N'ngon-ngu-tri-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-7', N'ngon-ngu-tri-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-7' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-7', N'phau-thuat-tao-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-8')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-8', N'bv-hcm-quoc-te-thu-duc', N'HOSPITAL', N'Bệnh viện Đa khoa Quốc tế Thủ Đức', N'Chất lượng hàng đầu khu Đông Sài Gòn', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-34%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23059669%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2334D399%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-34%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-34)%22%20filter%3D%22url(%23shadow-34)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EQ%C4%90%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 115 Hai Bà Trưng, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận 1', N'Phường Bến Nghé', 10.7514, 106.6724, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Quốc tế Thủ Đức và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Quốc tế Thủ Đức tọa lạc tại Quận 1, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Y học dự phòng, Răng - Hàm - Mặt, Vô sinh hiếm muộn, Sản phụ khoa) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 256, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-8')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-8', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-8', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-8', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-8', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-8', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-8', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-8')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-8', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-8', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-8')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-8', N'Tổng đài đặt khám', N'028 3822 19');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-8-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-8-1', N'bv-hcm-8', N'Tư vấn Y học dự phòng & Kiểm tra sức khỏe định kỳ', N'Dự phòng', 200000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-8-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-8-2', N'bv-hcm-8', N'Khám Răng Hàm Mặt & Chụp phim toàn hàm Panorama', N'Răng Hàm Mặt', 240000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-8-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-8-3', N'bv-hcm-8', N'Khám & Tư vấn Hỗ trợ sinh sản IUI / IVF', N'Hiếm muộn', 450000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-8' AND [SpecialtyId] = N'y-hoc-du-phong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-8', N'y-hoc-du-phong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-8' AND [SpecialtyId] = N'rang-ham-mat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-8', N'rang-ham-mat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-8' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-8', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-8' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-8', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-9')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-9', N'bv-hcm-tieu-hoa-cho-lon', N'HOSPITAL', N'Bệnh viện Tiêu Hóa & Gan Mật Chợ Lớn', N'Nội soi nhẹ nhàng - Chẩn đoán chuẩn xác', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-35%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EA580C%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FB923C%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-35%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-35)%22%20filter%3D%22url(%23shadow-35)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETL%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 240 Cách Mạng Tháng Tám, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận 3', N'Phường Võ Thị Sáu', 10.7599, 106.7009, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Tiêu Hóa & Gan Mật Chợ Lớn và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Tiêu Hóa & Gan Mật Chợ Lớn tọa lạc tại Quận 3, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Truyền nhiễm, Nội thận, Lao - bệnh phổi, Tiêu hoá) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 279, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-9')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-9', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-9', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-9', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-9', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-9', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-9', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-9')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-9', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-9', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-9')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-9', N'Tổng đài đặt khám', N'028 3822 36');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-9-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-9-1', N'bv-hcm-9', N'Khám Bệnh truyền nhiễm, Viêm gan B - C & Sốt xuất huyết', N'Truyền nhiễm', 260000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-9-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-9-2', N'bv-hcm-9', N'Khám Nội thận, Tiết niệu & Đánh giá chức năng lọc cầu thận', N'Nội thận', 310000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-9-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-9-3', N'bv-hcm-9', N'Khám Lao - Bệnh phổi & Chụp X-Quang ngực thẳng', N'Bệnh phổi', 280000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-9' AND [SpecialtyId] = N'truyen-nhiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-9', N'truyen-nhiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-9' AND [SpecialtyId] = N'noi-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-9', N'noi-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-9' AND [SpecialtyId] = N'lao-benh-phoi')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-9', N'lao-benh-phoi');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-9' AND [SpecialtyId] = N'tieu-hoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-9', N'tieu-hoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-10')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-10', N'bv-hcm-da-lieu-ky-hoa', N'HOSPITAL', N'Bệnh viện Da Liễu & Thẩm Mỹ Kỳ Hòa', N'Làn da khỏe đẹp - Tự tin tỏa sáng', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-36%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23818CF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-36%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-36)%22%20filter%3D%22url(%23shadow-36)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EDH%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 386 Nguyễn Trãi, Phường 12, Quận 5, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận 5', N'Phường 12', 10.7684, 106.7294, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Da Liễu & Thẩm Mỹ Kỳ Hòa và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Da Liễu & Thẩm Mỹ Kỳ Hòa tọa lạc tại Quận 5, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nội tiết, Tâm thần, Nhãn khoa, Dị ứng - miễn dịch) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 302, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-10')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-10', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-10', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-10', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-10', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-10', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-10', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-10')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-10', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-10', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-10')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-10', N'Tổng đài đặt khám', N'028 3822 53');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-10-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-10-1', N'bv-hcm-10', N'Khám Nội tiết, Tiểu đường & Siêu âm tuyến giáp', N'Nội tiết', 290000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-10-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-10-2', N'bv-hcm-10', N'Khám Tâm thần học, Rối loạn giấc ngủ & Lo âu', N'Sức khỏe tâm thần', 360000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-10-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-10-3', N'bv-hcm-10', N'Khám Mắt chuyên sâu, Đo khúc xạ & Soi đáy mắt', N'Nhãn khoa', 250000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-10' AND [SpecialtyId] = N'noi-tiet')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-10', N'noi-tiet');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-10' AND [SpecialtyId] = N'tam-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-10', N'tam-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-10' AND [SpecialtyId] = N'nhan-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-10', N'nhan-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-10' AND [SpecialtyId] = N'di-ung-mien-dich')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-10', N'di-ung-mien-dich');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-11')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-11', N'bv-hcm-tai-mui-hong-phu-nhuan', N'HOSPITAL', N'Bệnh viện Tai Mũi Họng & Hô Hấp Phú Nhuận', N'Hơi thở thông suốt - Sức khỏe bền lâu', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-37%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230891B2%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2322D3EE%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-37%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-37)%22%20filter%3D%22url(%23shadow-37)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETN%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 92 Nguyễn Lương Bằng, Phường Tân Phú, Quận 7, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận 7', N'Phường Tân Phú', 10.7769, 106.6914, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Tai Mũi Họng & Hô Hấp Phú Nhuận và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Tai Mũi Họng & Hô Hấp Phú Nhuận tọa lạc tại Quận 7, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Hô hấp, Xét nghiệm, Ngoại tiết niệu, Tai - mũi - họng) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 325, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-11')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-11', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-11', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-11', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-11', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-11', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-11', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-11')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-11', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-11', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-11')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-11', N'Tổng đài đặt khám', N'028 3822 70');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-11-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-11-1', N'bv-hcm-11', N'Khám Hô hấp, Đo hô hấp ký & Tầm soát hen - COPD', N'Hô hấp', 300000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-11-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-11-2', N'bv-hcm-11', N'Gói Xét nghiệm Sinh hóa máu & Tầm soát tổng quát', N'Xét nghiệm', 480000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-11-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-11-3', N'bv-hcm-11', N'Khám Ngoại tiết niệu, Sỏi thận & Tuyến tiền liệt', N'Tiết niệu', 310000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-11' AND [SpecialtyId] = N'ho-hap')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-11', N'ho-hap');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-11' AND [SpecialtyId] = N'xet-nghiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-11', N'xet-nghiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-11' AND [SpecialtyId] = N'ngoai-tiet-nieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-11', N'ngoai-tiet-nieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-11' AND [SpecialtyId] = N'tai-mui-hong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-11', N'tai-mui-hong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-12')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-12', N'bv-hcm-rang-ham-mat-hoa-lu', N'HOSPITAL', N'Bệnh viện Răng Hàm Mặt Hoa Lư', N'Nụ cười rạng rỡ - Chuẩn nha khoa hiện đại', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-38%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23DC2626%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F87171%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-38%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-38)%22%20filter%3D%22url(%23shadow-38)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ERL%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 418 Thành Thái, Phường 14, Quận 10, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận 10', N'Phường 14', 10.7854, 106.7199, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Răng Hàm Mặt Hoa Lư và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Răng Hàm Mặt Hoa Lư tọa lạc tại Quận 10, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Huyết học, Tâm lý, Ngoại thần kinh, Tim mạch) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 348, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-12')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-12', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-12', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-12', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-12', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-12', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-12', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-12')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-12', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-12', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-12')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-12', N'Tổng đài đặt khám', N'028 3822 87');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-12-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-12-1', N'bv-hcm-12', N'Khám Huyết học lâm sàng & Đánh giá đông máu', N'Huyết học', 320000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-12-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-12-2', N'bv-hcm-12', N'Tham vấn Tâm lý lâm sàng & Trị liệu nhận thức', N'Tâm lý', 400000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-12-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-12-3', N'bv-hcm-12', N'Khám Ngoại thần kinh & Hội chẩn cột sống - sọ não', N'Ngoại thần kinh', 420000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-12' AND [SpecialtyId] = N'huyet-hoc')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-12', N'huyet-hoc');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-12' AND [SpecialtyId] = N'tam-ly')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-12', N'tam-ly');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-12' AND [SpecialtyId] = N'ngoai-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-12', N'ngoai-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-12' AND [SpecialtyId] = N'tim-mach')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-12', N'tim-mach');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-13')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-13', N'bv-hcm-noi-tiet-tan-phu', N'HOSPITAL', N'Bệnh viện Nội Tiết & Đái Tháo Đường Tân Phú', N'Kiểm soát chuyển hóa - Sống khỏe mỗi ngày', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-39%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FBBF24%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-39%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-39)%22%20filter%3D%22url(%23shadow-39)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ENP%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 142 Điện Biên Phủ, Phường 25, Quận Bình Thạnh, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận Bình Thạnh', N'Phường 25', 10.7939, 106.6819, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Nội Tiết & Đái Tháo Đường Tân Phú và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Nội Tiết & Đái Tháo Đường Tân Phú tọa lạc tại Quận Bình Thạnh, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nội thần kinh, Ngôn ngữ trị liệu, Dinh dưỡng, Chấn thương chỉnh hình) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 371, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-13')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-13', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-13', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-13', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-13', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-13', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-13', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-13')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-13', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-13', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-13')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-13', N'Tổng đài đặt khám', N'028 3823 04');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-13-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-13-1', N'bv-hcm-13', N'Khám Nội thần kinh, Đau đầu mạn & Tầm soát đột quỵ', N'Thần kinh', 380000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-13-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-13-2', N'bv-hcm-13', N'Đánh giá & Can thiệp Ngôn ngữ trị liệu', N'Ngôn ngữ trị liệu', 290000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-13-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-13-3', N'bv-hcm-13', N'Khám Dinh dưỡng & Thiết kế thực đơn bệnh lý', N'Dinh dưỡng', 240000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-13' AND [SpecialtyId] = N'noi-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-13', N'noi-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-13' AND [SpecialtyId] = N'ngon-ngu-tri-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-13', N'ngon-ngu-tri-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-13' AND [SpecialtyId] = N'dinh-duong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-13', N'dinh-duong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-13' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-13', N'chan-thuong-chinh-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-14')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-14', N'bv-hcm-than-kinh-go-vap', N'HOSPITAL', N'Bệnh viện Thần Kinh & Đột Quỵ Gò Vấp', N'Can thiệp kịp thời - Bảo vệ tế bào não', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-40%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231A73E8%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2360A5FA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-40%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-40)%22%20filter%3D%22url(%23shadow-40)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETV%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 66 Quốc Hương, Phường Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'TP. Thủ Đức', N'Phường Thảo Điền', 10.8024, 106.7104, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Thần Kinh & Đột Quỵ Gò Vấp và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Thần Kinh & Đột Quỵ Gò Vấp tọa lạc tại TP. Thủ Đức, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Phục hồi chức năng, Vô sinh hiếm muộn, Phẫu thuật tạo hình, Ngoại tổng quát) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 394, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-14')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-14', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-14', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-14', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-14', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-14', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-14', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-14')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-14', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-14', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-14')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-14', N'Tổng đài đặt khám', N'028 3823 21');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-14-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-14-1', N'bv-hcm-14', N'Khám & Vật lý trị liệu Phục hồi chức năng vận động', N'Phục hồi chức năng', 270000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-14-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-14-2', N'bv-hcm-14', N'Khám & Tư vấn Hỗ trợ sinh sản IUI / IVF', N'Hiếm muộn', 450000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-14-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-14-3', N'bv-hcm-14', N'Tư vấn Phẫu thuật tạo hình & Điều trị sẹo chuyên sâu', N'Tạo hình thẩm mỹ', 400000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-14' AND [SpecialtyId] = N'phuc-hoi-chuc-nang')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-14', N'phuc-hoi-chuc-nang');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-14' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-14', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-14' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-14', N'phau-thuat-tao-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-14' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-14', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-15')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-15', N'bv-hcm-da-khoa-hanh-phuc-saigon', N'HOSPITAL', N'Bệnh viện Đa khoa Hạnh Phúc Sài Gòn', N'Chăm sóc gia đình Việt trọn niềm tin', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-41%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230D9488%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232DD4BF%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-41%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-41)%22%20filter%3D%22url(%23shadow-41)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EHG%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 115 Hai Bà Trưng, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận 1', N'Phường Bến Nghé', 10.7514, 106.6724, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Hạnh Phúc Sài Gòn và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Hạnh Phúc Sài Gòn tọa lạc tại Quận 1, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Y học cổ truyền, Lao - bệnh phổi, Sản phụ khoa, Răng - Hàm - Mặt) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 417, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-15')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-15', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-15', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-15', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-15', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-15', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-15', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-15')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-15', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-15', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-15')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-15', N'Tổng đài đặt khám', N'028 3823 38');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-15-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-15-1', N'bv-hcm-15', N'Khám Đông y bắt mạch, Châm cứu & Cấy chỉ', N'Y học cổ truyền', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-15-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-15-2', N'bv-hcm-15', N'Khám Lao - Bệnh phổi & Chụp X-Quang ngực thẳng', N'Bệnh phổi', 280000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-15-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-15-3', N'bv-hcm-15', N'Khám Sản Phụ khoa & Siêu âm thai 4D', N'Sản phụ khoa', 320000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-15' AND [SpecialtyId] = N'y-hoc-co-truyen')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-15', N'y-hoc-co-truyen');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-15' AND [SpecialtyId] = N'lao-benh-phoi')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-15', N'lao-benh-phoi');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-15' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-15', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-15' AND [SpecialtyId] = N'rang-ham-mat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-15', N'rang-ham-mat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-16')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-16', N'bv-hcm-huyet-hoc-binh-tan', N'HOSPITAL', N'Bệnh viện Huyết Học & Truyền Nhiễm Bình Tân', N'Xét nghiệm chuyên sâu - Điều trị hiệu quả', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-42%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%237C3AED%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23A78BFA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-42%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-42)%22%20filter%3D%22url(%23shadow-42)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EHT%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 240 Cách Mạng Tháng Tám, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận 3', N'Phường Võ Thị Sáu', 10.7599, 106.7009, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Huyết Học & Truyền Nhiễm Bình Tân và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Huyết Học & Truyền Nhiễm Bình Tân tọa lạc tại Quận 3, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Y học thể thao, Nhãn khoa, Tiêu hoá, Nội thận) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 440, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-16')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-16', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-16', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-16', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-16', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-16', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-16', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-16')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-16', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-16', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-16')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-16', N'Tổng đài đặt khám', N'028 3823 55');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-16-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-16-1', N'bv-hcm-16', N'Khám Chấn thương thể thao & Phục hồi dây chằng', N'Y học thể thao', 340000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-16-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-16-2', N'bv-hcm-16', N'Khám Mắt chuyên sâu, Đo khúc xạ & Soi đáy mắt', N'Nhãn khoa', 250000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-16-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-16-3', N'bv-hcm-16', N'Khám Tiêu hoá - Gan mật & Tư vấn nội soi', N'Tiêu hoá', 300000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-16' AND [SpecialtyId] = N'y-hoc-the-thao')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-16', N'y-hoc-the-thao');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-16' AND [SpecialtyId] = N'nhan-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-16', N'nhan-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-16' AND [SpecialtyId] = N'tieu-hoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-16', N'tieu-hoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-16' AND [SpecialtyId] = N'noi-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-16', N'noi-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-17')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-17', N'bv-hcm-yhct-khanh-hoi', N'HOSPITAL', N'Bệnh viện Y Học Cổ Truyền & Châm Cứu Khánh Hội', N'Tinh hoa Đông y kết hợp Y học hiện đại', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-43%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232563EB%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2338BDF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-43%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-43)%22%20filter%3D%22url(%23shadow-43)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EYH%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 386 Nguyễn Trãi, Phường 12, Quận 5, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận 5', N'Phường 12', 10.7684, 106.7294, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Y Học Cổ Truyền & Châm Cứu Khánh Hội và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Y Học Cổ Truyền & Châm Cứu Khánh Hội tọa lạc tại Quận 5, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nam khoa, Ngoại tiết niệu, Dị ứng - miễn dịch, Tâm thần) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 463, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-17')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-17', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-17', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-17', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-17', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-17', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-17', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-17')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-17', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-17', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-17')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-17', N'Tổng đài đặt khám', N'028 3823 72');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-17-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-17-1', N'bv-hcm-17', N'Khám Nam khoa & Sức khỏe sinh sản nam giới', N'Nam khoa', 330000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-17-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-17-2', N'bv-hcm-17', N'Khám Ngoại tiết niệu, Sỏi thận & Tuyến tiền liệt', N'Tiết niệu', 310000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-17-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-17-3', N'bv-hcm-17', N'Tầm soát Dị ứng & Test dị nguyên', N'Dị ứng - Miễn dịch', 350000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-17' AND [SpecialtyId] = N'nam-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-17', N'nam-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-17' AND [SpecialtyId] = N'ngoai-tiet-nieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-17', N'ngoai-tiet-nieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-17' AND [SpecialtyId] = N'di-ung-mien-dich')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-17', N'di-ung-mien-dich');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-17' AND [SpecialtyId] = N'tam-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-17', N'tam-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-18')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-18', N'bv-hcm-lao-khoa-quan-10', N'HOSPITAL', N'Bệnh viện Lão Khoa & Dinh Dưỡng Quận 10', N'Tuổi vàng an khang - Trọn vẹn nghĩa tình', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-44%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23059669%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2334D399%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-44%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-44)%22%20filter%3D%22url(%23shadow-44)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EL1%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 92 Nguyễn Lương Bằng, Phường Tân Phú, Quận 7, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận 7', N'Phường Tân Phú', 10.7769, 106.6914, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Lão Khoa & Dinh Dưỡng Quận 10 và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Lão Khoa & Dinh Dưỡng Quận 10 tọa lạc tại Quận 7, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Chẩn đoán hình ảnh, Ngoại thần kinh, Tai - mũi - họng, Xét nghiệm) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 486, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-18')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-18', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-18', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-18', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-18', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-18', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-18', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-18')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-18', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-18', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-18')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-18', N'Tổng đài đặt khám', N'028 3823 89');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-18-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-18-1', N'bv-hcm-18', N'Chụp MRI / CT Scanner đa lát cắt & Siêu âm màu', N'Chẩn đoán hình ảnh', 1450000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-18-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-18-2', N'bv-hcm-18', N'Khám Ngoại thần kinh & Hội chẩn cột sống - sọ não', N'Ngoại thần kinh', 420000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-18-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-18-3', N'bv-hcm-18', N'Khám Tai Mũi Họng & Nội soi ống mềm', N'Tai Mũi Họng', 260000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-18' AND [SpecialtyId] = N'chan-doan-hinh-anh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-18', N'chan-doan-hinh-anh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-18' AND [SpecialtyId] = N'ngoai-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-18', N'ngoai-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-18' AND [SpecialtyId] = N'tai-mui-hong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-18', N'tai-mui-hong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-18' AND [SpecialtyId] = N'xet-nghiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-18', N'xet-nghiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-19')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-19', N'bv-hcm-nam-khoa-thien-phuc', N'HOSPITAL', N'Bệnh viện Nam Khoa & Hiếm Muộn Thiên Phúc', N'Thắp sáng hy vọng - Gắn kết yêu thương', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-45%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EA580C%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FB923C%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-45%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-45)%22%20filter%3D%22url(%23shadow-45)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ENP%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 418 Thành Thái, Phường 14, Quận 10, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận 10', N'Phường 14', 10.7854, 106.7199, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Nam Khoa & Hiếm Muộn Thiên Phúc và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Nam Khoa & Hiếm Muộn Thiên Phúc tọa lạc tại Quận 10, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nội tổng quát, Dinh dưỡng, Tim mạch, Tâm lý) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 509, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-19')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-19', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-19', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-19', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-19', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-19', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-19', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-19')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-19', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-19', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-19')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-19', N'Tổng đài đặt khám', N'028 3824 06');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-19-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-19-1', N'bv-hcm-19', N'Khám Nội tổng quát & Sàng lọc bệnh lý mạn tính', N'Nội tổng quát', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-19-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-19-2', N'bv-hcm-19', N'Khám Dinh dưỡng & Thiết kế thực đơn bệnh lý', N'Dinh dưỡng', 240000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-19-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-19-3', N'bv-hcm-19', N'Khám Tim mạch, ECG & Siêu âm Doppler tim', N'Tim mạch', 420000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-19' AND [SpecialtyId] = N'noi-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-19', N'noi-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-19' AND [SpecialtyId] = N'dinh-duong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-19', N'dinh-duong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-19' AND [SpecialtyId] = N'tim-mach')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-19', N'tim-mach');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-19' AND [SpecialtyId] = N'tam-ly')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-19', N'tam-ly');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-20')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-20', N'bv-hcm-than-tiet-nieu-hoa-binh-hcm', N'HOSPITAL', N'Bệnh viện Thận & Tiết Niệu Hòa Bình HCM', N'Điều trị ít xâm lấn - Phục hồi nhanh chóng', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-46%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23818CF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-46%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-46)%22%20filter%3D%22url(%23shadow-46)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETH%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 142 Điện Biên Phủ, Phường 25, Quận Bình Thạnh, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'Quận Bình Thạnh', N'Phường 25', 10.7939, 106.6819, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Thận & Tiết Niệu Hòa Bình HCM và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Thận & Tiết Niệu Hòa Bình HCM tọa lạc tại Quận Bình Thạnh, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Ngoại lồng ngực - mạch máu, Phẫu thuật tạo hình, Chấn thương chỉnh hình, Ngôn ngữ trị liệu) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 532, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-20')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-20', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-20', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-20', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-20', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-20', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-20', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-20')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-20', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-20', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-20')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-20', N'Tổng đài đặt khám', N'028 3824 23');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-20-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-20-1', N'bv-hcm-20', N'Khám Mạch máu ngoại biên & Suy giãn tĩnh mạch', N'Lồng ngực - Mạch máu', 360000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-20-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-20-2', N'bv-hcm-20', N'Tư vấn Phẫu thuật tạo hình & Điều trị sẹo chuyên sâu', N'Tạo hình thẩm mỹ', 400000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-20-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-20-3', N'bv-hcm-20', N'Khám Chấn thương chỉnh hình & Tư vấn thay khớp', N'Chỉnh hình', 350000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-20' AND [SpecialtyId] = N'ngoai-long-nguc-mach-mau')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-20', N'ngoai-long-nguc-mach-mau');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-20' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-20', N'phau-thuat-tao-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-20' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-20', N'chan-thuong-chinh-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-20' AND [SpecialtyId] = N'ngon-ngu-tri-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-20', N'ngon-ngu-tri-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hcm-21')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hcm-21', N'bv-hcm-cua-ngo-dong-saigon', N'HOSPITAL', N'Bệnh viện Đa khoa Cửa Ngõ Đông Sài Gòn', N'Khám chữa bệnh BHYT thuận tiện mọi lúc', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-47%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230891B2%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2322D3EE%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-47%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-47)%22%20filter%3D%22url(%23shadow-47)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ECG%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 66 Quốc Hương, Phường Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh', N'TP. Hồ Chí Minh', N'TP. Thủ Đức', N'Phường Thảo Điền', 10.8024, 106.7104, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Cửa Ngõ Đông Sài Gòn và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Cửa Ngõ Đông Sài Gòn tọa lạc tại TP. Thủ Đức, TP. Hồ Chí Minh, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nhi khoa, Sản phụ khoa, Ngoại tổng quát, Vô sinh hiếm muộn) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 555, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hcm-21')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-21', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-21', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-21', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-21', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-21', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hcm-21', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hcm-21')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-21', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hcm-21', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hcm-21')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hcm-21', N'Tổng đài đặt khám', N'028 3824 40');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-21-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-21-1', N'bv-hcm-21', N'Khám Nhi khoa tổng quát & Hô hấp trẻ em', N'Nhi khoa', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-21-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-21-2', N'bv-hcm-21', N'Khám Sản Phụ khoa & Siêu âm thai 4D', N'Sản phụ khoa', 320000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hcm-21-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hcm-21-3', N'bv-hcm-21', N'Khám Ngoại tổng quát & Hội chẩn phẫu thuật nội soi', N'Ngoại khoa', 300000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-21' AND [SpecialtyId] = N'nhi-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-21', N'nhi-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-21' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-21', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-21' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-21', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hcm-21' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hcm-21', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-1')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-1', N'bv-hn-quoc-te-thang-long', N'HOSPITAL', N'Bệnh viện Đa khoa Quốc tế Thăng Long', N'Chuẩn y tế Thủ đô - Tận tâm phục vụ', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-48%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23DC2626%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F87171%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-48%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-48)%22%20filter%3D%22url(%23shadow-48)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EQL%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 104 Ngọc Khánh, Phường Kim Mã, Quận Ba Đình, Hà Nội', N'Hà Nội', N'Quận Ba Đình', N'Phường Kim Mã', 21.003, 105.8257, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Quốc tế Thăng Long và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Quốc tế Thăng Long tọa lạc tại Quận Ba Đình, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nhi khoa, Sản phụ khoa, Ngoại tổng quát, Vô sinh hiếm muộn) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 578, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-1', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-1', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-1', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-1', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-1', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-1', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-1', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-1', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-1', N'Tổng đài đặt khám', N'024 3924 57');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-1-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-1-1', N'bv-hn-1', N'Khám Nhi khoa tổng quát & Hô hấp trẻ em', N'Nhi khoa', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-1-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-1-2', N'bv-hn-1', N'Khám Sản Phụ khoa & Siêu âm thai 4D', N'Sản phụ khoa', 320000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-1-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-1-3', N'bv-hn-1', N'Khám Ngoại tổng quát & Hội chẩn phẫu thuật nội soi', N'Ngoại khoa', 300000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-1' AND [SpecialtyId] = N'nhi-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-1', N'nhi-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-1' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-1', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-1' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-1', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-1' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-1', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-2')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-2', N'bv-hn-tim-mach-dong-do', N'HOSPITAL', N'Bệnh viện Chuyên khoa Tim Mạch Đông Đô', N'Can thiệp mạch vành chuyên sâu hàng đầu', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-49%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FBBF24%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-49%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-49)%22%20filter%3D%22url(%23shadow-49)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ET%C4%90%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 58 Hai Bà Trưng, Phường Tràng Tiền, Quận Hoàn Kiếm, Hà Nội', N'Hà Nội', N'Quận Hoàn Kiếm', N'Phường Tràng Tiền', 21.0115, 105.8542, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Chuyên khoa Tim Mạch Đông Đô và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Chuyên khoa Tim Mạch Đông Đô tọa lạc tại Quận Hoàn Kiếm, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Da liễu, Tiêu hoá, Răng - Hàm - Mặt, Lao - bệnh phổi) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 601, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-2', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-2', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-2', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-2', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-2', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-2', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-2', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-2', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-2', N'Tổng đài đặt khám', N'024 3924 74');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-2-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-2-1', N'bv-hn-2', N'Khám Da liễu chuyên sâu & Soi da', N'Da liễu', 250000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-2-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-2-2', N'bv-hn-2', N'Khám Tiêu hoá - Gan mật & Tư vấn nội soi', N'Tiêu hoá', 300000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-2-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-2-3', N'bv-hn-2', N'Khám Răng Hàm Mặt & Chụp phim toàn hàm Panorama', N'Răng Hàm Mặt', 240000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-2' AND [SpecialtyId] = N'da-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-2', N'da-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-2' AND [SpecialtyId] = N'tieu-hoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-2', N'tieu-hoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-2' AND [SpecialtyId] = N'rang-ham-mat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-2', N'rang-ham-mat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-2' AND [SpecialtyId] = N'lao-benh-phoi')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-2', N'lao-benh-phoi');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-3')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-3', N'bv-hn-phu-san-nhi-trang-an', N'HOSPITAL', N'Bệnh viện Phụ Sản & Nhi Tràng An', N'Đồng hành cùng mẹ và bé yêu khỏe mạnh', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-50%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231A73E8%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2360A5FA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-50%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-50)%22%20filter%3D%22url(%23shadow-50)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EPA%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 216 Chùa Láng, Phường Láng Thượng, Quận Đống Đa, Hà Nội', N'Hà Nội', N'Quận Đống Đa', N'Phường Láng Thượng', 21.02, 105.8827, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Phụ Sản & Nhi Tràng An và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Phụ Sản & Nhi Tràng An tọa lạc tại Quận Đống Đa, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Cơ xương khớp, Dị ứng - miễn dịch, Nội thận, Nhãn khoa) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 104, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-3', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-3', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-3', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-3', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-3', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-3', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-3', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-3', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-3', N'Tổng đài đặt khám', N'024 3924 91');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-3-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-3-1', N'bv-hn-3', N'Khám Cơ xương khớp & Đo loãng xương', N'Cơ xương khớp', 280000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-3-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-3-2', N'bv-hn-3', N'Tầm soát Dị ứng & Test dị nguyên', N'Dị ứng - Miễn dịch', 350000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-3-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-3-3', N'bv-hn-3', N'Khám Nội thận, Tiết niệu & Đánh giá chức năng lọc cầu thận', N'Nội thận', 310000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-3' AND [SpecialtyId] = N'co-xuong-khop')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-3', N'co-xuong-khop');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-3' AND [SpecialtyId] = N'di-ung-mien-dich')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-3', N'di-ung-mien-dich');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-3' AND [SpecialtyId] = N'noi-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-3', N'noi-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-3' AND [SpecialtyId] = N'nhan-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-3', N'nhan-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-4')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-4', N'bv-hn-da-khoa-ho-tay', N'HOSPITAL', N'Bệnh viện Đa khoa Hồ Tây', N'Không gian xanh - Dịch vụ y tế chất lượng cao', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-51%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230D9488%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232DD4BF%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-51%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-51)%22%20filter%3D%22url(%23shadow-51)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EHT%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 165 Trần Duy Hưng, Phường Trung Hòa, Quận Cầu Giấy, Hà Nội', N'Hà Nội', N'Quận Cầu Giấy', N'Phường Trung Hòa', 21.0285, 105.8447, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Hồ Tây và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Hồ Tây tọa lạc tại Quận Cầu Giấy, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Gây mê hồi sức, Tai - mũi - họng, Tâm thần, Ngoại tiết niệu) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 127, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-4')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-4', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-4', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-4', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-4', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-4', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-4', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-4')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-4', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-4', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-4')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-4', N'Tổng đài đặt khám', N'024 3925 08');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-4-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-4-1', N'bv-hn-4', N'Khám tiền mê & Tư vấn giảm đau sau phẫu thuật', N'Gây mê hồi sức', 300000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-4-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-4-2', N'bv-hn-4', N'Khám Tai Mũi Họng & Nội soi ống mềm', N'Tai Mũi Họng', 260000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-4-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-4-3', N'bv-hn-4', N'Khám Tâm thần học, Rối loạn giấc ngủ & Lo âu', N'Sức khỏe tâm thần', 360000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-4' AND [SpecialtyId] = N'gay-me-hoi-suc')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-4', N'gay-me-hoi-suc');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-4' AND [SpecialtyId] = N'tai-mui-hong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-4', N'tai-mui-hong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-4' AND [SpecialtyId] = N'tam-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-4', N'tam-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-4' AND [SpecialtyId] = N'ngoai-tiet-nieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-4', N'ngoai-tiet-nieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-5')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-5', N'bv-hn-chinh-hinh-kinh-bac', N'HOSPITAL', N'Bệnh viện Chấn Thương Chỉnh Hình Kinh Bắc', N'Chuyên sâu phẫu thuật khớp và cột sống', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-52%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%237C3AED%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23A78BFA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-52%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-52)%22%20filter%3D%22url(%23shadow-52)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ECB%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 320 Giải Phóng, Phường Bạch Mai, Quận Hai Bà Trưng, Hà Nội', N'Hà Nội', N'Quận Hai Bà Trưng', N'Phường Bạch Mai', 21.037, 105.8732, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Chấn Thương Chỉnh Hình Kinh Bắc và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Chấn Thương Chỉnh Hình Kinh Bắc tọa lạc tại Quận Hai Bà Trưng, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Ung bướu, Tim mạch, Xét nghiệm, Ngoại thần kinh) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 150, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-5')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-5', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-5', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-5', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-5', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-5', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-5', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-5')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-5', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-5', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-5')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-5', N'Tổng đài đặt khám', N'024 3925 25');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-5-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-5-1', N'bv-hn-5', N'Tầm soát Ung thư sớm & Hội chẩn chuyên khoa', N'Ung bướu', 500000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-5-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-5-2', N'bv-hn-5', N'Khám Tim mạch, ECG & Siêu âm Doppler tim', N'Tim mạch', 420000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-5-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-5-3', N'bv-hn-5', N'Gói Xét nghiệm Sinh hóa máu & Tầm soát tổng quát', N'Xét nghiệm', 480000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-5' AND [SpecialtyId] = N'ung-buou')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-5', N'ung-buou');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-5' AND [SpecialtyId] = N'tim-mach')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-5', N'tim-mach');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-5' AND [SpecialtyId] = N'xet-nghiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-5', N'xet-nghiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-5' AND [SpecialtyId] = N'ngoai-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-5', N'ngoai-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-6')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-6', N'bv-hn-ung-buou-bach-dang', N'HOSPITAL', N'Bệnh viện Ung Bướu & Xạ Trị Bạch Đằng', N'Tầm soát chính xác - Điều trị cá thể hóa', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-53%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232563EB%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2338BDF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-53%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-53)%22%20filter%3D%22url(%23shadow-53)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EU%C4%90%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 88 Lê Văn Lương, Phường Nhân Chính, Quận Thanh Xuân, Hà Nội', N'Hà Nội', N'Quận Thanh Xuân', N'Phường Nhân Chính', 21.0455, 105.8352, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Ung Bướu & Xạ Trị Bạch Đằng và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Ung Bướu & Xạ Trị Bạch Đằng tọa lạc tại Quận Thanh Xuân, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Lão khoa, Chấn thương chỉnh hình, Tâm lý, Dinh dưỡng) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 173, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-6')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-6', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-6', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-6', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-6', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-6', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-6', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-6')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-6', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-6', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-6')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-6', N'Tổng đài đặt khám', N'024 3925 42');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-6-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-6-1', N'bv-hn-6', N'Khám Lão khoa toàn diện cho người cao tuổi', N'Lão khoa', 280000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-6-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-6-2', N'bv-hn-6', N'Khám Chấn thương chỉnh hình & Tư vấn thay khớp', N'Chỉnh hình', 350000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-6-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-6-3', N'bv-hn-6', N'Tham vấn Tâm lý lâm sàng & Trị liệu nhận thức', N'Tâm lý', 400000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-6' AND [SpecialtyId] = N'lao-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-6', N'lao-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-6' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-6', N'chan-thuong-chinh-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-6' AND [SpecialtyId] = N'tam-ly')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-6', N'tam-ly');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-6' AND [SpecialtyId] = N'dinh-duong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-6', N'dinh-duong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-7')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-7', N'bv-hn-mat-hoan-kiem', N'HOSPITAL', N'Bệnh viện Mắt & Nhãn Khoa Hoàn Kiếm', N'Công nghệ Phaco & Lasik không chạm', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-54%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23059669%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2334D399%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-54%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-54)%22%20filter%3D%22url(%23shadow-54)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EMK%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 134 Quang Trung, Phường Văn Quán, Quận Hà Đông, Hà Nội', N'Hà Nội', N'Quận Hà Đông', N'Phường Văn Quán', 21.054, 105.8637, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Mắt & Nhãn Khoa Hoàn Kiếm và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Mắt & Nhãn Khoa Hoàn Kiếm tọa lạc tại Quận Hà Đông, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Hồi sức cấp cứu, Ngoại tổng quát, Ngôn ngữ trị liệu, Phẫu thuật tạo hình) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 196, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-7')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-7', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-7', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-7', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-7', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-7', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-7', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-7')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-7', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-7', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-7')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-7', N'Tổng đài đặt khám', N'024 3925 59');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-7-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-7-1', N'bv-hn-7', N'Khám sàng lọc cấp cứu & Đánh giá chức năng sống', N'Cấp cứu', 320000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-7-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-7-2', N'bv-hn-7', N'Khám Ngoại tổng quát & Hội chẩn phẫu thuật nội soi', N'Ngoại khoa', 300000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-7-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-7-3', N'bv-hn-7', N'Đánh giá & Can thiệp Ngôn ngữ trị liệu', N'Ngôn ngữ trị liệu', 290000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-7' AND [SpecialtyId] = N'hoi-suc-cap-cuu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-7', N'hoi-suc-cap-cuu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-7' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-7', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-7' AND [SpecialtyId] = N'ngon-ngu-tri-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-7', N'ngon-ngu-tri-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-7' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-7', N'phau-thuat-tao-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-8')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-8', N'bv-hn-da-khoa-thanh-xuan-hn', N'HOSPITAL', N'Bệnh viện Đa khoa Thanh Xuân Hà Nội', N'Khám nhanh chóng - Thủ tục minh bạch', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-55%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EA580C%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FB923C%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-55%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-55)%22%20filter%3D%22url(%23shadow-55)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETN%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 104 Ngọc Khánh, Phường Kim Mã, Quận Ba Đình, Hà Nội', N'Hà Nội', N'Quận Ba Đình', N'Phường Kim Mã', 21.003, 105.8257, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Thanh Xuân Hà Nội và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Thanh Xuân Hà Nội tọa lạc tại Quận Ba Đình, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Y học dự phòng, Răng - Hàm - Mặt, Vô sinh hiếm muộn, Sản phụ khoa) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 219, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-8')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-8', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-8', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-8', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-8', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-8', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-8', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-8')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-8', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-8', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-8')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-8', N'Tổng đài đặt khám', N'024 3925 76');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-8-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-8-1', N'bv-hn-8', N'Tư vấn Y học dự phòng & Kiểm tra sức khỏe định kỳ', N'Dự phòng', 200000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-8-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-8-2', N'bv-hn-8', N'Khám Răng Hàm Mặt & Chụp phim toàn hàm Panorama', N'Răng Hàm Mặt', 240000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-8-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-8-3', N'bv-hn-8', N'Khám & Tư vấn Hỗ trợ sinh sản IUI / IVF', N'Hiếm muộn', 450000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-8' AND [SpecialtyId] = N'y-hoc-du-phong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-8', N'y-hoc-du-phong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-8' AND [SpecialtyId] = N'rang-ham-mat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-8', N'rang-ham-mat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-8' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-8', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-8' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-8', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-9')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-9', N'bv-hn-tieu-hoa-lang-ha', N'HOSPITAL', N'Bệnh viện Tiêu Hóa & Gan Mật Láng Hạ', N'Nội soi NBI hiện đại không đau', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-56%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23818CF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-56%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-56)%22%20filter%3D%22url(%23shadow-56)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETH%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 58 Hai Bà Trưng, Phường Tràng Tiền, Quận Hoàn Kiếm, Hà Nội', N'Hà Nội', N'Quận Hoàn Kiếm', N'Phường Tràng Tiền', 21.0115, 105.8542, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Tiêu Hóa & Gan Mật Láng Hạ và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Tiêu Hóa & Gan Mật Láng Hạ tọa lạc tại Quận Hoàn Kiếm, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Truyền nhiễm, Nội thận, Lao - bệnh phổi, Tiêu hoá) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 242, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-9')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-9', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-9', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-9', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-9', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-9', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-9', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-9')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-9', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-9', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-9')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-9', N'Tổng đài đặt khám', N'024 3925 93');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-9-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-9-1', N'bv-hn-9', N'Khám Bệnh truyền nhiễm, Viêm gan B - C & Sốt xuất huyết', N'Truyền nhiễm', 260000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-9-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-9-2', N'bv-hn-9', N'Khám Nội thận, Tiết niệu & Đánh giá chức năng lọc cầu thận', N'Nội thận', 310000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-9-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-9-3', N'bv-hn-9', N'Khám Lao - Bệnh phổi & Chụp X-Quang ngực thẳng', N'Bệnh phổi', 280000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-9' AND [SpecialtyId] = N'truyen-nhiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-9', N'truyen-nhiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-9' AND [SpecialtyId] = N'noi-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-9', N'noi-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-9' AND [SpecialtyId] = N'lao-benh-phoi')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-9', N'lao-benh-phoi');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-9' AND [SpecialtyId] = N'tieu-hoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-9', N'tieu-hoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-10')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-10', N'bv-hn-da-lieu-cau-giay', N'HOSPITAL', N'Bệnh viện Da Liễu & Thẩm Mỹ Cầu Giấy', N'Điều trị da chuẩn y khoa bền vững', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-57%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230891B2%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2322D3EE%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-57%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-57)%22%20filter%3D%22url(%23shadow-57)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EDG%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 216 Chùa Láng, Phường Láng Thượng, Quận Đống Đa, Hà Nội', N'Hà Nội', N'Quận Đống Đa', N'Phường Láng Thượng', 21.02, 105.8827, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Da Liễu & Thẩm Mỹ Cầu Giấy và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Da Liễu & Thẩm Mỹ Cầu Giấy tọa lạc tại Quận Đống Đa, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nội tiết, Tâm thần, Nhãn khoa, Dị ứng - miễn dịch) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 265, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-10')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-10', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-10', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-10', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-10', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-10', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-10', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-10')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-10', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-10', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-10')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-10', N'Tổng đài đặt khám', N'024 3926 10');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-10-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-10-1', N'bv-hn-10', N'Khám Nội tiết, Tiểu đường & Siêu âm tuyến giáp', N'Nội tiết', 290000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-10-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-10-2', N'bv-hn-10', N'Khám Tâm thần học, Rối loạn giấc ngủ & Lo âu', N'Sức khỏe tâm thần', 360000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-10-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-10-3', N'bv-hn-10', N'Khám Mắt chuyên sâu, Đo khúc xạ & Soi đáy mắt', N'Nhãn khoa', 250000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-10' AND [SpecialtyId] = N'noi-tiet')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-10', N'noi-tiet');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-10' AND [SpecialtyId] = N'tam-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-10', N'tam-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-10' AND [SpecialtyId] = N'nhan-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-10', N'nhan-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-10' AND [SpecialtyId] = N'di-ung-mien-dich')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-10', N'di-ung-mien-dich');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-11')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-11', N'bv-hn-tai-mui-hong-ba-dinh', N'HOSPITAL', N'Bệnh viện Tai Mũi Họng & Hô Hấp Ba Đình', N'Chuyên gia đầu ngành Tai Mũi Họng Hà Nội', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-58%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23DC2626%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F87171%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-58%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-58)%22%20filter%3D%22url(%23shadow-58)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ET%C4%90%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 165 Trần Duy Hưng, Phường Trung Hòa, Quận Cầu Giấy, Hà Nội', N'Hà Nội', N'Quận Cầu Giấy', N'Phường Trung Hòa', 21.0285, 105.8447, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Tai Mũi Họng & Hô Hấp Ba Đình và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Tai Mũi Họng & Hô Hấp Ba Đình tọa lạc tại Quận Cầu Giấy, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Hô hấp, Xét nghiệm, Ngoại tiết niệu, Tai - mũi - họng) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 288, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-11')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-11', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-11', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-11', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-11', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-11', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-11', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-11')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-11', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-11', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-11')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-11', N'Tổng đài đặt khám', N'024 3926 27');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-11-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-11-1', N'bv-hn-11', N'Khám Hô hấp, Đo hô hấp ký & Tầm soát hen - COPD', N'Hô hấp', 300000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-11-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-11-2', N'bv-hn-11', N'Gói Xét nghiệm Sinh hóa máu & Tầm soát tổng quát', N'Xét nghiệm', 480000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-11-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-11-3', N'bv-hn-11', N'Khám Ngoại tiết niệu, Sỏi thận & Tuyến tiền liệt', N'Tiết niệu', 310000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-11' AND [SpecialtyId] = N'ho-hap')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-11', N'ho-hap');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-11' AND [SpecialtyId] = N'xet-nghiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-11', N'xet-nghiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-11' AND [SpecialtyId] = N'ngoai-tiet-nieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-11', N'ngoai-tiet-nieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-11' AND [SpecialtyId] = N'tai-mui-hong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-11', N'tai-mui-hong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-12')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-12', N'bv-hn-rang-ham-mat-co-loa', N'HOSPITAL', N'Bệnh viện Răng Hàm Mặt Cổ Loa', N'Nha khoa kỹ thuật cao an toàn tuyệt đối', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-59%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FBBF24%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-59%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-59)%22%20filter%3D%22url(%23shadow-59)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ERL%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 320 Giải Phóng, Phường Bạch Mai, Quận Hai Bà Trưng, Hà Nội', N'Hà Nội', N'Quận Hai Bà Trưng', N'Phường Bạch Mai', 21.037, 105.8732, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Răng Hàm Mặt Cổ Loa và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Răng Hàm Mặt Cổ Loa tọa lạc tại Quận Hai Bà Trưng, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Huyết học, Tâm lý, Ngoại thần kinh, Tim mạch) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 311, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-12')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-12', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-12', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-12', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-12', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-12', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-12', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-12')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-12', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-12', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-12')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-12', N'Tổng đài đặt khám', N'024 3926 44');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-12-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-12-1', N'bv-hn-12', N'Khám Huyết học lâm sàng & Đánh giá đông máu', N'Huyết học', 320000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-12-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-12-2', N'bv-hn-12', N'Tham vấn Tâm lý lâm sàng & Trị liệu nhận thức', N'Tâm lý', 400000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-12-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-12-3', N'bv-hn-12', N'Khám Ngoại thần kinh & Hội chẩn cột sống - sọ não', N'Ngoại thần kinh', 420000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-12' AND [SpecialtyId] = N'huyet-hoc')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-12', N'huyet-hoc');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-12' AND [SpecialtyId] = N'tam-ly')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-12', N'tam-ly');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-12' AND [SpecialtyId] = N'ngoai-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-12', N'ngoai-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-12' AND [SpecialtyId] = N'tim-mach')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-12', N'tim-mach');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-13')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-13', N'bv-hn-noi-tiet-dong-da', N'HOSPITAL', N'Bệnh viện Nội Tiết & Đái Tháo Đường Đống Đa', N'Chẩn đoán sớm - Quản lý bệnh mạn tính toàn diện', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-60%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231A73E8%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2360A5FA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-60%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-60)%22%20filter%3D%22url(%23shadow-60)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EN%C4%90%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 88 Lê Văn Lương, Phường Nhân Chính, Quận Thanh Xuân, Hà Nội', N'Hà Nội', N'Quận Thanh Xuân', N'Phường Nhân Chính', 21.0455, 105.8352, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Nội Tiết & Đái Tháo Đường Đống Đa và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Nội Tiết & Đái Tháo Đường Đống Đa tọa lạc tại Quận Thanh Xuân, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nội thần kinh, Ngôn ngữ trị liệu, Dinh dưỡng, Chấn thương chỉnh hình) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 334, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-13')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-13', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-13', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-13', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-13', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-13', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-13', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-13')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-13', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-13', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-13')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-13', N'Tổng đài đặt khám', N'024 3926 61');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-13-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-13-1', N'bv-hn-13', N'Khám Nội thần kinh, Đau đầu mạn & Tầm soát đột quỵ', N'Thần kinh', 380000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-13-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-13-2', N'bv-hn-13', N'Đánh giá & Can thiệp Ngôn ngữ trị liệu', N'Ngôn ngữ trị liệu', 290000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-13-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-13-3', N'bv-hn-13', N'Khám Dinh dưỡng & Thiết kế thực đơn bệnh lý', N'Dinh dưỡng', 240000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-13' AND [SpecialtyId] = N'noi-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-13', N'noi-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-13' AND [SpecialtyId] = N'ngon-ngu-tri-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-13', N'ngon-ngu-tri-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-13' AND [SpecialtyId] = N'dinh-duong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-13', N'dinh-duong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-13' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-13', N'chan-thuong-chinh-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-14')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-14', N'bv-hn-than-kinh-hai-ba-trung', N'HOSPITAL', N'Bệnh viện Thần Kinh & Đột Quỵ Hai Bà Trưng', N'Giờ vàng cấp cứu đột quỵ 24/7', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-61%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230D9488%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232DD4BF%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-61%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-61)%22%20filter%3D%22url(%23shadow-61)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETT%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 134 Quang Trung, Phường Văn Quán, Quận Hà Đông, Hà Nội', N'Hà Nội', N'Quận Hà Đông', N'Phường Văn Quán', 21.054, 105.8637, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Thần Kinh & Đột Quỵ Hai Bà Trưng và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Thần Kinh & Đột Quỵ Hai Bà Trưng tọa lạc tại Quận Hà Đông, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Phục hồi chức năng, Vô sinh hiếm muộn, Phẫu thuật tạo hình, Ngoại tổng quát) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 357, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-14')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-14', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-14', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-14', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-14', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-14', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-14', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-14')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-14', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-14', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-14')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-14', N'Tổng đài đặt khám', N'024 3926 78');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-14-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-14-1', N'bv-hn-14', N'Khám & Vật lý trị liệu Phục hồi chức năng vận động', N'Phục hồi chức năng', 270000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-14-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-14-2', N'bv-hn-14', N'Khám & Tư vấn Hỗ trợ sinh sản IUI / IVF', N'Hiếm muộn', 450000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-14-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-14-3', N'bv-hn-14', N'Tư vấn Phẫu thuật tạo hình & Điều trị sẹo chuyên sâu', N'Tạo hình thẩm mỹ', 400000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-14' AND [SpecialtyId] = N'phuc-hoi-chuc-nang')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-14', N'phuc-hoi-chuc-nang');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-14' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-14', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-14' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-14', N'phau-thuat-tao-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-14' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-14', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-15')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-15', N'bv-hn-ha-dong-quoc-te', N'HOSPITAL', N'Bệnh viện Đa khoa Hà Đông Quốc tế', N'Chăm sóc sức khỏe toàn diện phía Tây Thủ đô', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-62%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%237C3AED%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23A78BFA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-62%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-62)%22%20filter%3D%22url(%23shadow-62)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EHT%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 104 Ngọc Khánh, Phường Kim Mã, Quận Ba Đình, Hà Nội', N'Hà Nội', N'Quận Ba Đình', N'Phường Kim Mã', 21.003, 105.8257, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Hà Đông Quốc tế và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Hà Đông Quốc tế tọa lạc tại Quận Ba Đình, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Y học cổ truyền, Lao - bệnh phổi, Sản phụ khoa, Răng - Hàm - Mặt) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 380, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-15')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-15', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-15', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-15', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-15', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-15', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-15', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-15')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-15', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-15', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-15')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-15', N'Tổng đài đặt khám', N'024 3926 95');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-15-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-15-1', N'bv-hn-15', N'Khám Đông y bắt mạch, Châm cứu & Cấy chỉ', N'Y học cổ truyền', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-15-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-15-2', N'bv-hn-15', N'Khám Lao - Bệnh phổi & Chụp X-Quang ngực thẳng', N'Bệnh phổi', 280000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-15-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-15-3', N'bv-hn-15', N'Khám Sản Phụ khoa & Siêu âm thai 4D', N'Sản phụ khoa', 320000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-15' AND [SpecialtyId] = N'y-hoc-co-truyen')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-15', N'y-hoc-co-truyen');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-15' AND [SpecialtyId] = N'lao-benh-phoi')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-15', N'lao-benh-phoi');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-15' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-15', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-15' AND [SpecialtyId] = N'rang-ham-mat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-15', N'rang-ham-mat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-16')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-16', N'bv-hn-huyet-hoc-long-bien', N'HOSPITAL', N'Bệnh viện Huyết Học & Truyền Nhiễm Long Biên', N'Chính xác trong từng kết quả cận lâm sàng', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-63%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232563EB%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2338BDF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-63%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-63)%22%20filter%3D%22url(%23shadow-63)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EHB%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 58 Hai Bà Trưng, Phường Tràng Tiền, Quận Hoàn Kiếm, Hà Nội', N'Hà Nội', N'Quận Hoàn Kiếm', N'Phường Tràng Tiền', 21.0115, 105.8542, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Huyết Học & Truyền Nhiễm Long Biên và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Huyết Học & Truyền Nhiễm Long Biên tọa lạc tại Quận Hoàn Kiếm, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Y học thể thao, Nhãn khoa, Tiêu hoá, Nội thận) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 403, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-16')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-16', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-16', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-16', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-16', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-16', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-16', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-16')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-16', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-16', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-16')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-16', N'Tổng đài đặt khám', N'024 3927 12');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-16-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-16-1', N'bv-hn-16', N'Khám Chấn thương thể thao & Phục hồi dây chằng', N'Y học thể thao', 340000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-16-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-16-2', N'bv-hn-16', N'Khám Mắt chuyên sâu, Đo khúc xạ & Soi đáy mắt', N'Nhãn khoa', 250000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-16-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-16-3', N'bv-hn-16', N'Khám Tiêu hoá - Gan mật & Tư vấn nội soi', N'Tiêu hoá', 300000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-16' AND [SpecialtyId] = N'y-hoc-the-thao')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-16', N'y-hoc-the-thao');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-16' AND [SpecialtyId] = N'nhan-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-16', N'nhan-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-16' AND [SpecialtyId] = N'tieu-hoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-16', N'tieu-hoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-16' AND [SpecialtyId] = N'noi-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-16', N'noi-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-17')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-17', N'bv-hn-yhct-ngoc-ha', N'HOSPITAL', N'Bệnh viện Y Học Cổ Truyền Ngọc Hà', N'Kế thừa y học dân tộc kết hợp phục hồi chức năng', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-64%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23059669%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2334D399%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-64%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-64)%22%20filter%3D%22url(%23shadow-64)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EYH%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 216 Chùa Láng, Phường Láng Thượng, Quận Đống Đa, Hà Nội', N'Hà Nội', N'Quận Đống Đa', N'Phường Láng Thượng', 21.02, 105.8827, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Y Học Cổ Truyền Ngọc Hà và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Y Học Cổ Truyền Ngọc Hà tọa lạc tại Quận Đống Đa, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nam khoa, Ngoại tiết niệu, Dị ứng - miễn dịch, Tâm thần) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 426, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-17')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-17', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-17', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-17', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-17', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-17', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-17', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-17')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-17', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-17', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-17')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-17', N'Tổng đài đặt khám', N'024 3927 29');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-17-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-17-1', N'bv-hn-17', N'Khám Nam khoa & Sức khỏe sinh sản nam giới', N'Nam khoa', 330000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-17-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-17-2', N'bv-hn-17', N'Khám Ngoại tiết niệu, Sỏi thận & Tuyến tiền liệt', N'Tiết niệu', 310000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-17-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-17-3', N'bv-hn-17', N'Tầm soát Dị ứng & Test dị nguyên', N'Dị ứng - Miễn dịch', 350000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-17' AND [SpecialtyId] = N'nam-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-17', N'nam-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-17' AND [SpecialtyId] = N'ngoai-tiet-nieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-17', N'ngoai-tiet-nieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-17' AND [SpecialtyId] = N'di-ung-mien-dich')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-17', N'di-ung-mien-dich');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-17' AND [SpecialtyId] = N'tam-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-17', N'tam-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-18')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-18', N'bv-hn-lao-khoa-tay-ho', N'HOSPITAL', N'Bệnh viện Lão Khoa & Dinh Dưỡng Tây Hồ', N'Nâng cao chất lượng sống người cao tuổi', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-65%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EA580C%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FB923C%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-65%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-65)%22%20filter%3D%22url(%23shadow-65)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ELH%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 165 Trần Duy Hưng, Phường Trung Hòa, Quận Cầu Giấy, Hà Nội', N'Hà Nội', N'Quận Cầu Giấy', N'Phường Trung Hòa', 21.0285, 105.8447, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Lão Khoa & Dinh Dưỡng Tây Hồ và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Lão Khoa & Dinh Dưỡng Tây Hồ tọa lạc tại Quận Cầu Giấy, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Chẩn đoán hình ảnh, Ngoại thần kinh, Tai - mũi - họng, Xét nghiệm) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 449, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-18')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-18', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-18', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-18', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-18', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-18', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-18', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-18')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-18', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-18', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-18')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-18', N'Tổng đài đặt khám', N'024 3927 46');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-18-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-18-1', N'bv-hn-18', N'Chụp MRI / CT Scanner đa lát cắt & Siêu âm màu', N'Chẩn đoán hình ảnh', 1450000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-18-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-18-2', N'bv-hn-18', N'Khám Ngoại thần kinh & Hội chẩn cột sống - sọ não', N'Ngoại thần kinh', 420000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-18-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-18-3', N'bv-hn-18', N'Khám Tai Mũi Họng & Nội soi ống mềm', N'Tai Mũi Họng', 260000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-18' AND [SpecialtyId] = N'chan-doan-hinh-anh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-18', N'chan-doan-hinh-anh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-18' AND [SpecialtyId] = N'ngoai-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-18', N'ngoai-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-18' AND [SpecialtyId] = N'tai-mui-hong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-18', N'tai-mui-hong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-18' AND [SpecialtyId] = N'xet-nghiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-18', N'xet-nghiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-19')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-19', N'bv-hn-nam-khoa-hong-ha', N'HOSPITAL', N'Bệnh viện Nam Khoa & Hiếm Muộn Hồng Hà', N'Đồng hành giải pháp sinh sản hiện đại', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-66%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23818CF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-66%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-66)%22%20filter%3D%22url(%23shadow-66)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ENH%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 320 Giải Phóng, Phường Bạch Mai, Quận Hai Bà Trưng, Hà Nội', N'Hà Nội', N'Quận Hai Bà Trưng', N'Phường Bạch Mai', 21.037, 105.8732, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Nam Khoa & Hiếm Muộn Hồng Hà và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Nam Khoa & Hiếm Muộn Hồng Hà tọa lạc tại Quận Hai Bà Trưng, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nội tổng quát, Dinh dưỡng, Tim mạch, Tâm lý) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 472, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-19')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-19', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-19', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-19', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-19', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-19', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-19', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-19')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-19', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-19', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-19')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-19', N'Tổng đài đặt khám', N'024 3927 63');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-19-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-19-1', N'bv-hn-19', N'Khám Nội tổng quát & Sàng lọc bệnh lý mạn tính', N'Nội tổng quát', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-19-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-19-2', N'bv-hn-19', N'Khám Dinh dưỡng & Thiết kế thực đơn bệnh lý', N'Dinh dưỡng', 240000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-19-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-19-3', N'bv-hn-19', N'Khám Tim mạch, ECG & Siêu âm Doppler tim', N'Tim mạch', 420000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-19' AND [SpecialtyId] = N'noi-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-19', N'noi-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-19' AND [SpecialtyId] = N'dinh-duong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-19', N'dinh-duong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-19' AND [SpecialtyId] = N'tim-mach')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-19', N'tim-mach');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-19' AND [SpecialtyId] = N'tam-ly')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-19', N'tam-ly');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-20')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-20', N'bv-hn-than-tiet-nieu-viet-duc-nam', N'HOSPITAL', N'Bệnh viện Thận & Tiết Niệu Việt Đức Nam', N'Công nghệ tán sỏi laser ít xâm lấn', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-67%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230891B2%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2322D3EE%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-67%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-67)%22%20filter%3D%22url(%23shadow-67)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETN%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 88 Lê Văn Lương, Phường Nhân Chính, Quận Thanh Xuân, Hà Nội', N'Hà Nội', N'Quận Thanh Xuân', N'Phường Nhân Chính', 21.0455, 105.8352, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Thận & Tiết Niệu Việt Đức Nam và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Thận & Tiết Niệu Việt Đức Nam tọa lạc tại Quận Thanh Xuân, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Ngoại lồng ngực - mạch máu, Phẫu thuật tạo hình, Chấn thương chỉnh hình, Ngôn ngữ trị liệu) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 495, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-20')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-20', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-20', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-20', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-20', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-20', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-20', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-20')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-20', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-20', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-20')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-20', N'Tổng đài đặt khám', N'024 3927 80');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-20-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-20-1', N'bv-hn-20', N'Khám Mạch máu ngoại biên & Suy giãn tĩnh mạch', N'Lồng ngực - Mạch máu', 360000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-20-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-20-2', N'bv-hn-20', N'Tư vấn Phẫu thuật tạo hình & Điều trị sẹo chuyên sâu', N'Tạo hình thẩm mỹ', 400000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-20-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-20-3', N'bv-hn-20', N'Khám Chấn thương chỉnh hình & Tư vấn thay khớp', N'Chỉnh hình', 350000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-20' AND [SpecialtyId] = N'ngoai-long-nguc-mach-mau')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-20', N'ngoai-long-nguc-mach-mau');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-20' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-20', N'phau-thuat-tao-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-20' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-20', N'chan-thuong-chinh-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-20' AND [SpecialtyId] = N'ngon-ngu-tri-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-20', N'ngon-ngu-tri-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-hn-21')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-hn-21', N'bv-hn-da-khoa-hoang-mai', N'HOSPITAL', N'Bệnh viện Đa khoa Hoàng Mai', N'Chuyên nghiệp - Minh bạch - Tận tình', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-68%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23DC2626%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F87171%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-68%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-68)%22%20filter%3D%22url(%23shadow-68)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EHM%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 134 Quang Trung, Phường Văn Quán, Quận Hà Đông, Hà Nội', N'Hà Nội', N'Quận Hà Đông', N'Phường Văn Quán', 21.054, 105.8637, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Hoàng Mai và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Hoàng Mai tọa lạc tại Quận Hà Đông, Hà Nội, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nhi khoa, Sản phụ khoa, Ngoại tổng quát, Vô sinh hiếm muộn) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 518, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-hn-21')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-21', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-21', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-21', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-21', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-21', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-hn-21', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-hn-21')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-21', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-hn-21', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-hn-21')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-hn-21', N'Tổng đài đặt khám', N'024 3927 97');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-21-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-21-1', N'bv-hn-21', N'Khám Nhi khoa tổng quát & Hô hấp trẻ em', N'Nhi khoa', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-21-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-21-2', N'bv-hn-21', N'Khám Sản Phụ khoa & Siêu âm thai 4D', N'Sản phụ khoa', 320000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-hn-21-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-hn-21-3', N'bv-hn-21', N'Khám Ngoại tổng quát & Hội chẩn phẫu thuật nội soi', N'Ngoại khoa', 300000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-21' AND [SpecialtyId] = N'nhi-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-21', N'nhi-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-21' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-21', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-21' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-21', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-hn-21' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-hn-21', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-1')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-1', N'bv-dn-quoc-te-song-han', N'HOSPITAL', N'Bệnh viện Đa khoa Quốc tế Sông Hàn', N'Trung tâm y tế hiện đại nhất miền Trung', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-69%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FBBF24%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-69%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-69)%22%20filter%3D%22url(%23shadow-69)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EQH%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 72 Bạch Đằng, Phường Hải Châu I, Quận Hải Châu, Đà Nẵng', N'Đà Nẵng', N'Quận Hải Châu', N'Phường Hải Châu I', 16.0289, 108.1737, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Quốc tế Sông Hàn và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Quốc tế Sông Hàn tọa lạc tại Quận Hải Châu, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nhi khoa, Sản phụ khoa, Ngoại tổng quát, Vô sinh hiếm muộn) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 541, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-1', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-1', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-1', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-1', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-1', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-1', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-1', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-1', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-1', N'Tổng đài đặt khám', N'0236 3828 14');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-1-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-1-1', N'bv-dn-1', N'Khám Nhi khoa tổng quát & Hô hấp trẻ em', N'Nhi khoa', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-1-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-1-2', N'bv-dn-1', N'Khám Sản Phụ khoa & Siêu âm thai 4D', N'Sản phụ khoa', 320000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-1-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-1-3', N'bv-dn-1', N'Khám Ngoại tổng quát & Hội chẩn phẫu thuật nội soi', N'Ngoại khoa', 300000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-1' AND [SpecialtyId] = N'nhi-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-1', N'nhi-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-1' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-1', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-1' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-1', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-1' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-1', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-2')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-2', N'bv-dn-tim-mach-hai-chau', N'HOSPITAL', N'Bệnh viện Chuyên khoa Tim Mạch Hải Châu', N'Chăm sóc tim mạch chuyên sâu chuẩn quốc tế', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-70%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231A73E8%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2360A5FA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-70%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-70)%22%20filter%3D%22url(%23shadow-70)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETC%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 210 Điện Biên Phủ, Phường Chính Gián, Quận Thanh Khê, Đà Nẵng', N'Đà Nẵng', N'Quận Thanh Khê', N'Phường Chính Gián', 16.0374, 108.2022, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Chuyên khoa Tim Mạch Hải Châu và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Chuyên khoa Tim Mạch Hải Châu tọa lạc tại Quận Thanh Khê, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Da liễu, Tiêu hoá, Răng - Hàm - Mặt, Lao - bệnh phổi) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 564, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-2', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-2', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-2', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-2', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-2', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-2', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-2', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-2', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-2', N'Tổng đài đặt khám', N'0236 3828 31');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-2-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-2-1', N'bv-dn-2', N'Khám Da liễu chuyên sâu & Soi da', N'Da liễu', 250000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-2-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-2-2', N'bv-dn-2', N'Khám Tiêu hoá - Gan mật & Tư vấn nội soi', N'Tiêu hoá', 300000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-2-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-2-3', N'bv-dn-2', N'Khám Răng Hàm Mặt & Chụp phim toàn hàm Panorama', N'Răng Hàm Mặt', 240000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-2' AND [SpecialtyId] = N'da-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-2', N'da-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-2' AND [SpecialtyId] = N'tieu-hoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-2', N'tieu-hoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-2' AND [SpecialtyId] = N'rang-ham-mat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-2', N'rang-ham-mat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-2' AND [SpecialtyId] = N'lao-benh-phoi')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-2', N'lao-benh-phoi');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-3')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-3', N'bv-dn-phu-san-nhi-da-nang-moi', N'HOSPITAL', N'Bệnh viện Phụ Sản & Nhi Đà Nẵng Mới', N'An toàn sinh nở - Nâng bước trẻ thơ', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-71%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230D9488%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232DD4BF%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-71%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-71)%22%20filter%3D%22url(%23shadow-71)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EPM%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 45 Ngô Quyền, Phường An Hải Bắc, Quận Sơn Trà, Đà Nẵng', N'Đà Nẵng', N'Quận Sơn Trà', N'Phường An Hải Bắc', 16.0459, 108.2307, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Phụ Sản & Nhi Đà Nẵng Mới và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Phụ Sản & Nhi Đà Nẵng Mới tọa lạc tại Quận Sơn Trà, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Cơ xương khớp, Dị ứng - miễn dịch, Nội thận, Nhãn khoa) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 587, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-3', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-3', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-3', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-3', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-3', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-3', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-3', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-3', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-3', N'Tổng đài đặt khám', N'0236 3828 48');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-3-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-3-1', N'bv-dn-3', N'Khám Cơ xương khớp & Đo loãng xương', N'Cơ xương khớp', 280000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-3-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-3-2', N'bv-dn-3', N'Tầm soát Dị ứng & Test dị nguyên', N'Dị ứng - Miễn dịch', 350000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-3-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-3-3', N'bv-dn-3', N'Khám Nội thận, Tiết niệu & Đánh giá chức năng lọc cầu thận', N'Nội thận', 310000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-3' AND [SpecialtyId] = N'co-xuong-khop')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-3', N'co-xuong-khop');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-3' AND [SpecialtyId] = N'di-ung-mien-dich')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-3', N'di-ung-mien-dich');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-3' AND [SpecialtyId] = N'noi-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-3', N'noi-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-3' AND [SpecialtyId] = N'nhan-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-3', N'nhan-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-4')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-4', N'bv-dn-da-khoa-son-tra', N'HOSPITAL', N'Bệnh viện Đa khoa Sơn Trà', N'Phục vụ tận tâm - Khám chữa bệnh BHYT nhanh', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-72%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%237C3AED%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23A78BFA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-72%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-72)%22%20filter%3D%22url(%23shadow-72)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EST%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 118 Lê Văn Hiến, Phường Khuê Mỹ, Quận Ngũ Hành Sơn, Đà Nẵng', N'Đà Nẵng', N'Quận Ngũ Hành Sơn', N'Phường Khuê Mỹ', 16.0544, 108.1927, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Sơn Trà và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Sơn Trà tọa lạc tại Quận Ngũ Hành Sơn, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Gây mê hồi sức, Tai - mũi - họng, Tâm thần, Ngoại tiết niệu) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 610, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-4')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-4', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-4', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-4', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-4', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-4', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-4', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-4')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-4', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-4', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-4')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-4', N'Tổng đài đặt khám', N'0236 3828 65');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-4-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-4-1', N'bv-dn-4', N'Khám tiền mê & Tư vấn giảm đau sau phẫu thuật', N'Gây mê hồi sức', 300000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-4-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-4-2', N'bv-dn-4', N'Khám Tai Mũi Họng & Nội soi ống mềm', N'Tai Mũi Họng', 260000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-4-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-4-3', N'bv-dn-4', N'Khám Tâm thần học, Rối loạn giấc ngủ & Lo âu', N'Sức khỏe tâm thần', 360000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-4' AND [SpecialtyId] = N'gay-me-hoi-suc')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-4', N'gay-me-hoi-suc');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-4' AND [SpecialtyId] = N'tai-mui-hong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-4', N'tai-mui-hong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-4' AND [SpecialtyId] = N'tam-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-4', N'tam-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-4' AND [SpecialtyId] = N'ngoai-tiet-nieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-4', N'ngoai-tiet-nieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-5')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-5', N'bv-dn-chinh-hinh-ngu-hanh-son', N'HOSPITAL', N'Bệnh viện Chấn Thương Chỉnh Hình Ngũ Hành Sơn', N'Điều trị chấn thương thể thao & cột sống', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-73%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232563EB%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2338BDF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-73%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-73)%22%20filter%3D%22url(%23shadow-73)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ECS%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 306 Tôn Đức Thắng, Phường Hòa Khánh Bắc, Quận Liên Chiểu, Đà Nẵng', N'Đà Nẵng', N'Quận Liên Chiểu', N'Phường Hòa Khánh Bắc', 16.0629, 108.2212, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Chấn Thương Chỉnh Hình Ngũ Hành Sơn và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Chấn Thương Chỉnh Hình Ngũ Hành Sơn tọa lạc tại Quận Liên Chiểu, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Ung bướu, Tim mạch, Xét nghiệm, Ngoại thần kinh) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 113, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-5')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-5', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-5', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-5', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-5', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-5', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-5', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-5')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-5', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-5', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-5')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-5', N'Tổng đài đặt khám', N'0236 3828 82');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-5-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-5-1', N'bv-dn-5', N'Tầm soát Ung thư sớm & Hội chẩn chuyên khoa', N'Ung bướu', 500000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-5-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-5-2', N'bv-dn-5', N'Khám Tim mạch, ECG & Siêu âm Doppler tim', N'Tim mạch', 420000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-5-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-5-3', N'bv-dn-5', N'Gói Xét nghiệm Sinh hóa máu & Tầm soát tổng quát', N'Xét nghiệm', 480000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-5' AND [SpecialtyId] = N'ung-buou')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-5', N'ung-buou');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-5' AND [SpecialtyId] = N'tim-mach')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-5', N'tim-mach');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-5' AND [SpecialtyId] = N'xet-nghiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-5', N'xet-nghiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-5' AND [SpecialtyId] = N'ngoai-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-5', N'ngoai-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-6')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-6', N'bv-dn-ung-buou-mien-trung', N'HOSPITAL', N'Bệnh viện Ung Bướu & Xạ Trị Miền Trung', N'Chẩn đoán hình ảnh đa lát cắt hiện đại', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-74%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23059669%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2334D399%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-74%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-74)%22%20filter%3D%22url(%23shadow-74)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EUT%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 95 Cách Mạng Tháng Tám, Phường Khuê Trung, Quận Cẩm Lệ, Đà Nẵng', N'Đà Nẵng', N'Quận Cẩm Lệ', N'Phường Khuê Trung', 16.0714, 108.1832, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Ung Bướu & Xạ Trị Miền Trung và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Ung Bướu & Xạ Trị Miền Trung tọa lạc tại Quận Cẩm Lệ, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Lão khoa, Chấn thương chỉnh hình, Tâm lý, Dinh dưỡng) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 136, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-6')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-6', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-6', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-6', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-6', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-6', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-6', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-6')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-6', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-6', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-6')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-6', N'Tổng đài đặt khám', N'0236 3828 99');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-6-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-6-1', N'bv-dn-6', N'Khám Lão khoa toàn diện cho người cao tuổi', N'Lão khoa', 280000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-6-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-6-2', N'bv-dn-6', N'Khám Chấn thương chỉnh hình & Tư vấn thay khớp', N'Chỉnh hình', 350000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-6-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-6-3', N'bv-dn-6', N'Tham vấn Tâm lý lâm sàng & Trị liệu nhận thức', N'Tâm lý', 400000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-6' AND [SpecialtyId] = N'lao-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-6', N'lao-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-6' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-6', N'chan-thuong-chinh-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-6' AND [SpecialtyId] = N'tam-ly')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-6', N'tam-ly');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-6' AND [SpecialtyId] = N'dinh-duong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-6', N'dinh-duong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-7')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-7', N'bv-dn-mat-bach-dang', N'HOSPITAL', N'Bệnh viện Mắt & Nhãn Khoa Bạch Đằng', N'Bảo vệ thị lực cho mọi lứa tuổi', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-75%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EA580C%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FB923C%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-75%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-75)%22%20filter%3D%22url(%23shadow-75)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EM%C4%90%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 72 Bạch Đằng, Phường Hải Châu I, Quận Hải Châu, Đà Nẵng', N'Đà Nẵng', N'Quận Hải Châu', N'Phường Hải Châu I', 16.0799, 108.2117, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Mắt & Nhãn Khoa Bạch Đằng và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Mắt & Nhãn Khoa Bạch Đằng tọa lạc tại Quận Hải Châu, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Hồi sức cấp cứu, Ngoại tổng quát, Ngôn ngữ trị liệu, Phẫu thuật tạo hình) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 159, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-7')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-7', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-7', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-7', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-7', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-7', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-7', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-7')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-7', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-7', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-7')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-7', N'Tổng đài đặt khám', N'0236 3829 16');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-7-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-7-1', N'bv-dn-7', N'Khám sàng lọc cấp cứu & Đánh giá chức năng sống', N'Cấp cứu', 320000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-7-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-7-2', N'bv-dn-7', N'Khám Ngoại tổng quát & Hội chẩn phẫu thuật nội soi', N'Ngoại khoa', 300000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-7-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-7-3', N'bv-dn-7', N'Đánh giá & Can thiệp Ngôn ngữ trị liệu', N'Ngôn ngữ trị liệu', 290000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-7' AND [SpecialtyId] = N'hoi-suc-cap-cuu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-7', N'hoi-suc-cap-cuu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-7' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-7', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-7' AND [SpecialtyId] = N'ngon-ngu-tri-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-7', N'ngon-ngu-tri-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-7' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-7', N'phau-thuat-tao-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-8')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-8', N'bv-dn-da-khoa-thanh-khe', N'HOSPITAL', N'Bệnh viện Đa khoa Thanh Khê', N'Gần dân - Tận tụy - Hiệu quả', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-76%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23818CF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-76%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-76)%22%20filter%3D%22url(%23shadow-76)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETK%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 210 Điện Biên Phủ, Phường Chính Gián, Quận Thanh Khê, Đà Nẵng', N'Đà Nẵng', N'Quận Thanh Khê', N'Phường Chính Gián', 16.0289, 108.1737, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Thanh Khê và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Thanh Khê tọa lạc tại Quận Thanh Khê, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Y học dự phòng, Răng - Hàm - Mặt, Vô sinh hiếm muộn, Sản phụ khoa) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 182, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-8')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-8', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-8', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-8', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-8', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-8', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-8', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-8')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-8', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-8', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-8')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-8', N'Tổng đài đặt khám', N'0236 3829 33');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-8-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-8-1', N'bv-dn-8', N'Tư vấn Y học dự phòng & Kiểm tra sức khỏe định kỳ', N'Dự phòng', 200000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-8-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-8-2', N'bv-dn-8', N'Khám Răng Hàm Mặt & Chụp phim toàn hàm Panorama', N'Răng Hàm Mặt', 240000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-8-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-8-3', N'bv-dn-8', N'Khám & Tư vấn Hỗ trợ sinh sản IUI / IVF', N'Hiếm muộn', 450000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-8' AND [SpecialtyId] = N'y-hoc-du-phong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-8', N'y-hoc-du-phong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-8' AND [SpecialtyId] = N'rang-ham-mat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-8', N'rang-ham-mat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-8' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-8', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-8' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-8', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-9')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-9', N'bv-dn-tieu-hoa-cam-le', N'HOSPITAL', N'Bệnh viện Tiêu Hóa & Gan Mật Cẩm Lệ', N'Nội soi tiêu hóa gây mê êm ái', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-77%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230891B2%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2322D3EE%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-77%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-77)%22%20filter%3D%22url(%23shadow-77)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETL%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 45 Ngô Quyền, Phường An Hải Bắc, Quận Sơn Trà, Đà Nẵng', N'Đà Nẵng', N'Quận Sơn Trà', N'Phường An Hải Bắc', 16.0374, 108.2022, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Tiêu Hóa & Gan Mật Cẩm Lệ và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Tiêu Hóa & Gan Mật Cẩm Lệ tọa lạc tại Quận Sơn Trà, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Truyền nhiễm, Nội thận, Lao - bệnh phổi, Tiêu hoá) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 205, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-9')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-9', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-9', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-9', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-9', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-9', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-9', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-9')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-9', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-9', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-9')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-9', N'Tổng đài đặt khám', N'0236 3829 50');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-9-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-9-1', N'bv-dn-9', N'Khám Bệnh truyền nhiễm, Viêm gan B - C & Sốt xuất huyết', N'Truyền nhiễm', 260000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-9-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-9-2', N'bv-dn-9', N'Khám Nội thận, Tiết niệu & Đánh giá chức năng lọc cầu thận', N'Nội thận', 310000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-9-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-9-3', N'bv-dn-9', N'Khám Lao - Bệnh phổi & Chụp X-Quang ngực thẳng', N'Bệnh phổi', 280000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-9' AND [SpecialtyId] = N'truyen-nhiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-9', N'truyen-nhiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-9' AND [SpecialtyId] = N'noi-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-9', N'noi-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-9' AND [SpecialtyId] = N'lao-benh-phoi')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-9', N'lao-benh-phoi');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-9' AND [SpecialtyId] = N'tieu-hoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-9', N'tieu-hoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-10')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-10', N'bv-dn-da-lieu-my-khe', N'HOSPITAL', N'Bệnh viện Da Liễu & Thẩm Mỹ Mỹ Khê', N'Điều trị da liễu chuẩn y khoa Đà Nẵng', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-78%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23DC2626%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F87171%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-78%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-78)%22%20filter%3D%22url(%23shadow-78)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EDK%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 118 Lê Văn Hiến, Phường Khuê Mỹ, Quận Ngũ Hành Sơn, Đà Nẵng', N'Đà Nẵng', N'Quận Ngũ Hành Sơn', N'Phường Khuê Mỹ', 16.0459, 108.2307, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Da Liễu & Thẩm Mỹ Mỹ Khê và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Da Liễu & Thẩm Mỹ Mỹ Khê tọa lạc tại Quận Ngũ Hành Sơn, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nội tiết, Tâm thần, Nhãn khoa, Dị ứng - miễn dịch) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 228, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-10')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-10', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-10', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-10', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-10', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-10', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-10', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-10')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-10', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-10', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-10')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-10', N'Tổng đài đặt khám', N'0236 3829 67');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-10-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-10-1', N'bv-dn-10', N'Khám Nội tiết, Tiểu đường & Siêu âm tuyến giáp', N'Nội tiết', 290000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-10-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-10-2', N'bv-dn-10', N'Khám Tâm thần học, Rối loạn giấc ngủ & Lo âu', N'Sức khỏe tâm thần', 360000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-10-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-10-3', N'bv-dn-10', N'Khám Mắt chuyên sâu, Đo khúc xạ & Soi đáy mắt', N'Nhãn khoa', 250000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-10' AND [SpecialtyId] = N'noi-tiet')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-10', N'noi-tiet');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-10' AND [SpecialtyId] = N'tam-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-10', N'tam-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-10' AND [SpecialtyId] = N'nhan-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-10', N'nhan-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-10' AND [SpecialtyId] = N'di-ung-mien-dich')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-10', N'di-ung-mien-dich');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-11')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-11', N'bv-dn-tai-mui-hong-lien-chieu', N'HOSPITAL', N'Bệnh viện Tai Mũi Họng & Hô Hấp Liên Chiểu', N'Thăm khám chính xác - Điều trị dứt điểm', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-79%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FBBF24%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-79%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-79)%22%20filter%3D%22url(%23shadow-79)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETC%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 306 Tôn Đức Thắng, Phường Hòa Khánh Bắc, Quận Liên Chiểu, Đà Nẵng', N'Đà Nẵng', N'Quận Liên Chiểu', N'Phường Hòa Khánh Bắc', 16.0544, 108.1927, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Tai Mũi Họng & Hô Hấp Liên Chiểu và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Tai Mũi Họng & Hô Hấp Liên Chiểu tọa lạc tại Quận Liên Chiểu, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Hô hấp, Xét nghiệm, Ngoại tiết niệu, Tai - mũi - họng) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 251, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-11')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-11', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-11', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-11', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-11', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-11', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-11', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-11')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-11', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-11', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-11')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-11', N'Tổng đài đặt khám', N'0236 3829 84');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-11-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-11-1', N'bv-dn-11', N'Khám Hô hấp, Đo hô hấp ký & Tầm soát hen - COPD', N'Hô hấp', 300000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-11-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-11-2', N'bv-dn-11', N'Gói Xét nghiệm Sinh hóa máu & Tầm soát tổng quát', N'Xét nghiệm', 480000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-11-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-11-3', N'bv-dn-11', N'Khám Ngoại tiết niệu, Sỏi thận & Tuyến tiền liệt', N'Tiết niệu', 310000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-11' AND [SpecialtyId] = N'ho-hap')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-11', N'ho-hap');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-11' AND [SpecialtyId] = N'xet-nghiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-11', N'xet-nghiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-11' AND [SpecialtyId] = N'ngoai-tiet-nieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-11', N'ngoai-tiet-nieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-11' AND [SpecialtyId] = N'tai-mui-hong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-11', N'tai-mui-hong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-12')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-12', N'bv-dn-rang-ham-mat-cau-rong', N'HOSPITAL', N'Bệnh viện Răng Hàm Mặt Cầu Rồng', N'Nha khoa thẩm mỹ & phẫu thuật hàm mặt', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-80%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231A73E8%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2360A5FA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-80%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-80)%22%20filter%3D%22url(%23shadow-80)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ERR%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 95 Cách Mạng Tháng Tám, Phường Khuê Trung, Quận Cẩm Lệ, Đà Nẵng', N'Đà Nẵng', N'Quận Cẩm Lệ', N'Phường Khuê Trung', 16.0629, 108.2212, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Răng Hàm Mặt Cầu Rồng và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Răng Hàm Mặt Cầu Rồng tọa lạc tại Quận Cẩm Lệ, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Huyết học, Tâm lý, Ngoại thần kinh, Tim mạch) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 274, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-12')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-12', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-12', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-12', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-12', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-12', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-12', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-12')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-12', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-12', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-12')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-12', N'Tổng đài đặt khám', N'0236 3830 01');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-12-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-12-1', N'bv-dn-12', N'Khám Huyết học lâm sàng & Đánh giá đông máu', N'Huyết học', 320000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-12-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-12-2', N'bv-dn-12', N'Tham vấn Tâm lý lâm sàng & Trị liệu nhận thức', N'Tâm lý', 400000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-12-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-12-3', N'bv-dn-12', N'Khám Ngoại thần kinh & Hội chẩn cột sống - sọ não', N'Ngoại thần kinh', 420000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-12' AND [SpecialtyId] = N'huyet-hoc')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-12', N'huyet-hoc');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-12' AND [SpecialtyId] = N'tam-ly')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-12', N'tam-ly');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-12' AND [SpecialtyId] = N'ngoai-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-12', N'ngoai-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-12' AND [SpecialtyId] = N'tim-mach')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-12', N'tim-mach');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-13')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-13', N'bv-dn-noi-tiet-hoa-cuong', N'HOSPITAL', N'Bệnh viện Nội Tiết & Đái Tháo Đường Hòa Cường', N'Theo dõi đường huyết & tuyến giáp trọn đời', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-81%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230D9488%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232DD4BF%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-81%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-81)%22%20filter%3D%22url(%23shadow-81)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ENC%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 72 Bạch Đằng, Phường Hải Châu I, Quận Hải Châu, Đà Nẵng', N'Đà Nẵng', N'Quận Hải Châu', N'Phường Hải Châu I', 16.0714, 108.1832, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Nội Tiết & Đái Tháo Đường Hòa Cường và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Nội Tiết & Đái Tháo Đường Hòa Cường tọa lạc tại Quận Hải Châu, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nội thần kinh, Ngôn ngữ trị liệu, Dinh dưỡng, Chấn thương chỉnh hình) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 297, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-13')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-13', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-13', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-13', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-13', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-13', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-13', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-13')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-13', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-13', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-13')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-13', N'Tổng đài đặt khám', N'0236 3830 18');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-13-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-13-1', N'bv-dn-13', N'Khám Nội thần kinh, Đau đầu mạn & Tầm soát đột quỵ', N'Thần kinh', 380000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-13-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-13-2', N'bv-dn-13', N'Đánh giá & Can thiệp Ngôn ngữ trị liệu', N'Ngôn ngữ trị liệu', 290000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-13-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-13-3', N'bv-dn-13', N'Khám Dinh dưỡng & Thiết kế thực đơn bệnh lý', N'Dinh dưỡng', 240000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-13' AND [SpecialtyId] = N'noi-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-13', N'noi-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-13' AND [SpecialtyId] = N'ngon-ngu-tri-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-13', N'ngon-ngu-tri-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-13' AND [SpecialtyId] = N'dinh-duong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-13', N'dinh-duong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-13' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-13', N'chan-thuong-chinh-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-14')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-14', N'bv-dn-than-kinh-tien-sa', N'HOSPITAL', N'Bệnh viện Thần Kinh & Đột Quỵ Tiên Sa', N'Phát hiện sớm - Phục hồi chức năng thần kinh', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-82%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%237C3AED%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23A78BFA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-82%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-82)%22%20filter%3D%22url(%23shadow-82)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETS%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 210 Điện Biên Phủ, Phường Chính Gián, Quận Thanh Khê, Đà Nẵng', N'Đà Nẵng', N'Quận Thanh Khê', N'Phường Chính Gián', 16.0799, 108.2117, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Thần Kinh & Đột Quỵ Tiên Sa và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Thần Kinh & Đột Quỵ Tiên Sa tọa lạc tại Quận Thanh Khê, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Phục hồi chức năng, Vô sinh hiếm muộn, Phẫu thuật tạo hình, Ngoại tổng quát) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 320, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-14')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-14', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-14', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-14', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-14', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-14', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-14', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-14')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-14', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-14', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-14')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-14', N'Tổng đài đặt khám', N'0236 3830 35');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-14-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-14-1', N'bv-dn-14', N'Khám & Vật lý trị liệu Phục hồi chức năng vận động', N'Phục hồi chức năng', 270000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-14-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-14-2', N'bv-dn-14', N'Khám & Tư vấn Hỗ trợ sinh sản IUI / IVF', N'Hiếm muộn', 450000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-14-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-14-3', N'bv-dn-14', N'Tư vấn Phẫu thuật tạo hình & Điều trị sẹo chuyên sâu', N'Tạo hình thẩm mỹ', 400000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-14' AND [SpecialtyId] = N'phuc-hoi-chuc-nang')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-14', N'phuc-hoi-chuc-nang');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-14' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-14', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-14' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-14', N'phau-thuat-tao-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-14' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-14', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-15')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-15', N'bv-dn-da-khoa-hoa-xuan', N'HOSPITAL', N'Bệnh viện Đa khoa Hòa Xuân Đà Nẵng', N'Khám bệnh không chờ đợi tại khu Nam Đà Nẵng', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-83%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232563EB%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2338BDF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-83%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-83)%22%20filter%3D%22url(%23shadow-83)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EHN%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 45 Ngô Quyền, Phường An Hải Bắc, Quận Sơn Trà, Đà Nẵng', N'Đà Nẵng', N'Quận Sơn Trà', N'Phường An Hải Bắc', 16.0289, 108.1737, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Hòa Xuân Đà Nẵng và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Hòa Xuân Đà Nẵng tọa lạc tại Quận Sơn Trà, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Y học cổ truyền, Lao - bệnh phổi, Sản phụ khoa, Răng - Hàm - Mặt) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 343, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-15')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-15', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-15', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-15', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-15', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-15', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-15', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-15')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-15', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-15', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-15')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-15', N'Tổng đài đặt khám', N'0236 3830 52');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-15-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-15-1', N'bv-dn-15', N'Khám Đông y bắt mạch, Châm cứu & Cấy chỉ', N'Y học cổ truyền', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-15-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-15-2', N'bv-dn-15', N'Khám Lao - Bệnh phổi & Chụp X-Quang ngực thẳng', N'Bệnh phổi', 280000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-15-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-15-3', N'bv-dn-15', N'Khám Sản Phụ khoa & Siêu âm thai 4D', N'Sản phụ khoa', 320000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-15' AND [SpecialtyId] = N'y-hoc-co-truyen')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-15', N'y-hoc-co-truyen');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-15' AND [SpecialtyId] = N'lao-benh-phoi')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-15', N'lao-benh-phoi');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-15' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-15', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-15' AND [SpecialtyId] = N'rang-ham-mat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-15', N'rang-ham-mat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-16')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-16', N'bv-dn-huyet-hoc-hoa-khanh', N'HOSPITAL', N'Bệnh viện Huyết Học & Truyền Nhiễm Hòa Khánh', N'Xét nghiệm nhanh chóng - Chuẩn xác cao', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-84%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23059669%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2334D399%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-84%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-84)%22%20filter%3D%22url(%23shadow-84)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EHK%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 118 Lê Văn Hiến, Phường Khuê Mỹ, Quận Ngũ Hành Sơn, Đà Nẵng', N'Đà Nẵng', N'Quận Ngũ Hành Sơn', N'Phường Khuê Mỹ', 16.0374, 108.2022, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Huyết Học & Truyền Nhiễm Hòa Khánh và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Huyết Học & Truyền Nhiễm Hòa Khánh tọa lạc tại Quận Ngũ Hành Sơn, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Y học thể thao, Nhãn khoa, Tiêu hoá, Nội thận) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 366, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-16')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-16', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-16', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-16', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-16', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-16', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-16', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-16')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-16', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-16', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-16')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-16', N'Tổng đài đặt khám', N'0236 3830 69');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-16-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-16-1', N'bv-dn-16', N'Khám Chấn thương thể thao & Phục hồi dây chằng', N'Y học thể thao', 340000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-16-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-16-2', N'bv-dn-16', N'Khám Mắt chuyên sâu, Đo khúc xạ & Soi đáy mắt', N'Nhãn khoa', 250000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-16-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-16-3', N'bv-dn-16', N'Khám Tiêu hoá - Gan mật & Tư vấn nội soi', N'Tiêu hoá', 300000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-16' AND [SpecialtyId] = N'y-hoc-the-thao')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-16', N'y-hoc-the-thao');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-16' AND [SpecialtyId] = N'nhan-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-16', N'nhan-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-16' AND [SpecialtyId] = N'tieu-hoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-16', N'tieu-hoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-16' AND [SpecialtyId] = N'noi-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-16', N'noi-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-17')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-17', N'bv-dn-yhct-non-nuoc', N'HOSPITAL', N'Bệnh viện Y Học Cổ Truyền Non Nước', N'Trị liệu y học cổ truyền kết hợp vật lý trị liệu', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-85%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EA580C%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FB923C%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-85%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-85)%22%20filter%3D%22url(%23shadow-85)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EYN%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 306 Tôn Đức Thắng, Phường Hòa Khánh Bắc, Quận Liên Chiểu, Đà Nẵng', N'Đà Nẵng', N'Quận Liên Chiểu', N'Phường Hòa Khánh Bắc', 16.0459, 108.2307, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Y Học Cổ Truyền Non Nước và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Y Học Cổ Truyền Non Nước tọa lạc tại Quận Liên Chiểu, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nam khoa, Ngoại tiết niệu, Dị ứng - miễn dịch, Tâm thần) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 389, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-17')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-17', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-17', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-17', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-17', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-17', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-17', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-17')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-17', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-17', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-17')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-17', N'Tổng đài đặt khám', N'0236 3830 86');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-17-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-17-1', N'bv-dn-17', N'Khám Nam khoa & Sức khỏe sinh sản nam giới', N'Nam khoa', 330000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-17-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-17-2', N'bv-dn-17', N'Khám Ngoại tiết niệu, Sỏi thận & Tuyến tiền liệt', N'Tiết niệu', 310000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-17-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-17-3', N'bv-dn-17', N'Tầm soát Dị ứng & Test dị nguyên', N'Dị ứng - Miễn dịch', 350000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-17' AND [SpecialtyId] = N'nam-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-17', N'nam-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-17' AND [SpecialtyId] = N'ngoai-tiet-nieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-17', N'ngoai-tiet-nieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-17' AND [SpecialtyId] = N'di-ung-mien-dich')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-17', N'di-ung-mien-dich');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-17' AND [SpecialtyId] = N'tam-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-17', N'tam-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-18')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-18', N'bv-dn-lao-khoa-thuan-phuoc', N'HOSPITAL', N'Bệnh viện Lão Khoa & Dinh Dưỡng Thuận Phước', N'Chăm sóc sức khỏe toàn diện người cao tuổi', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-86%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23818CF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-86%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-86)%22%20filter%3D%22url(%23shadow-86)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ELP%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 95 Cách Mạng Tháng Tám, Phường Khuê Trung, Quận Cẩm Lệ, Đà Nẵng', N'Đà Nẵng', N'Quận Cẩm Lệ', N'Phường Khuê Trung', 16.0544, 108.1927, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Lão Khoa & Dinh Dưỡng Thuận Phước và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Lão Khoa & Dinh Dưỡng Thuận Phước tọa lạc tại Quận Cẩm Lệ, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Chẩn đoán hình ảnh, Ngoại thần kinh, Tai - mũi - họng, Xét nghiệm) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 412, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-18')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-18', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-18', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-18', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-18', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-18', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-18', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-18')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-18', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-18', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-18')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-18', N'Tổng đài đặt khám', N'0236 3831 03');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-18-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-18-1', N'bv-dn-18', N'Chụp MRI / CT Scanner đa lát cắt & Siêu âm màu', N'Chẩn đoán hình ảnh', 1450000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-18-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-18-2', N'bv-dn-18', N'Khám Ngoại thần kinh & Hội chẩn cột sống - sọ não', N'Ngoại thần kinh', 420000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-18-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-18-3', N'bv-dn-18', N'Khám Tai Mũi Họng & Nội soi ống mềm', N'Tai Mũi Họng', 260000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-18' AND [SpecialtyId] = N'chan-doan-hinh-anh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-18', N'chan-doan-hinh-anh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-18' AND [SpecialtyId] = N'ngoai-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-18', N'ngoai-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-18' AND [SpecialtyId] = N'tai-mui-hong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-18', N'tai-mui-hong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-18' AND [SpecialtyId] = N'xet-nghiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-18', N'xet-nghiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-19')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-19', N'bv-dn-nam-khoa-hanmed', N'HOSPITAL', N'Bệnh viện Nam Khoa & Hiếm Muộn HanMed', N'Tư vấn bảo mật - Điều trị hiệu quả', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-87%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230891B2%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2322D3EE%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-87%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-87)%22%20filter%3D%22url(%23shadow-87)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ENH%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 72 Bạch Đằng, Phường Hải Châu I, Quận Hải Châu, Đà Nẵng', N'Đà Nẵng', N'Quận Hải Châu', N'Phường Hải Châu I', 16.0629, 108.2212, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Nam Khoa & Hiếm Muộn HanMed và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Nam Khoa & Hiếm Muộn HanMed tọa lạc tại Quận Hải Châu, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nội tổng quát, Dinh dưỡng, Tim mạch, Tâm lý) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 435, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-19')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-19', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-19', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-19', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-19', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-19', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-19', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-19')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-19', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-19', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-19')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-19', N'Tổng đài đặt khám', N'0236 3831 20');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-19-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-19-1', N'bv-dn-19', N'Khám Nội tổng quát & Sàng lọc bệnh lý mạn tính', N'Nội tổng quát', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-19-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-19-2', N'bv-dn-19', N'Khám Dinh dưỡng & Thiết kế thực đơn bệnh lý', N'Dinh dưỡng', 240000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-19-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-19-3', N'bv-dn-19', N'Khám Tim mạch, ECG & Siêu âm Doppler tim', N'Tim mạch', 420000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-19' AND [SpecialtyId] = N'noi-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-19', N'noi-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-19' AND [SpecialtyId] = N'dinh-duong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-19', N'dinh-duong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-19' AND [SpecialtyId] = N'tim-mach')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-19', N'tim-mach');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-19' AND [SpecialtyId] = N'tam-ly')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-19', N'tam-ly');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-20')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-20', N'bv-dn-than-tiet-nieu-duyen-hai', N'HOSPITAL', N'Bệnh viện Thận & Tiết Niệu Duyên Hải', N'Chuyên sâu bệnh lý thận và ngoại tiết niệu', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-88%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23DC2626%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F87171%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-88%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-88)%22%20filter%3D%22url(%23shadow-88)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETH%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 210 Điện Biên Phủ, Phường Chính Gián, Quận Thanh Khê, Đà Nẵng', N'Đà Nẵng', N'Quận Thanh Khê', N'Phường Chính Gián', 16.0714, 108.1832, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Thận & Tiết Niệu Duyên Hải và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Thận & Tiết Niệu Duyên Hải tọa lạc tại Quận Thanh Khê, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Ngoại lồng ngực - mạch máu, Phẫu thuật tạo hình, Chấn thương chỉnh hình, Ngôn ngữ trị liệu) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 458, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-20')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-20', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-20', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-20', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-20', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-20', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-20', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-20')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-20', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-20', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-20')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-20', N'Tổng đài đặt khám', N'0236 3831 37');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-20-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-20-1', N'bv-dn-20', N'Khám Mạch máu ngoại biên & Suy giãn tĩnh mạch', N'Lồng ngực - Mạch máu', 360000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-20-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-20-2', N'bv-dn-20', N'Tư vấn Phẫu thuật tạo hình & Điều trị sẹo chuyên sâu', N'Tạo hình thẩm mỹ', 400000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-20-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-20-3', N'bv-dn-20', N'Khám Chấn thương chỉnh hình & Tư vấn thay khớp', N'Chỉnh hình', 350000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-20' AND [SpecialtyId] = N'ngoai-long-nguc-mach-mau')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-20', N'ngoai-long-nguc-mach-mau');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-20' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-20', N'phau-thuat-tao-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-20' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-20', N'chan-thuong-chinh-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-20' AND [SpecialtyId] = N'ngon-ngu-tri-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-20', N'ngon-ngu-tri-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dn-21')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dn-21', N'bv-dn-da-khoa-an-hai-dn', N'HOSPITAL', N'Bệnh viện Đa khoa An Hải Đà Nẵng', N'Đội ngũ bác sĩ giàu kinh nghiệm - Tận tâm', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-89%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FBBF24%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-89%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-89)%22%20filter%3D%22url(%23shadow-89)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EAN%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 45 Ngô Quyền, Phường An Hải Bắc, Quận Sơn Trà, Đà Nẵng', N'Đà Nẵng', N'Quận Sơn Trà', N'Phường An Hải Bắc', 16.0799, 108.2117, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa An Hải Đà Nẵng và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa An Hải Đà Nẵng tọa lạc tại Quận Sơn Trà, Đà Nẵng, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nhi khoa, Sản phụ khoa, Ngoại tổng quát, Vô sinh hiếm muộn) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 481, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dn-21')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-21', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-21', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-21', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-21', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-21', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dn-21', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dn-21')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-21', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dn-21', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dn-21')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dn-21', N'Tổng đài đặt khám', N'0236 3831 54');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-21-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-21-1', N'bv-dn-21', N'Khám Nhi khoa tổng quát & Hô hấp trẻ em', N'Nhi khoa', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-21-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-21-2', N'bv-dn-21', N'Khám Sản Phụ khoa & Siêu âm thai 4D', N'Sản phụ khoa', 320000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dn-21-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dn-21-3', N'bv-dn-21', N'Khám Ngoại tổng quát & Hội chẩn phẫu thuật nội soi', N'Ngoại khoa', 300000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-21' AND [SpecialtyId] = N'nhi-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-21', N'nhi-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-21' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-21', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-21' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-21', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dn-21' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dn-21', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-1')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-1', N'bv-bd-thanh-pho-moi-binh-duong', N'HOSPITAL', N'Bệnh viện Đa khoa Quốc tế Thành Phố Mới Bình Dương', N'Tiêu chuẩn y tế xanh tại trung tâm Bình Dương', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-90%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231A73E8%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2360A5FA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-90%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-90)%22%20filter%3D%22url(%23shadow-90)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EQD%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 218 Đại lộ Bình Dương, Phường Phú Cường, TP. Thủ Dầu Một, Bình Dương', N'Bình Dương', N'TP. Thủ Dầu Một', N'Phường Phú Cường', 10.9549, 106.6234, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Quốc tế Thành Phố Mới Bình Dương và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Quốc tế Thành Phố Mới Bình Dương tọa lạc tại TP. Thủ Dầu Một, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nhi khoa, Sản phụ khoa, Ngoại tổng quát, Vô sinh hiếm muộn) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 504, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-1', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-1', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-1', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-1', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-1', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-1', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-1', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-1', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-1', N'Tổng đài đặt khám', N'0274 3831 71');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-1-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-1-1', N'bv-bd-1', N'Khám Nhi khoa tổng quát & Hô hấp trẻ em', N'Nhi khoa', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-1-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-1-2', N'bv-bd-1', N'Khám Sản Phụ khoa & Siêu âm thai 4D', N'Sản phụ khoa', 320000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-1-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-1-3', N'bv-bd-1', N'Khám Ngoại tổng quát & Hội chẩn phẫu thuật nội soi', N'Ngoại khoa', 300000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-1' AND [SpecialtyId] = N'nhi-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-1', N'nhi-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-1' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-1', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-1' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-1', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-1' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-1', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-2')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-2', N'bv-bd-tim-mach-thu-dau-mot', N'HOSPITAL', N'Bệnh viện Chuyên khoa Tim Mạch Thủ Dầu Một', N'Can thiệp tim mạch nhanh chóng - An toàn', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-91%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230D9488%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232DD4BF%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-91%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-91)%22%20filter%3D%22url(%23shadow-91)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETM%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 45 Lê Lợi, Thành phố Mới, Phường Hòa Phú, TP. Thủ Dầu Một, Bình Dương', N'Bình Dương', N'TP. Thủ Dầu Một', N'Phường Hòa Phú', 10.9634, 106.6519, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Chuyên khoa Tim Mạch Thủ Dầu Một và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Chuyên khoa Tim Mạch Thủ Dầu Một tọa lạc tại TP. Thủ Dầu Một, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Da liễu, Tiêu hoá, Răng - Hàm - Mặt, Lao - bệnh phổi) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 527, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-2', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-2', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-2', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-2', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-2', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-2', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-2', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-2', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-2', N'Tổng đài đặt khám', N'0274 3831 88');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-2-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-2-1', N'bv-bd-2', N'Khám Da liễu chuyên sâu & Soi da', N'Da liễu', 250000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-2-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-2-2', N'bv-bd-2', N'Khám Tiêu hoá - Gan mật & Tư vấn nội soi', N'Tiêu hoá', 300000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-2-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-2-3', N'bv-bd-2', N'Khám Răng Hàm Mặt & Chụp phim toàn hàm Panorama', N'Răng Hàm Mặt', 240000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-2' AND [SpecialtyId] = N'da-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-2', N'da-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-2' AND [SpecialtyId] = N'tieu-hoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-2', N'tieu-hoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-2' AND [SpecialtyId] = N'rang-ham-mat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-2', N'rang-ham-mat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-2' AND [SpecialtyId] = N'lao-benh-phoi')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-2', N'lao-benh-phoi');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-3')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-3', N'bv-bd-phu-san-nhi-binh-duong', N'HOSPITAL', N'Bệnh viện Phụ Sản & Nhi Bình Dương Care', N'Chăm sóc mẹ bầu và trẻ nhỏ tận tâm', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-92%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%237C3AED%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23A78BFA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-92%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-92)%22%20filter%3D%22url(%23shadow-92)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EPC%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 106 Nguyễn Văn Tiết, Phường Lái Thiêu, TP. Thuận An, Bình Dương', N'Bình Dương', N'TP. Thuận An', N'Phường Lái Thiêu', 10.9719, 106.6804, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Phụ Sản & Nhi Bình Dương Care và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Phụ Sản & Nhi Bình Dương Care tọa lạc tại TP. Thuận An, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Cơ xương khớp, Dị ứng - miễn dịch, Nội thận, Nhãn khoa) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 550, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-3', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-3', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-3', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-3', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-3', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-3', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-3', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-3', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-3', N'Tổng đài đặt khám', N'0274 3832 05');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-3-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-3-1', N'bv-bd-3', N'Khám Cơ xương khớp & Đo loãng xương', N'Cơ xương khớp', 280000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-3-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-3-2', N'bv-bd-3', N'Tầm soát Dị ứng & Test dị nguyên', N'Dị ứng - Miễn dịch', 350000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-3-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-3-3', N'bv-bd-3', N'Khám Nội thận, Tiết niệu & Đánh giá chức năng lọc cầu thận', N'Nội thận', 310000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-3' AND [SpecialtyId] = N'co-xuong-khop')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-3', N'co-xuong-khop');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-3' AND [SpecialtyId] = N'di-ung-mien-dich')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-3', N'di-ung-mien-dich');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-3' AND [SpecialtyId] = N'noi-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-3', N'noi-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-3' AND [SpecialtyId] = N'nhan-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-3', N'nhan-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-4')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-4', N'bv-bd-da-khoa-thuan-an', N'HOSPITAL', N'Bệnh viện Đa khoa Thuận An', N'Khám chữa bệnh chất lượng cho gia đình & chuyên gia', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-93%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232563EB%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2338BDF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-93%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-93)%22%20filter%3D%22url(%23shadow-93)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETA%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 154 Nguyễn An Ninh, Phường Dĩ An, TP. Dĩ An, Bình Dương', N'Bình Dương', N'TP. Dĩ An', N'Phường Dĩ An', 10.9804, 106.6424, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Thuận An và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Thuận An tọa lạc tại TP. Dĩ An, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Gây mê hồi sức, Tai - mũi - họng, Tâm thần, Ngoại tiết niệu) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 573, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-4')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-4', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-4', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-4', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-4', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-4', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-4', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-4')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-4', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-4', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-4')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-4', N'Tổng đài đặt khám', N'0274 3832 22');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-4-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-4-1', N'bv-bd-4', N'Khám tiền mê & Tư vấn giảm đau sau phẫu thuật', N'Gây mê hồi sức', 300000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-4-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-4-2', N'bv-bd-4', N'Khám Tai Mũi Họng & Nội soi ống mềm', N'Tai Mũi Họng', 260000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-4-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-4-3', N'bv-bd-4', N'Khám Tâm thần học, Rối loạn giấc ngủ & Lo âu', N'Sức khỏe tâm thần', 360000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-4' AND [SpecialtyId] = N'gay-me-hoi-suc')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-4', N'gay-me-hoi-suc');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-4' AND [SpecialtyId] = N'tai-mui-hong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-4', N'tai-mui-hong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-4' AND [SpecialtyId] = N'tam-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-4', N'tam-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-4' AND [SpecialtyId] = N'ngoai-tiet-nieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-4', N'ngoai-tiet-nieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-5')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-5', N'bv-bd-chinh-hinh-di-an', N'HOSPITAL', N'Bệnh viện Chấn Thương Chỉnh Hình Dĩ An', N'Phục hồi vận động - An tâm lao động', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-94%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23059669%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2334D399%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-94%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-94)%22%20filter%3D%22url(%23shadow-94)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ECA%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 78 ĐT 746, Phường Uyên Hưng, TP. Tân Uyên, Bình Dương', N'Bình Dương', N'TP. Tân Uyên', N'Phường Uyên Hưng', 10.9889, 106.6709, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Chấn Thương Chỉnh Hình Dĩ An và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Chấn Thương Chỉnh Hình Dĩ An tọa lạc tại TP. Tân Uyên, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Ung bướu, Tim mạch, Xét nghiệm, Ngoại thần kinh) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 596, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-5')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-5', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-5', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-5', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-5', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-5', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-5', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-5')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-5', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-5', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-5')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-5', N'Tổng đài đặt khám', N'0274 3832 39');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-5-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-5-1', N'bv-bd-5', N'Tầm soát Ung thư sớm & Hội chẩn chuyên khoa', N'Ung bướu', 500000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-5-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-5-2', N'bv-bd-5', N'Khám Tim mạch, ECG & Siêu âm Doppler tim', N'Tim mạch', 420000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-5-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-5-3', N'bv-bd-5', N'Gói Xét nghiệm Sinh hóa máu & Tầm soát tổng quát', N'Xét nghiệm', 480000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-5' AND [SpecialtyId] = N'ung-buou')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-5', N'ung-buou');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-5' AND [SpecialtyId] = N'tim-mach')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-5', N'tim-mach');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-5' AND [SpecialtyId] = N'xet-nghiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-5', N'xet-nghiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-5' AND [SpecialtyId] = N'ngoai-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-5', N'ngoai-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-6')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-6', N'bv-bd-ung-buou-dong-nam-bo', N'HOSPITAL', N'Bệnh viện Ung Bướu & Xạ Trị Đông Nam Bộ', N'Tầm soát ung thư sớm chuẩn quốc tế', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-95%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EA580C%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FB923C%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-95%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-95)%22%20filter%3D%22url(%23shadow-95)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EUB%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 290 Quốc lộ 13, Phường Mỹ Phước, TP. Bến Cát, Bình Dương', N'Bình Dương', N'TP. Bến Cát', N'Phường Mỹ Phước', 10.9974, 106.6329, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Ung Bướu & Xạ Trị Đông Nam Bộ và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Ung Bướu & Xạ Trị Đông Nam Bộ tọa lạc tại TP. Bến Cát, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Lão khoa, Chấn thương chỉnh hình, Tâm lý, Dinh dưỡng) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 99, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-6')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-6', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-6', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-6', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-6', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-6', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-6', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-6')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-6', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-6', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-6')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-6', N'Tổng đài đặt khám', N'0274 3832 56');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-6-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-6-1', N'bv-bd-6', N'Khám Lão khoa toàn diện cho người cao tuổi', N'Lão khoa', 280000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-6-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-6-2', N'bv-bd-6', N'Khám Chấn thương chỉnh hình & Tư vấn thay khớp', N'Chỉnh hình', 350000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-6-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-6-3', N'bv-bd-6', N'Tham vấn Tâm lý lâm sàng & Trị liệu nhận thức', N'Tâm lý', 400000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-6' AND [SpecialtyId] = N'lao-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-6', N'lao-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-6' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-6', N'chan-thuong-chinh-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-6' AND [SpecialtyId] = N'tam-ly')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-6', N'tam-ly');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-6' AND [SpecialtyId] = N'dinh-duong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-6', N'dinh-duong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-7')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-7', N'bv-bd-mat-phu-cuong', N'HOSPITAL', N'Bệnh viện Mắt & Nhãn Khoa Phú Cường', N'Chăm sóc thị lực toàn diện Bình Dương', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-96%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23818CF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-96%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-96)%22%20filter%3D%22url(%23shadow-96)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EMC%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 218 Đại lộ Bình Dương, Phường Phú Cường, TP. Thủ Dầu Một, Bình Dương', N'Bình Dương', N'TP. Thủ Dầu Một', N'Phường Phú Cường', 11.0059, 106.6614, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Mắt & Nhãn Khoa Phú Cường và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Mắt & Nhãn Khoa Phú Cường tọa lạc tại TP. Thủ Dầu Một, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Hồi sức cấp cứu, Ngoại tổng quát, Ngôn ngữ trị liệu, Phẫu thuật tạo hình) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 122, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-7')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-7', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-7', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-7', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-7', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-7', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-7', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-7')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-7', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-7', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-7')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-7', N'Tổng đài đặt khám', N'0274 3832 73');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-7-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-7-1', N'bv-bd-7', N'Khám sàng lọc cấp cứu & Đánh giá chức năng sống', N'Cấp cứu', 320000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-7-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-7-2', N'bv-bd-7', N'Khám Ngoại tổng quát & Hội chẩn phẫu thuật nội soi', N'Ngoại khoa', 300000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-7-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-7-3', N'bv-bd-7', N'Đánh giá & Can thiệp Ngôn ngữ trị liệu', N'Ngôn ngữ trị liệu', 290000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-7' AND [SpecialtyId] = N'hoi-suc-cap-cuu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-7', N'hoi-suc-cap-cuu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-7' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-7', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-7' AND [SpecialtyId] = N'ngon-ngu-tri-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-7', N'ngon-ngu-tri-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-7' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-7', N'phau-thuat-tao-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-8')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-8', N'bv-bd-da-khoa-my-phuoc', N'HOSPITAL', N'Bệnh viện Đa khoa Mỹ Phước Bến Cát', N'Khám BHYT thuận tiện - Bác sĩ tận tình', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-97%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230891B2%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2322D3EE%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-97%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-97)%22%20filter%3D%22url(%23shadow-97)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EMC%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 45 Lê Lợi, Thành phố Mới, Phường Hòa Phú, TP. Thủ Dầu Một, Bình Dương', N'Bình Dương', N'TP. Thủ Dầu Một', N'Phường Hòa Phú', 10.9549, 106.6234, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Mỹ Phước Bến Cát và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Mỹ Phước Bến Cát tọa lạc tại TP. Thủ Dầu Một, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Y học dự phòng, Răng - Hàm - Mặt, Vô sinh hiếm muộn, Sản phụ khoa) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 145, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-8')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-8', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-8', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-8', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-8', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-8', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-8', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-8')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-8', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-8', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-8')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-8', N'Tổng đài đặt khám', N'0274 3832 90');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-8-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-8-1', N'bv-bd-8', N'Tư vấn Y học dự phòng & Kiểm tra sức khỏe định kỳ', N'Dự phòng', 200000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-8-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-8-2', N'bv-bd-8', N'Khám Răng Hàm Mặt & Chụp phim toàn hàm Panorama', N'Răng Hàm Mặt', 240000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-8-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-8-3', N'bv-bd-8', N'Khám & Tư vấn Hỗ trợ sinh sản IUI / IVF', N'Hiếm muộn', 450000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-8' AND [SpecialtyId] = N'y-hoc-du-phong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-8', N'y-hoc-du-phong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-8' AND [SpecialtyId] = N'rang-ham-mat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-8', N'rang-ham-mat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-8' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-8', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-8' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-8', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-9')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-9', N'bv-bd-tieu-hoa-lai-thieu', N'HOSPITAL', N'Bệnh viện Tiêu Hóa & Gan Mật Lái Thiêu', N'Nội soi chuẩn xác - Chi phí hợp lý', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-98%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23DC2626%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F87171%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-98%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-98)%22%20filter%3D%22url(%23shadow-98)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETT%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 106 Nguyễn Văn Tiết, Phường Lái Thiêu, TP. Thuận An, Bình Dương', N'Bình Dương', N'TP. Thuận An', N'Phường Lái Thiêu', 10.9634, 106.6519, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Tiêu Hóa & Gan Mật Lái Thiêu và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Tiêu Hóa & Gan Mật Lái Thiêu tọa lạc tại TP. Thuận An, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Truyền nhiễm, Nội thận, Lao - bệnh phổi, Tiêu hoá) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 168, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-9')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-9', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-9', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-9', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-9', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-9', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-9', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-9')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-9', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-9', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-9')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-9', N'Tổng đài đặt khám', N'0274 3833 07');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-9-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-9-1', N'bv-bd-9', N'Khám Bệnh truyền nhiễm, Viêm gan B - C & Sốt xuất huyết', N'Truyền nhiễm', 260000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-9-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-9-2', N'bv-bd-9', N'Khám Nội thận, Tiết niệu & Đánh giá chức năng lọc cầu thận', N'Nội thận', 310000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-9-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-9-3', N'bv-bd-9', N'Khám Lao - Bệnh phổi & Chụp X-Quang ngực thẳng', N'Bệnh phổi', 280000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-9' AND [SpecialtyId] = N'truyen-nhiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-9', N'truyen-nhiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-9' AND [SpecialtyId] = N'noi-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-9', N'noi-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-9' AND [SpecialtyId] = N'lao-benh-phoi')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-9', N'lao-benh-phoi');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-9' AND [SpecialtyId] = N'tieu-hoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-9', N'tieu-hoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-10')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-10', N'bv-bd-da-lieu-vsip-binh-duong', N'HOSPITAL', N'Bệnh viện Da Liễu & Thẩm Mỹ VSIP Bình Dương', N'Giải pháp da liễu khoa học và an toàn', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-99%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FBBF24%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-99%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-99)%22%20filter%3D%22url(%23shadow-99)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EDD%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 154 Nguyễn An Ninh, Phường Dĩ An, TP. Dĩ An, Bình Dương', N'Bình Dương', N'TP. Dĩ An', N'Phường Dĩ An', 10.9719, 106.6804, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Da Liễu & Thẩm Mỹ VSIP Bình Dương và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Da Liễu & Thẩm Mỹ VSIP Bình Dương tọa lạc tại TP. Dĩ An, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nội tiết, Tâm thần, Nhãn khoa, Dị ứng - miễn dịch) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 191, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-10')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-10', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-10', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-10', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-10', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-10', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-10', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-10')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-10', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-10', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-10')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-10', N'Tổng đài đặt khám', N'0274 3833 24');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-10-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-10-1', N'bv-bd-10', N'Khám Nội tiết, Tiểu đường & Siêu âm tuyến giáp', N'Nội tiết', 290000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-10-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-10-2', N'bv-bd-10', N'Khám Tâm thần học, Rối loạn giấc ngủ & Lo âu', N'Sức khỏe tâm thần', 360000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-10-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-10-3', N'bv-bd-10', N'Khám Mắt chuyên sâu, Đo khúc xạ & Soi đáy mắt', N'Nhãn khoa', 250000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-10' AND [SpecialtyId] = N'noi-tiet')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-10', N'noi-tiet');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-10' AND [SpecialtyId] = N'tam-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-10', N'tam-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-10' AND [SpecialtyId] = N'nhan-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-10', N'nhan-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-10' AND [SpecialtyId] = N'di-ung-mien-dich')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-10', N'di-ung-mien-dich');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-11')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-11', N'bv-bd-tai-mui-hong-tan-uyen', N'HOSPITAL', N'Bệnh viện Tai Mũi Họng & Hô Hấp Tân Uyên', N'Phòng khám hiện đại - Điều trị hiệu quả', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-100%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231A73E8%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2360A5FA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-100%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-100)%22%20filter%3D%22url(%23shadow-100)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETU%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 78 ĐT 746, Phường Uyên Hưng, TP. Tân Uyên, Bình Dương', N'Bình Dương', N'TP. Tân Uyên', N'Phường Uyên Hưng', 10.9804, 106.6424, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Tai Mũi Họng & Hô Hấp Tân Uyên và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Tai Mũi Họng & Hô Hấp Tân Uyên tọa lạc tại TP. Tân Uyên, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Hô hấp, Xét nghiệm, Ngoại tiết niệu, Tai - mũi - họng) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 214, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-11')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-11', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-11', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-11', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-11', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-11', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-11', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-11')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-11', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-11', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-11')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-11', N'Tổng đài đặt khám', N'0274 3833 41');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-11-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-11-1', N'bv-bd-11', N'Khám Hô hấp, Đo hô hấp ký & Tầm soát hen - COPD', N'Hô hấp', 300000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-11-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-11-2', N'bv-bd-11', N'Gói Xét nghiệm Sinh hóa máu & Tầm soát tổng quát', N'Xét nghiệm', 480000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-11-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-11-3', N'bv-bd-11', N'Khám Ngoại tiết niệu, Sỏi thận & Tuyến tiền liệt', N'Tiết niệu', 310000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-11' AND [SpecialtyId] = N'ho-hap')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-11', N'ho-hap');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-11' AND [SpecialtyId] = N'xet-nghiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-11', N'xet-nghiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-11' AND [SpecialtyId] = N'ngoai-tiet-nieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-11', N'ngoai-tiet-nieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-11' AND [SpecialtyId] = N'tai-mui-hong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-11', N'tai-mui-hong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-12')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-12', N'bv-bd-rang-ham-mat-binh-duong', N'HOSPITAL', N'Bệnh viện Răng Hàm Mặt Bạch Đằng Bình Dương', N'Chăm sóc răng miệng chuẩn quốc tế', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-101%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230D9488%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232DD4BF%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-101%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-101)%22%20filter%3D%22url(%23shadow-101)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ERD%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 290 Quốc lộ 13, Phường Mỹ Phước, TP. Bến Cát, Bình Dương', N'Bình Dương', N'TP. Bến Cát', N'Phường Mỹ Phước', 10.9889, 106.6709, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Răng Hàm Mặt Bạch Đằng Bình Dương và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Răng Hàm Mặt Bạch Đằng Bình Dương tọa lạc tại TP. Bến Cát, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Huyết học, Tâm lý, Ngoại thần kinh, Tim mạch) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 237, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-12')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-12', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-12', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-12', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-12', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-12', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-12', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-12')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-12', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-12', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-12')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-12', N'Tổng đài đặt khám', N'0274 3833 58');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-12-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-12-1', N'bv-bd-12', N'Khám Huyết học lâm sàng & Đánh giá đông máu', N'Huyết học', 320000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-12-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-12-2', N'bv-bd-12', N'Tham vấn Tâm lý lâm sàng & Trị liệu nhận thức', N'Tâm lý', 400000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-12-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-12-3', N'bv-bd-12', N'Khám Ngoại thần kinh & Hội chẩn cột sống - sọ não', N'Ngoại thần kinh', 420000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-12' AND [SpecialtyId] = N'huyet-hoc')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-12', N'huyet-hoc');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-12' AND [SpecialtyId] = N'tam-ly')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-12', N'tam-ly');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-12' AND [SpecialtyId] = N'ngoai-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-12', N'ngoai-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-12' AND [SpecialtyId] = N'tim-mach')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-12', N'tim-mach');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-13')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-13', N'bv-bd-noi-tiet-chanh-nghia', N'HOSPITAL', N'Bệnh viện Nội Tiết & Đái Tháo Đường Chánh Nghĩa', N'Quản lý tiểu đường và tuyến giáp chuyên sâu', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-102%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%237C3AED%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23A78BFA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-102%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-102)%22%20filter%3D%22url(%23shadow-102)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ENN%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 218 Đại lộ Bình Dương, Phường Phú Cường, TP. Thủ Dầu Một, Bình Dương', N'Bình Dương', N'TP. Thủ Dầu Một', N'Phường Phú Cường', 10.9974, 106.6329, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Nội Tiết & Đái Tháo Đường Chánh Nghĩa và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Nội Tiết & Đái Tháo Đường Chánh Nghĩa tọa lạc tại TP. Thủ Dầu Một, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nội thần kinh, Ngôn ngữ trị liệu, Dinh dưỡng, Chấn thương chỉnh hình) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 260, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-13')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-13', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-13', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-13', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-13', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-13', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-13', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-13')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-13', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-13', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-13')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-13', N'Tổng đài đặt khám', N'0274 3833 75');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-13-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-13-1', N'bv-bd-13', N'Khám Nội thần kinh, Đau đầu mạn & Tầm soát đột quỵ', N'Thần kinh', 380000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-13-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-13-2', N'bv-bd-13', N'Đánh giá & Can thiệp Ngôn ngữ trị liệu', N'Ngôn ngữ trị liệu', 290000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-13-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-13-3', N'bv-bd-13', N'Khám Dinh dưỡng & Thiết kế thực đơn bệnh lý', N'Dinh dưỡng', 240000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-13' AND [SpecialtyId] = N'noi-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-13', N'noi-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-13' AND [SpecialtyId] = N'ngon-ngu-tri-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-13', N'ngon-ngu-tri-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-13' AND [SpecialtyId] = N'dinh-duong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-13', N'dinh-duong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-13' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-13', N'chan-thuong-chinh-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-14')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-14', N'bv-bd-than-kinh-binh-duong', N'HOSPITAL', N'Bệnh viện Thần Kinh & Đột Quỵ Bình Dương', N'Cấp cứu đột quỵ kịp thời 24/7', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-103%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232563EB%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2338BDF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-103%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-103)%22%20filter%3D%22url(%23shadow-103)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETD%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 45 Lê Lợi, Thành phố Mới, Phường Hòa Phú, TP. Thủ Dầu Một, Bình Dương', N'Bình Dương', N'TP. Thủ Dầu Một', N'Phường Hòa Phú', 11.0059, 106.6614, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Thần Kinh & Đột Quỵ Bình Dương và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Thần Kinh & Đột Quỵ Bình Dương tọa lạc tại TP. Thủ Dầu Một, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Phục hồi chức năng, Vô sinh hiếm muộn, Phẫu thuật tạo hình, Ngoại tổng quát) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 283, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-14')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-14', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-14', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-14', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-14', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-14', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-14', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-14')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-14', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-14', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-14')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-14', N'Tổng đài đặt khám', N'0274 3833 92');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-14-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-14-1', N'bv-bd-14', N'Khám & Vật lý trị liệu Phục hồi chức năng vận động', N'Phục hồi chức năng', 270000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-14-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-14-2', N'bv-bd-14', N'Khám & Tư vấn Hỗ trợ sinh sản IUI / IVF', N'Hiếm muộn', 450000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-14-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-14-3', N'bv-bd-14', N'Tư vấn Phẫu thuật tạo hình & Điều trị sẹo chuyên sâu', N'Tạo hình thẩm mỹ', 400000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-14' AND [SpecialtyId] = N'phuc-hoi-chuc-nang')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-14', N'phuc-hoi-chuc-nang');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-14' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-14', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-14' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-14', N'phau-thuat-tao-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-14' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-14', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-15')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-15', N'bv-bd-da-khoa-hoa-loi', N'HOSPITAL', N'Bệnh viện Đa khoa Hòa Lợi', N'Dịch vụ y tế thân thiện cho cộng đồng', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-104%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23059669%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2334D399%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-104%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-104)%22%20filter%3D%22url(%23shadow-104)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EHL%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 106 Nguyễn Văn Tiết, Phường Lái Thiêu, TP. Thuận An, Bình Dương', N'Bình Dương', N'TP. Thuận An', N'Phường Lái Thiêu', 10.9549, 106.6234, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Hòa Lợi và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Hòa Lợi tọa lạc tại TP. Thuận An, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Y học cổ truyền, Lao - bệnh phổi, Sản phụ khoa, Răng - Hàm - Mặt) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 306, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-15')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-15', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-15', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-15', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-15', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-15', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-15', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-15')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-15', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-15', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-15')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-15', N'Tổng đài đặt khám', N'0274 3834 09');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-15-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-15-1', N'bv-bd-15', N'Khám Đông y bắt mạch, Châm cứu & Cấy chỉ', N'Y học cổ truyền', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-15-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-15-2', N'bv-bd-15', N'Khám Lao - Bệnh phổi & Chụp X-Quang ngực thẳng', N'Bệnh phổi', 280000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-15-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-15-3', N'bv-bd-15', N'Khám Sản Phụ khoa & Siêu âm thai 4D', N'Sản phụ khoa', 320000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-15' AND [SpecialtyId] = N'y-hoc-co-truyen')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-15', N'y-hoc-co-truyen');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-15' AND [SpecialtyId] = N'lao-benh-phoi')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-15', N'lao-benh-phoi');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-15' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-15', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-15' AND [SpecialtyId] = N'rang-ham-mat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-15', N'rang-ham-mat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-16')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-16', N'bv-bd-huyet-hoc-phu-hoa', N'HOSPITAL', N'Bệnh viện Huyết Học & Xét Nghiệm Phú Hòa', N'Xét nghiệm chuẩn ISO - Kết quả nhanh chóng', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-105%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EA580C%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FB923C%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-105%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-105)%22%20filter%3D%22url(%23shadow-105)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EHH%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 154 Nguyễn An Ninh, Phường Dĩ An, TP. Dĩ An, Bình Dương', N'Bình Dương', N'TP. Dĩ An', N'Phường Dĩ An', 10.9634, 106.6519, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Huyết Học & Xét Nghiệm Phú Hòa và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Huyết Học & Xét Nghiệm Phú Hòa tọa lạc tại TP. Dĩ An, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Y học thể thao, Nhãn khoa, Tiêu hoá, Nội thận) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 329, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-16')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-16', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-16', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-16', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-16', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-16', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-16', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-16')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-16', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-16', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-16')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-16', N'Tổng đài đặt khám', N'0274 3834 26');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-16-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-16-1', N'bv-bd-16', N'Khám Chấn thương thể thao & Phục hồi dây chằng', N'Y học thể thao', 340000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-16-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-16-2', N'bv-bd-16', N'Khám Mắt chuyên sâu, Đo khúc xạ & Soi đáy mắt', N'Nhãn khoa', 250000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-16-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-16-3', N'bv-bd-16', N'Khám Tiêu hoá - Gan mật & Tư vấn nội soi', N'Tiêu hoá', 300000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-16' AND [SpecialtyId] = N'y-hoc-the-thao')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-16', N'y-hoc-the-thao');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-16' AND [SpecialtyId] = N'nhan-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-16', N'nhan-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-16' AND [SpecialtyId] = N'tieu-hoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-16', N'tieu-hoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-16' AND [SpecialtyId] = N'noi-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-16', N'noi-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-17')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-17', N'bv-bd-yhct-thu-dau-mot', N'HOSPITAL', N'Bệnh viện Y Học Cổ Truyền Thủ Dầu Một', N'Phục hồi chức năng và y học cổ truyền chuyên sâu', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-106%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23818CF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-106%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-106)%22%20filter%3D%22url(%23shadow-106)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EYM%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 78 ĐT 746, Phường Uyên Hưng, TP. Tân Uyên, Bình Dương', N'Bình Dương', N'TP. Tân Uyên', N'Phường Uyên Hưng', 10.9719, 106.6804, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Y Học Cổ Truyền Thủ Dầu Một và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Y Học Cổ Truyền Thủ Dầu Một tọa lạc tại TP. Tân Uyên, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nam khoa, Ngoại tiết niệu, Dị ứng - miễn dịch, Tâm thần) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 352, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-17')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-17', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-17', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-17', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-17', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-17', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-17', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-17')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-17', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-17', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-17')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-17', N'Tổng đài đặt khám', N'0274 3834 43');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-17-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-17-1', N'bv-bd-17', N'Khám Nam khoa & Sức khỏe sinh sản nam giới', N'Nam khoa', 330000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-17-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-17-2', N'bv-bd-17', N'Khám Ngoại tiết niệu, Sỏi thận & Tuyến tiền liệt', N'Tiết niệu', 310000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-17-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-17-3', N'bv-bd-17', N'Tầm soát Dị ứng & Test dị nguyên', N'Dị ứng - Miễn dịch', 350000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-17' AND [SpecialtyId] = N'nam-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-17', N'nam-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-17' AND [SpecialtyId] = N'ngoai-tiet-nieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-17', N'ngoai-tiet-nieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-17' AND [SpecialtyId] = N'di-ung-mien-dich')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-17', N'di-ung-mien-dich');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-17' AND [SpecialtyId] = N'tam-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-17', N'tam-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-18')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-18', N'bv-bd-lao-khoa-binh-duong', N'HOSPITAL', N'Bệnh viện Lão Khoa & Dinh Dưỡng Bình Dương', N'Chăm sóc tận tình sức khỏe người cao tuổi', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-107%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230891B2%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2322D3EE%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-107%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-107)%22%20filter%3D%22url(%23shadow-107)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ELD%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 290 Quốc lộ 13, Phường Mỹ Phước, TP. Bến Cát, Bình Dương', N'Bình Dương', N'TP. Bến Cát', N'Phường Mỹ Phước', 10.9804, 106.6424, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Lão Khoa & Dinh Dưỡng Bình Dương và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Lão Khoa & Dinh Dưỡng Bình Dương tọa lạc tại TP. Bến Cát, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Chẩn đoán hình ảnh, Ngoại thần kinh, Tai - mũi - họng, Xét nghiệm) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 375, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-18')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-18', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-18', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-18', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-18', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-18', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-18', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-18')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-18', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-18', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-18')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-18', N'Tổng đài đặt khám', N'0274 3834 60');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-18-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-18-1', N'bv-bd-18', N'Chụp MRI / CT Scanner đa lát cắt & Siêu âm màu', N'Chẩn đoán hình ảnh', 1450000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-18-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-18-2', N'bv-bd-18', N'Khám Ngoại thần kinh & Hội chẩn cột sống - sọ não', N'Ngoại thần kinh', 420000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-18-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-18-3', N'bv-bd-18', N'Khám Tai Mũi Họng & Nội soi ống mềm', N'Tai Mũi Họng', 260000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-18' AND [SpecialtyId] = N'chan-doan-hinh-anh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-18', N'chan-doan-hinh-anh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-18' AND [SpecialtyId] = N'ngoai-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-18', N'ngoai-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-18' AND [SpecialtyId] = N'tai-mui-hong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-18', N'tai-mui-hong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-18' AND [SpecialtyId] = N'xet-nghiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-18', N'xet-nghiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-19')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-19', N'bv-bd-nam-khoa-binh-duong', N'HOSPITAL', N'Bệnh viện Nam Khoa & Hiếm Muộn Bình Dương', N'Đồng hành trọn vẹn hạnh phúc gia đình', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-108%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23DC2626%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F87171%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-108%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-108)%22%20filter%3D%22url(%23shadow-108)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3END%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 218 Đại lộ Bình Dương, Phường Phú Cường, TP. Thủ Dầu Một, Bình Dương', N'Bình Dương', N'TP. Thủ Dầu Một', N'Phường Phú Cường', 10.9889, 106.6709, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Nam Khoa & Hiếm Muộn Bình Dương và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Nam Khoa & Hiếm Muộn Bình Dương tọa lạc tại TP. Thủ Dầu Một, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nội tổng quát, Dinh dưỡng, Tim mạch, Tâm lý) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 398, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-19')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-19', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-19', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-19', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-19', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-19', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-19', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-19')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-19', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-19', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-19')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-19', N'Tổng đài đặt khám', N'0274 3834 77');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-19-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-19-1', N'bv-bd-19', N'Khám Nội tổng quát & Sàng lọc bệnh lý mạn tính', N'Nội tổng quát', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-19-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-19-2', N'bv-bd-19', N'Khám Dinh dưỡng & Thiết kế thực đơn bệnh lý', N'Dinh dưỡng', 240000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-19-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-19-3', N'bv-bd-19', N'Khám Tim mạch, ECG & Siêu âm Doppler tim', N'Tim mạch', 420000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-19' AND [SpecialtyId] = N'noi-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-19', N'noi-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-19' AND [SpecialtyId] = N'dinh-duong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-19', N'dinh-duong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-19' AND [SpecialtyId] = N'tim-mach')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-19', N'tim-mach');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-19' AND [SpecialtyId] = N'tam-ly')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-19', N'tam-ly');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-20')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-20', N'bv-bd-than-tiet-nieu-song-be', N'HOSPITAL', N'Bệnh viện Thận & Tiết Niệu Sông Bé', N'Chẩn đoán sớm - Điều trị ngoại tiết niệu ít xâm lấn', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-109%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FBBF24%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-109%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-109)%22%20filter%3D%22url(%23shadow-109)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETB%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 45 Lê Lợi, Thành phố Mới, Phường Hòa Phú, TP. Thủ Dầu Một, Bình Dương', N'Bình Dương', N'TP. Thủ Dầu Một', N'Phường Hòa Phú', 10.9974, 106.6329, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Thận & Tiết Niệu Sông Bé và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Thận & Tiết Niệu Sông Bé tọa lạc tại TP. Thủ Dầu Một, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Ngoại lồng ngực - mạch máu, Phẫu thuật tạo hình, Chấn thương chỉnh hình, Ngôn ngữ trị liệu) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 421, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-20')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-20', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-20', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-20', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-20', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-20', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-20', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-20')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-20', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-20', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-20')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-20', N'Tổng đài đặt khám', N'0274 3834 94');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-20-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-20-1', N'bv-bd-20', N'Khám Mạch máu ngoại biên & Suy giãn tĩnh mạch', N'Lồng ngực - Mạch máu', 360000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-20-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-20-2', N'bv-bd-20', N'Tư vấn Phẫu thuật tạo hình & Điều trị sẹo chuyên sâu', N'Tạo hình thẩm mỹ', 400000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-20-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-20-3', N'bv-bd-20', N'Khám Chấn thương chỉnh hình & Tư vấn thay khớp', N'Chỉnh hình', 350000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-20' AND [SpecialtyId] = N'ngoai-long-nguc-mach-mau')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-20', N'ngoai-long-nguc-mach-mau');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-20' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-20', N'phau-thuat-tao-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-20' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-20', N'chan-thuong-chinh-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-20' AND [SpecialtyId] = N'ngon-ngu-tri-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-20', N'ngon-ngu-tri-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-bd-21')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-bd-21', N'bv-bd-quoc-te-nam-binh-duong', N'HOSPITAL', N'Bệnh viện Đa khoa Quốc tế Nam Bình Dương', N'Kết nối chuyên gia đầu ngành TP.HCM & Bình Dương', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-110%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231A73E8%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2360A5FA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-110%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-110)%22%20filter%3D%22url(%23shadow-110)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EQD%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 106 Nguyễn Văn Tiết, Phường Lái Thiêu, TP. Thuận An, Bình Dương', N'Bình Dương', N'TP. Thuận An', N'Phường Lái Thiêu', 11.0059, 106.6614, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Quốc tế Nam Bình Dương và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Quốc tế Nam Bình Dương tọa lạc tại TP. Thuận An, Bình Dương, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nhi khoa, Sản phụ khoa, Ngoại tổng quát, Vô sinh hiếm muộn) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 444, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-bd-21')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-21', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-21', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-21', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-21', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-21', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-bd-21', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-bd-21')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-21', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-bd-21', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-bd-21')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-bd-21', N'Tổng đài đặt khám', N'0274 3835 11');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-21-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-21-1', N'bv-bd-21', N'Khám Nhi khoa tổng quát & Hô hấp trẻ em', N'Nhi khoa', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-21-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-21-2', N'bv-bd-21', N'Khám Sản Phụ khoa & Siêu âm thai 4D', N'Sản phụ khoa', 320000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-bd-21-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-bd-21-3', N'bv-bd-21', N'Khám Ngoại tổng quát & Hội chẩn phẫu thuật nội soi', N'Ngoại khoa', 300000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-21' AND [SpecialtyId] = N'nhi-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-21', N'nhi-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-21' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-21', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-21' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-21', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-bd-21' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-bd-21', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-1')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-1', N'bv-dl-vung-cao-nguyen-bmt', N'HOSPITAL', N'Bệnh viện Đa khoa Vùng Cao Nguyên Buôn Ma Thuột', N'Trung tâm y tế hiện đại khu vực Tây Nguyên', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-111%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230D9488%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232DD4BF%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-111%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-111)%22%20filter%3D%22url(%23shadow-111)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EVT%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 160 Phan Chu Trinh, Phường Tân Lợi, TP. Buôn Ma Thuột, Đắk Lắk', N'Đắk Lắk', N'TP. Buôn Ma Thuột', N'Phường Tân Lợi', 12.6412, 108.0093, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Vùng Cao Nguyên Buôn Ma Thuột và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Vùng Cao Nguyên Buôn Ma Thuột tọa lạc tại TP. Buôn Ma Thuột, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nhi khoa, Sản phụ khoa, Ngoại tổng quát, Vô sinh hiếm muộn) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 467, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-1', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-1', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-1', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-1', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-1', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-1', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-1', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-1', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-1', N'Tổng đài đặt khám', N'0262 3835 28');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-1-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-1-1', N'bv-dl-1', N'Khám Nhi khoa tổng quát & Hô hấp trẻ em', N'Nhi khoa', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-1-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-1-2', N'bv-dl-1', N'Khám Sản Phụ khoa & Siêu âm thai 4D', N'Sản phụ khoa', 320000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-1-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-1-3', N'bv-dl-1', N'Khám Ngoại tổng quát & Hội chẩn phẫu thuật nội soi', N'Ngoại khoa', 300000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-1' AND [SpecialtyId] = N'nhi-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-1', N'nhi-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-1' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-1', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-1' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-1', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-1' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-1', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-2')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-2', N'bv-dl-tim-mach-dak-lak', N'HOSPITAL', N'Bệnh viện Chuyên khoa Tim Mạch Đắk Lắk', N'Chăm sóc trái tim khỏe cho đồng bào Tây Nguyên', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-112%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%237C3AED%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23A78BFA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-112%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-112)%22%20filter%3D%22url(%23shadow-112)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETL%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 84 Lê Duẩn, Phường Thắng Lợi, TP. Buôn Ma Thuột, Đắk Lắk', N'Đắk Lắk', N'TP. Buôn Ma Thuột', N'Phường Thắng Lợi', 12.6497, 108.0378, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Chuyên khoa Tim Mạch Đắk Lắk và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Chuyên khoa Tim Mạch Đắk Lắk tọa lạc tại TP. Buôn Ma Thuột, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Da liễu, Tiêu hoá, Răng - Hàm - Mặt, Lao - bệnh phổi) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 490, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-2', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-2', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-2', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-2', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-2', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-2', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-2', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-2', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-2', N'Tổng đài đặt khám', N'0262 3835 45');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-2-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-2-1', N'bv-dl-2', N'Khám Da liễu chuyên sâu & Soi da', N'Da liễu', 250000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-2-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-2-2', N'bv-dl-2', N'Khám Tiêu hoá - Gan mật & Tư vấn nội soi', N'Tiêu hoá', 300000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-2-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-2-3', N'bv-dl-2', N'Khám Răng Hàm Mặt & Chụp phim toàn hàm Panorama', N'Răng Hàm Mặt', 240000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-2' AND [SpecialtyId] = N'da-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-2', N'da-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-2' AND [SpecialtyId] = N'tieu-hoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-2', N'tieu-hoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-2' AND [SpecialtyId] = N'rang-ham-mat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-2', N'rang-ham-mat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-2' AND [SpecialtyId] = N'lao-benh-phoi')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-2', N'lao-benh-phoi');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-3')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-3', N'bv-dl-phu-san-nhi-ban-me', N'HOSPITAL', N'Bệnh viện Phụ Sản & Nhi Ban Mê', N'An toàn cho mẹ - Khỏe mạnh cho bé', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-113%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232563EB%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2338BDF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-113%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-113)%22%20filter%3D%22url(%23shadow-113)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EPM%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 235 Hùng Vương, Phường Tự An, TP. Buôn Ma Thuột, Đắk Lắk', N'Đắk Lắk', N'TP. Buôn Ma Thuột', N'Phường Tự An', 12.6582, 108.0663, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Phụ Sản & Nhi Ban Mê và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Phụ Sản & Nhi Ban Mê tọa lạc tại TP. Buôn Ma Thuột, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Cơ xương khớp, Dị ứng - miễn dịch, Nội thận, Nhãn khoa) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 513, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-3', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-3', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-3', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-3', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-3', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-3', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-3', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-3', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-3', N'Tổng đài đặt khám', N'0262 3835 62');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-3-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-3-1', N'bv-dl-3', N'Khám Cơ xương khớp & Đo loãng xương', N'Cơ xương khớp', 280000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-3-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-3-2', N'bv-dl-3', N'Tầm soát Dị ứng & Test dị nguyên', N'Dị ứng - Miễn dịch', 350000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-3-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-3-3', N'bv-dl-3', N'Khám Nội thận, Tiết niệu & Đánh giá chức năng lọc cầu thận', N'Nội thận', 310000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-3' AND [SpecialtyId] = N'co-xuong-khop')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-3', N'co-xuong-khop');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-3' AND [SpecialtyId] = N'di-ung-mien-dich')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-3', N'di-ung-mien-dich');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-3' AND [SpecialtyId] = N'noi-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-3', N'noi-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-3' AND [SpecialtyId] = N'nhan-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-3', N'nhan-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-4')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-4', N'bv-dl-da-khoa-tan-loi-bmt', N'HOSPITAL', N'Bệnh viện Đa khoa Tân Lợi Buôn Ma Thuột', N'Khám bệnh nhanh chóng - Chi phí hợp lý', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-114%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23059669%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2334D399%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-114%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-114)%22%20filter%3D%22url(%23shadow-114)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETT%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 112 Hùng Vương, Phường An Bình, Thị xã Buôn Hồ, Đắk Lắk', N'Đắk Lắk', N'Thị xã Buôn Hồ', N'Phường An Bình', 12.6667, 108.0283, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Tân Lợi Buôn Ma Thuột và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Tân Lợi Buôn Ma Thuột tọa lạc tại Thị xã Buôn Hồ, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Gây mê hồi sức, Tai - mũi - họng, Tâm thần, Ngoại tiết niệu) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 536, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-4')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-4', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-4', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-4', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-4', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-4', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-4', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-4')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-4', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-4', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-4')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-4', N'Tổng đài đặt khám', N'0262 3835 79');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-4-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-4-1', N'bv-dl-4', N'Khám tiền mê & Tư vấn giảm đau sau phẫu thuật', N'Gây mê hồi sức', 300000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-4-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-4-2', N'bv-dl-4', N'Khám Tai Mũi Họng & Nội soi ống mềm', N'Tai Mũi Họng', 260000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-4-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-4-3', N'bv-dl-4', N'Khám Tâm thần học, Rối loạn giấc ngủ & Lo âu', N'Sức khỏe tâm thần', 360000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-4' AND [SpecialtyId] = N'gay-me-hoi-suc')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-4', N'gay-me-hoi-suc');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-4' AND [SpecialtyId] = N'tai-mui-hong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-4', N'tai-mui-hong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-4' AND [SpecialtyId] = N'tam-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-4', N'tam-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-4' AND [SpecialtyId] = N'ngoai-tiet-nieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-4', N'ngoai-tiet-nieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-5')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-5', N'bv-dl-chinh-hinh-tay-nguyen', N'HOSPITAL', N'Bệnh viện Chấn Thương Chỉnh Hình Tây Nguyên', N'Điều trị xương khớp & phục hồi chức năng chuyên sâu', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-115%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EA580C%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FB923C%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-115%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-115)%22%20filter%3D%22url(%23shadow-115)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ECN%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 68 Giải Phóng, Thị trấn Phước An, Huyện Krông Pắc, Đắk Lắk', N'Đắk Lắk', N'Huyện Krông Pắc', N'Thị trấn Phước An', 12.6752, 108.0568, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Chấn Thương Chỉnh Hình Tây Nguyên và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Chấn Thương Chỉnh Hình Tây Nguyên tọa lạc tại Huyện Krông Pắc, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Ung bướu, Tim mạch, Xét nghiệm, Ngoại thần kinh) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 559, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-5')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-5', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-5', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-5', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-5', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-5', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-5', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-5')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-5', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-5', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-5')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-5', N'Tổng đài đặt khám', N'0262 3835 96');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-5-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-5-1', N'bv-dl-5', N'Tầm soát Ung thư sớm & Hội chẩn chuyên khoa', N'Ung bướu', 500000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-5-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-5-2', N'bv-dl-5', N'Khám Tim mạch, ECG & Siêu âm Doppler tim', N'Tim mạch', 420000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-5-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-5-3', N'bv-dl-5', N'Gói Xét nghiệm Sinh hóa máu & Tầm soát tổng quát', N'Xét nghiệm', 480000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-5' AND [SpecialtyId] = N'ung-buou')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-5', N'ung-buou');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-5' AND [SpecialtyId] = N'tim-mach')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-5', N'tim-mach');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-5' AND [SpecialtyId] = N'xet-nghiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-5', N'xet-nghiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-5' AND [SpecialtyId] = N'ngoai-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-5', N'ngoai-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-6')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-6', N'bv-dl-ung-buou-cao-nguyen', N'HOSPITAL', N'Bệnh viện Ung Bướu & Xạ Trị Cao Nguyên', N'Phát hiện sớm - Điều trị chuẩn phác đồ', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-116%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23818CF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-116%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-116)%22%20filter%3D%22url(%23shadow-116)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EUN%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 92 Nguyễn Tất Thành, Thị trấn Ea Kar, Huyện Ea Kar, Đắk Lắk', N'Đắk Lắk', N'Huyện Ea Kar', N'Thị trấn Ea Kar', 12.6837, 108.0188, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Ung Bướu & Xạ Trị Cao Nguyên và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Ung Bướu & Xạ Trị Cao Nguyên tọa lạc tại Huyện Ea Kar, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Lão khoa, Chấn thương chỉnh hình, Tâm lý, Dinh dưỡng) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 582, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-6')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-6', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-6', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-6', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-6', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-6', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-6', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-6')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-6', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-6', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-6')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-6', N'Tổng đài đặt khám', N'0262 3836 13');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-6-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-6-1', N'bv-dl-6', N'Khám Lão khoa toàn diện cho người cao tuổi', N'Lão khoa', 280000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-6-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-6-2', N'bv-dl-6', N'Khám Chấn thương chỉnh hình & Tư vấn thay khớp', N'Chỉnh hình', 350000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-6-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-6-3', N'bv-dl-6', N'Tham vấn Tâm lý lâm sàng & Trị liệu nhận thức', N'Tâm lý', 400000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-6' AND [SpecialtyId] = N'lao-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-6', N'lao-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-6' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-6', N'chan-thuong-chinh-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-6' AND [SpecialtyId] = N'tam-ly')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-6', N'tam-ly');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-6' AND [SpecialtyId] = N'dinh-duong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-6', N'dinh-duong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-7')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-7', N'bv-dl-mat-buon-ma-thuot', N'HOSPITAL', N'Bệnh viện Mắt & Nhãn Khoa Buôn Ma Thuột', N'Đem lại ánh sáng bền lâu cho người bệnh', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-117%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230891B2%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2322D3EE%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-117%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-117)%22%20filter%3D%22url(%23shadow-117)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EMT%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 160 Phan Chu Trinh, Phường Tân Lợi, TP. Buôn Ma Thuột, Đắk Lắk', N'Đắk Lắk', N'TP. Buôn Ma Thuột', N'Phường Tân Lợi', 12.6922, 108.0473, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Mắt & Nhãn Khoa Buôn Ma Thuột và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Mắt & Nhãn Khoa Buôn Ma Thuột tọa lạc tại TP. Buôn Ma Thuột, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Hồi sức cấp cứu, Ngoại tổng quát, Ngôn ngữ trị liệu, Phẫu thuật tạo hình) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 605, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-7')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-7', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-7', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-7', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-7', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-7', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-7', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-7')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-7', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-7', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-7')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-7', N'Tổng đài đặt khám', N'0262 3836 30');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-7-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-7-1', N'bv-dl-7', N'Khám sàng lọc cấp cứu & Đánh giá chức năng sống', N'Cấp cứu', 320000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-7-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-7-2', N'bv-dl-7', N'Khám Ngoại tổng quát & Hội chẩn phẫu thuật nội soi', N'Ngoại khoa', 300000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-7-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-7-3', N'bv-dl-7', N'Đánh giá & Can thiệp Ngôn ngữ trị liệu', N'Ngôn ngữ trị liệu', 290000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-7' AND [SpecialtyId] = N'hoi-suc-cap-cuu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-7', N'hoi-suc-cap-cuu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-7' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-7', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-7' AND [SpecialtyId] = N'ngon-ngu-tri-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-7', N'ngon-ngu-tri-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-7' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-7', N'phau-thuat-tao-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-8')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-8', N'bv-dl-da-khoa-buon-ho', N'HOSPITAL', N'Bệnh viện Đa khoa Buôn Hồ', N'Tận tâm phục vụ khu vực phía Bắc Đắk Lắk', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-118%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23DC2626%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F87171%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-118%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-118)%22%20filter%3D%22url(%23shadow-118)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EBH%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 84 Lê Duẩn, Phường Thắng Lợi, TP. Buôn Ma Thuột, Đắk Lắk', N'Đắk Lắk', N'TP. Buôn Ma Thuột', N'Phường Thắng Lợi', 12.6412, 108.0093, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Buôn Hồ và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Buôn Hồ tọa lạc tại TP. Buôn Ma Thuột, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Y học dự phòng, Răng - Hàm - Mặt, Vô sinh hiếm muộn, Sản phụ khoa) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 108, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-8')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-8', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-8', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-8', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-8', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-8', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-8', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-8')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-8', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-8', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-8')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-8', N'Tổng đài đặt khám', N'0262 3836 47');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-8-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-8-1', N'bv-dl-8', N'Tư vấn Y học dự phòng & Kiểm tra sức khỏe định kỳ', N'Dự phòng', 200000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-8-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-8-2', N'bv-dl-8', N'Khám Răng Hàm Mặt & Chụp phim toàn hàm Panorama', N'Răng Hàm Mặt', 240000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-8-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-8-3', N'bv-dl-8', N'Khám & Tư vấn Hỗ trợ sinh sản IUI / IVF', N'Hiếm muộn', 450000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-8' AND [SpecialtyId] = N'y-hoc-du-phong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-8', N'y-hoc-du-phong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-8' AND [SpecialtyId] = N'rang-ham-mat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-8', N'rang-ham-mat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-8' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-8', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-8' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-8', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-9')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-9', N'bv-dl-tieu-hoa-dak-lak', N'HOSPITAL', N'Bệnh viện Tiêu Hóa & Gan Mật Đắk Lắk', N'Nội soi chẩn đoán tiêu hóa chất lượng cao', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-119%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FBBF24%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-119%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-119)%22%20filter%3D%22url(%23shadow-119)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETL%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 235 Hùng Vương, Phường Tự An, TP. Buôn Ma Thuột, Đắk Lắk', N'Đắk Lắk', N'TP. Buôn Ma Thuột', N'Phường Tự An', 12.6497, 108.0378, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Tiêu Hóa & Gan Mật Đắk Lắk và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Tiêu Hóa & Gan Mật Đắk Lắk tọa lạc tại TP. Buôn Ma Thuột, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Truyền nhiễm, Nội thận, Lao - bệnh phổi, Tiêu hoá) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 131, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-9')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-9', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-9', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-9', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-9', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-9', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-9', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-9')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-9', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-9', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-9')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-9', N'Tổng đài đặt khám', N'0262 3836 64');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-9-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-9-1', N'bv-dl-9', N'Khám Bệnh truyền nhiễm, Viêm gan B - C & Sốt xuất huyết', N'Truyền nhiễm', 260000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-9-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-9-2', N'bv-dl-9', N'Khám Nội thận, Tiết niệu & Đánh giá chức năng lọc cầu thận', N'Nội thận', 310000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-9-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-9-3', N'bv-dl-9', N'Khám Lao - Bệnh phổi & Chụp X-Quang ngực thẳng', N'Bệnh phổi', 280000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-9' AND [SpecialtyId] = N'truyen-nhiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-9', N'truyen-nhiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-9' AND [SpecialtyId] = N'noi-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-9', N'noi-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-9' AND [SpecialtyId] = N'lao-benh-phoi')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-9', N'lao-benh-phoi');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-9' AND [SpecialtyId] = N'tieu-hoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-9', N'tieu-hoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-10')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-10', N'bv-dl-da-lieu-cao-nguyen', N'HOSPITAL', N'Bệnh viện Da Liễu & Thẩm Mỹ Cao Nguyên', N'Điều trị bệnh da liễu và chăm sóc da khoa học', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-120%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231A73E8%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2360A5FA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-120%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-120)%22%20filter%3D%22url(%23shadow-120)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EDN%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 112 Hùng Vương, Phường An Bình, Thị xã Buôn Hồ, Đắk Lắk', N'Đắk Lắk', N'Thị xã Buôn Hồ', N'Phường An Bình', 12.6582, 108.0663, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Da Liễu & Thẩm Mỹ Cao Nguyên và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Da Liễu & Thẩm Mỹ Cao Nguyên tọa lạc tại Thị xã Buôn Hồ, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nội tiết, Tâm thần, Nhãn khoa, Dị ứng - miễn dịch) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 154, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-10')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-10', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-10', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-10', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-10', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-10', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-10', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-10')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-10', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-10', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-10')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-10', N'Tổng đài đặt khám', N'0262 3836 81');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-10-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-10-1', N'bv-dl-10', N'Khám Nội tiết, Tiểu đường & Siêu âm tuyến giáp', N'Nội tiết', 290000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-10-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-10-2', N'bv-dl-10', N'Khám Tâm thần học, Rối loạn giấc ngủ & Lo âu', N'Sức khỏe tâm thần', 360000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-10-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-10-3', N'bv-dl-10', N'Khám Mắt chuyên sâu, Đo khúc xạ & Soi đáy mắt', N'Nhãn khoa', 250000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-10' AND [SpecialtyId] = N'noi-tiet')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-10', N'noi-tiet');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-10' AND [SpecialtyId] = N'tam-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-10', N'tam-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-10' AND [SpecialtyId] = N'nhan-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-10', N'nhan-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-10' AND [SpecialtyId] = N'di-ung-mien-dich')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-10', N'di-ung-mien-dich');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-11')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-11', N'bv-dl-tai-mui-hong-ban-me', N'HOSPITAL', N'Bệnh viện Tai Mũi Họng & Hô Hấp Ban Mê', N'Nội soi Tai Mũi Họng & Đo hô hấp chính xác', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-121%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230D9488%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232DD4BF%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-121%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-121)%22%20filter%3D%22url(%23shadow-121)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETM%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 68 Giải Phóng, Thị trấn Phước An, Huyện Krông Pắc, Đắk Lắk', N'Đắk Lắk', N'Huyện Krông Pắc', N'Thị trấn Phước An', 12.6667, 108.0283, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Tai Mũi Họng & Hô Hấp Ban Mê và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Tai Mũi Họng & Hô Hấp Ban Mê tọa lạc tại Huyện Krông Pắc, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Hô hấp, Xét nghiệm, Ngoại tiết niệu, Tai - mũi - họng) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 177, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-11')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-11', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-11', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-11', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-11', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-11', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-11', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-11')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-11', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-11', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-11')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-11', N'Tổng đài đặt khám', N'0262 3836 98');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-11-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-11-1', N'bv-dl-11', N'Khám Hô hấp, Đo hô hấp ký & Tầm soát hen - COPD', N'Hô hấp', 300000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-11-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-11-2', N'bv-dl-11', N'Gói Xét nghiệm Sinh hóa máu & Tầm soát tổng quát', N'Xét nghiệm', 480000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-11-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-11-3', N'bv-dl-11', N'Khám Ngoại tiết niệu, Sỏi thận & Tuyến tiền liệt', N'Tiết niệu', 310000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-11' AND [SpecialtyId] = N'ho-hap')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-11', N'ho-hap');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-11' AND [SpecialtyId] = N'xet-nghiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-11', N'xet-nghiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-11' AND [SpecialtyId] = N'ngoai-tiet-nieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-11', N'ngoai-tiet-nieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-11' AND [SpecialtyId] = N'tai-mui-hong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-11', N'tai-mui-hong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-12')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-12', N'bv-dl-rang-ham-mat-dak-lak', N'HOSPITAL', N'Bệnh viện Răng Hàm Mặt Đắk Lắk', N'Nha khoa chất lượng cao tại Buôn Ma Thuột', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-122%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%237C3AED%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23A78BFA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-122%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-122)%22%20filter%3D%22url(%23shadow-122)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ERL%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 92 Nguyễn Tất Thành, Thị trấn Ea Kar, Huyện Ea Kar, Đắk Lắk', N'Đắk Lắk', N'Huyện Ea Kar', N'Thị trấn Ea Kar', 12.6752, 108.0568, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Răng Hàm Mặt Đắk Lắk và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Răng Hàm Mặt Đắk Lắk tọa lạc tại Huyện Ea Kar, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Huyết học, Tâm lý, Ngoại thần kinh, Tim mạch) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 200, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-12')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-12', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-12', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-12', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-12', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-12', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-12', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-12')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-12', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-12', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-12')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-12', N'Tổng đài đặt khám', N'0262 3837 15');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-12-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-12-1', N'bv-dl-12', N'Khám Huyết học lâm sàng & Đánh giá đông máu', N'Huyết học', 320000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-12-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-12-2', N'bv-dl-12', N'Tham vấn Tâm lý lâm sàng & Trị liệu nhận thức', N'Tâm lý', 400000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-12-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-12-3', N'bv-dl-12', N'Khám Ngoại thần kinh & Hội chẩn cột sống - sọ não', N'Ngoại thần kinh', 420000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-12' AND [SpecialtyId] = N'huyet-hoc')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-12', N'huyet-hoc');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-12' AND [SpecialtyId] = N'tam-ly')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-12', N'tam-ly');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-12' AND [SpecialtyId] = N'ngoai-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-12', N'ngoai-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-12' AND [SpecialtyId] = N'tim-mach')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-12', N'tim-mach');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-13')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-13', N'bv-dl-noi-tiet-tu-an', N'HOSPITAL', N'Bệnh viện Nội Tiết & Đái Tháo Đường Tự An', N'Theo dõi đường huyết và tuyến giáp an toàn', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-123%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232563EB%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2338BDF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-123%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-123)%22%20filter%3D%22url(%23shadow-123)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ENA%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 160 Phan Chu Trinh, Phường Tân Lợi, TP. Buôn Ma Thuột, Đắk Lắk', N'Đắk Lắk', N'TP. Buôn Ma Thuột', N'Phường Tân Lợi', 12.6837, 108.0188, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Nội Tiết & Đái Tháo Đường Tự An và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Nội Tiết & Đái Tháo Đường Tự An tọa lạc tại TP. Buôn Ma Thuột, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nội thần kinh, Ngôn ngữ trị liệu, Dinh dưỡng, Chấn thương chỉnh hình) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 223, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-13')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-13', N'https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-13', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-13', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-13', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-13', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-13', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-13')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-13', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-13', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-13')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-13', N'Tổng đài đặt khám', N'0262 3837 32');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-13-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-13-1', N'bv-dl-13', N'Khám Nội thần kinh, Đau đầu mạn & Tầm soát đột quỵ', N'Thần kinh', 380000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-13-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-13-2', N'bv-dl-13', N'Đánh giá & Can thiệp Ngôn ngữ trị liệu', N'Ngôn ngữ trị liệu', 290000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-13-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-13-3', N'bv-dl-13', N'Khám Dinh dưỡng & Thiết kế thực đơn bệnh lý', N'Dinh dưỡng', 240000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-13' AND [SpecialtyId] = N'noi-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-13', N'noi-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-13' AND [SpecialtyId] = N'ngon-ngu-tri-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-13', N'ngon-ngu-tri-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-13' AND [SpecialtyId] = N'dinh-duong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-13', N'dinh-duong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-13' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-13', N'chan-thuong-chinh-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-14')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-14', N'bv-dl-than-kinh-krong-pac', N'HOSPITAL', N'Bệnh viện Thần Kinh & Đột Quỵ Krông Pắc', N'Cấp cứu & phục hồi chức năng thần kinh kịp thời', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-124%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23059669%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2334D399%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-124%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-124)%22%20filter%3D%22url(%23shadow-124)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETP%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 84 Lê Duẩn, Phường Thắng Lợi, TP. Buôn Ma Thuột, Đắk Lắk', N'Đắk Lắk', N'TP. Buôn Ma Thuột', N'Phường Thắng Lợi', 12.6922, 108.0473, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Thần Kinh & Đột Quỵ Krông Pắc và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Thần Kinh & Đột Quỵ Krông Pắc tọa lạc tại TP. Buôn Ma Thuột, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Phục hồi chức năng, Vô sinh hiếm muộn, Phẫu thuật tạo hình, Ngoại tổng quát) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 246, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-14')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-14', N'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-14', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-14', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-14', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-14', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-14', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-14')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-14', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-14', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-14')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-14', N'Tổng đài đặt khám', N'0262 3837 49');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-14-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-14-1', N'bv-dl-14', N'Khám & Vật lý trị liệu Phục hồi chức năng vận động', N'Phục hồi chức năng', 270000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-14-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-14-2', N'bv-dl-14', N'Khám & Tư vấn Hỗ trợ sinh sản IUI / IVF', N'Hiếm muộn', 450000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-14-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-14-3', N'bv-dl-14', N'Tư vấn Phẫu thuật tạo hình & Điều trị sẹo chuyên sâu', N'Tạo hình thẩm mỹ', 400000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-14' AND [SpecialtyId] = N'phuc-hoi-chuc-nang')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-14', N'phuc-hoi-chuc-nang');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-14' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-14', N'vo-sinh-hiem-muon');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-14' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-14', N'phau-thuat-tao-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-14' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-14', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-15')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-15', N'bv-dl-quoc-te-hoa-binh-dl', N'HOSPITAL', N'Bệnh viện Đa khoa Quốc tế Hòa Bình Đắk Lắk', N'Dịch vụ khám chữa bệnh chất lượng cao tại Tây Nguyên', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-125%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23EA580C%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FB923C%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-125%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-125)%22%20filter%3D%22url(%23shadow-125)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EQL%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 235 Hùng Vương, Phường Tự An, TP. Buôn Ma Thuột, Đắk Lắk', N'Đắk Lắk', N'TP. Buôn Ma Thuột', N'Phường Tự An', 12.6412, 108.0093, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Quốc tế Hòa Bình Đắk Lắk và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Quốc tế Hòa Bình Đắk Lắk tọa lạc tại TP. Buôn Ma Thuột, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Y học cổ truyền, Lao - bệnh phổi, Sản phụ khoa, Răng - Hàm - Mặt) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 269, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-15')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-15', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-15', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-15', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-15', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-15', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-15', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-15')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-15', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-15', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-15')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-15', N'Tổng đài đặt khám', N'0262 3837 66');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-15-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-15-1', N'bv-dl-15', N'Khám Đông y bắt mạch, Châm cứu & Cấy chỉ', N'Y học cổ truyền', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-15-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-15-2', N'bv-dl-15', N'Khám Lao - Bệnh phổi & Chụp X-Quang ngực thẳng', N'Bệnh phổi', 280000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-15-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-15-3', N'bv-dl-15', N'Khám Sản Phụ khoa & Siêu âm thai 4D', N'Sản phụ khoa', 320000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-15' AND [SpecialtyId] = N'y-hoc-co-truyen')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-15', N'y-hoc-co-truyen');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-15' AND [SpecialtyId] = N'lao-benh-phoi')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-15', N'lao-benh-phoi');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-15' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-15', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-15' AND [SpecialtyId] = N'rang-ham-mat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-15', N'rang-ham-mat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-16')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-16', N'bv-dl-huyet-hoc-tay-nguyen', N'HOSPITAL', N'Bệnh viện Huyết Học & Truyền Nhiễm Tây Nguyên', N'Xét nghiệm chuẩn xác - Điều trị sốt rét & truyền nhiễm', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-126%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23818CF8%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-126%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-126)%22%20filter%3D%22url(%23shadow-126)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EHN%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 112 Hùng Vương, Phường An Bình, Thị xã Buôn Hồ, Đắk Lắk', N'Đắk Lắk', N'Thị xã Buôn Hồ', N'Phường An Bình', 12.6497, 108.0378, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Huyết Học & Truyền Nhiễm Tây Nguyên và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Huyết Học & Truyền Nhiễm Tây Nguyên tọa lạc tại Thị xã Buôn Hồ, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Y học thể thao, Nhãn khoa, Tiêu hoá, Nội thận) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 292, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-16')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-16', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-16', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-16', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-16', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-16', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-16', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-16')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-16', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-16', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-16')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-16', N'Tổng đài đặt khám', N'0262 3837 83');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-16-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-16-1', N'bv-dl-16', N'Khám Chấn thương thể thao & Phục hồi dây chằng', N'Y học thể thao', 340000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-16-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-16-2', N'bv-dl-16', N'Khám Mắt chuyên sâu, Đo khúc xạ & Soi đáy mắt', N'Nhãn khoa', 250000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-16-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-16-3', N'bv-dl-16', N'Khám Tiêu hoá - Gan mật & Tư vấn nội soi', N'Tiêu hoá', 300000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-16' AND [SpecialtyId] = N'y-hoc-the-thao')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-16', N'y-hoc-the-thao');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-16' AND [SpecialtyId] = N'nhan-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-16', N'nhan-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-16' AND [SpecialtyId] = N'tieu-hoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-16', N'tieu-hoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-16' AND [SpecialtyId] = N'noi-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-16', N'noi-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-17')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-17', N'bv-dl-yhct-buon-ma-thuot', N'HOSPITAL', N'Bệnh viện Y Học Cổ Truyền Buôn Ma Thuột', N'Kết hợp Đông - Tây y chăm sóc sức khỏe bền vững', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-127%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230891B2%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2322D3EE%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-127%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-127)%22%20filter%3D%22url(%23shadow-127)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3EYT%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 68 Giải Phóng, Thị trấn Phước An, Huyện Krông Pắc, Đắk Lắk', N'Đắk Lắk', N'Huyện Krông Pắc', N'Thị trấn Phước An', 12.6582, 108.0663, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Y Học Cổ Truyền Buôn Ma Thuột và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Y Học Cổ Truyền Buôn Ma Thuột tọa lạc tại Huyện Krông Pắc, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nam khoa, Ngoại tiết niệu, Dị ứng - miễn dịch, Tâm thần) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 315, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-17')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-17', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-17', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-17', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-17', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-17', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-17', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-17')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-17', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-17', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-17')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-17', N'Tổng đài đặt khám', N'0262 3838 00');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-17-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-17-1', N'bv-dl-17', N'Khám Nam khoa & Sức khỏe sinh sản nam giới', N'Nam khoa', 330000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-17-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-17-2', N'bv-dl-17', N'Khám Ngoại tiết niệu, Sỏi thận & Tuyến tiền liệt', N'Tiết niệu', 310000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-17-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-17-3', N'bv-dl-17', N'Tầm soát Dị ứng & Test dị nguyên', N'Dị ứng - Miễn dịch', 350000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-17' AND [SpecialtyId] = N'nam-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-17', N'nam-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-17' AND [SpecialtyId] = N'ngoai-tiet-nieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-17', N'ngoai-tiet-nieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-17' AND [SpecialtyId] = N'di-ung-mien-dich')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-17', N'di-ung-mien-dich');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-17' AND [SpecialtyId] = N'tam-than')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-17', N'tam-than');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-18')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-18', N'bv-dl-lao-khoa-ea-kar', N'HOSPITAL', N'Bệnh viện Lão Khoa & Dinh Dưỡng Ea Kar', N'Đồng hành cùng sức khỏe người cao tuổi', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-128%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23DC2626%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F87171%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-128%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-128)%22%20filter%3D%22url(%23shadow-128)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ELK%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 92 Nguyễn Tất Thành, Thị trấn Ea Kar, Huyện Ea Kar, Đắk Lắk', N'Đắk Lắk', N'Huyện Ea Kar', N'Thị trấn Ea Kar', 12.6667, 108.0283, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Lão Khoa & Dinh Dưỡng Ea Kar và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Lão Khoa & Dinh Dưỡng Ea Kar tọa lạc tại Huyện Ea Kar, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Chẩn đoán hình ảnh, Ngoại thần kinh, Tai - mũi - họng, Xét nghiệm) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.7, 338, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-18')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-18', N'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-18', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-18', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-18', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-18', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-18', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-18')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-18', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-18', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-18')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-18', N'Tổng đài đặt khám', N'0262 3838 17');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-18-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-18-1', N'bv-dl-18', N'Chụp MRI / CT Scanner đa lát cắt & Siêu âm màu', N'Chẩn đoán hình ảnh', 1450000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-18-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-18-2', N'bv-dl-18', N'Khám Ngoại thần kinh & Hội chẩn cột sống - sọ não', N'Ngoại thần kinh', 420000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-18-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-18-3', N'bv-dl-18', N'Khám Tai Mũi Họng & Nội soi ống mềm', N'Tai Mũi Họng', 260000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-18' AND [SpecialtyId] = N'chan-doan-hinh-anh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-18', N'chan-doan-hinh-anh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-18' AND [SpecialtyId] = N'ngoai-than-kinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-18', N'ngoai-than-kinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-18' AND [SpecialtyId] = N'tai-mui-hong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-18', N'tai-mui-hong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-18' AND [SpecialtyId] = N'xet-nghiem')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-18', N'xet-nghiem');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-19')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-19', N'bv-dl-nam-khoa-ban-me', N'HOSPITAL', N'Bệnh viện Nam Khoa & Hiếm Muộn Ban Mê', N'Chuyên sâu sức khỏe sinh sản gia đình', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-129%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FBBF24%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-129%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-129)%22%20filter%3D%22url(%23shadow-129)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ENM%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 160 Phan Chu Trinh, Phường Tân Lợi, TP. Buôn Ma Thuột, Đắk Lắk', N'Đắk Lắk', N'TP. Buôn Ma Thuột', N'Phường Tân Lợi', 12.6752, 108.0568, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Nam Khoa & Hiếm Muộn Ban Mê và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Nam Khoa & Hiếm Muộn Ban Mê tọa lạc tại TP. Buôn Ma Thuột, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nội tổng quát, Dinh dưỡng, Tim mạch, Tâm lý) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.8, 361, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-19')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-19', N'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-19', N'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-19', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-19', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-19', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-19', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-19')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-19', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-19', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-19')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-19', N'Tổng đài đặt khám', N'0262 3838 34');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-19-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-19-1', N'bv-dl-19', N'Khám Nội tổng quát & Sàng lọc bệnh lý mạn tính', N'Nội tổng quát', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-19-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-19-2', N'bv-dl-19', N'Khám Dinh dưỡng & Thiết kế thực đơn bệnh lý', N'Dinh dưỡng', 240000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-19-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-19-3', N'bv-dl-19', N'Khám Tim mạch, ECG & Siêu âm Doppler tim', N'Tim mạch', 420000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-19' AND [SpecialtyId] = N'noi-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-19', N'noi-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-19' AND [SpecialtyId] = N'dinh-duong')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-19', N'dinh-duong');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-19' AND [SpecialtyId] = N'tim-mach')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-19', N'tim-mach');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-19' AND [SpecialtyId] = N'tam-ly')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-19', N'tam-ly');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-20')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-20', N'bv-dl-than-tiet-nieu-serepok', N'HOSPITAL', N'Bệnh viện Thận & Tiết Niệu Sêrêpốk', N'Điều trị sỏi thận và nội thận hiện đại', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-130%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231A73E8%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2360A5FA%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-130%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2266%22%20fill%3D%22url(%23grad-130)%22%20filter%3D%22url(%23shadow-130)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETS%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 84 Lê Duẩn, Phường Thắng Lợi, TP. Buôn Ma Thuột, Đắk Lắk', N'Đắk Lắk', N'TP. Buôn Ma Thuột', N'Phường Thắng Lợi', 12.6837, 108.0188, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Thận & Tiết Niệu Sêrêpốk và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Thận & Tiết Niệu Sêrêpốk tọa lạc tại TP. Buôn Ma Thuột, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Ngoại lồng ngực - mạch máu, Phẫu thuật tạo hình, Chấn thương chỉnh hình, Ngôn ngữ trị liệu) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.9, 384, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-20')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-20', N'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-20', N'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-20', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-20', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-20', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-20', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-20')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-20', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-20', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-20')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-20', N'Tổng đài đặt khám', N'0262 3838 51');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-20-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-20-1', N'bv-dl-20', N'Khám Mạch máu ngoại biên & Suy giãn tĩnh mạch', N'Lồng ngực - Mạch máu', 360000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-20-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-20-2', N'bv-dl-20', N'Tư vấn Phẫu thuật tạo hình & Điều trị sẹo chuyên sâu', N'Tạo hình thẩm mỹ', 400000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-20-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-20-3', N'bv-dl-20', N'Khám Chấn thương chỉnh hình & Tư vấn thay khớp', N'Chỉnh hình', 350000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-20' AND [SpecialtyId] = N'ngoai-long-nguc-mach-mau')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-20', N'ngoai-long-nguc-mach-mau');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-20' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-20', N'phau-thuat-tao-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-20' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-20', N'chan-thuong-chinh-hinh');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-20' AND [SpecialtyId] = N'ngon-ngu-tri-lieu')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-20', N'ngon-ngu-tri-lieu');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Facilities] WHERE [Id] = N'bv-dl-21')
+BEGIN
+    INSERT INTO [dbo].[Facilities] ([Id], [Slug], [Type], [Name], [Slogan], [Logo], [CoverImage], [FullAddress], [Province], [District], [Ward], [Latitude], [Longitude], [NoticeModalContent], [Intro], [Rating], [ReviewCount], [IsFeaturedHome], [AdminUserId])
+    VALUES (N'bv-dl-21', N'bv-dl-da-khoa-thang-loi-dl', N'HOSPITAL', N'Bệnh viện Đa khoa Thắng Lợi Đắk Lắk', N'Phục vụ tận tình - Hỗ trợ khám BHYT toàn diện', N'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%20width%3D%22160%22%20height%3D%22160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grad-131%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230D9488%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232DD4BF%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22shadow-131%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%222%22%20stdDeviation%3D%223%22%20flood-opacity%3D%220.15%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Cpath%20d%3D%22M80%2015%20C115%2015%2C%20142%2032%2C%20142%2068%20C142%20110%2C%20105%20138%2C%2080%20148%20C55%20138%2C%2018%20110%2C%2018%2068%20C18%2032%2C%2045%2015%2C%2080%2015%20Z%22%20fill%3D%22url(%23grad-131)%22%20filter%3D%22url(%23shadow-131)%22%20%2F%3E%0A%0A%20%20%3C!--%20White%20medical%20badge%20backing%20--%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2248%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.18%22%20%2F%3E%0A%0A%20%20%3C!--%20Medical%20Cross%20Accent%20Icon%20--%3E%0A%20%20%3Cg%20transform%3D%22translate(80%2C%2052)%20scale(0.65)%22%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-4%22%20y%3D%22-14%22%20width%3D%228%22%20height%3D%2228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-4%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%222%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Facility%20Name%20Initials%20--%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2280%22%0A%20%20%20%20y%3D%22108%22%0A%20%20%20%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20''Segoe%20UI''%2C%20Roboto%2C%20Helvetica%2C%20Arial%2C%20sans-serif%22%0A%20%20%20%20font-size%3D%2228%22%0A%20%20%20%20font-weight%3D%22800%22%0A%20%20%20%20letter-spacing%3D%221%22%0A%20%20%20%20fill%3D%22%23FFFFFF%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20dominant-baseline%3D%22middle%22%0A%20%20%3ETL%3C%2Ftext%3E%0A%3C%2Fsvg%3E', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', N'Số 235 Hùng Vương, Phường Tự An, TP. Buôn Ma Thuột, Đắk Lắk', N'Đắk Lắk', N'TP. Buôn Ma Thuột', N'Phường Tự An', 12.6922, 108.0473, N'Quý khách vui lòng đến trước giờ hẹn 15 phút tại quầy tiếp nhận Bệnh viện Đa khoa Thắng Lợi Đắk Lắk và mang theo CCCD hoặc thẻ BHYT để hoàn tất thủ tục nhanh chóng.', N'Bệnh viện Đa khoa Thắng Lợi Đắk Lắk tọa lạc tại TP. Buôn Ma Thuột, Đắk Lắk, cung cấp dịch vụ thăm khám đa khoa và chuyên khoa sâu (Nhi khoa, Sản phụ khoa, Ngoại tổng quát, Vô sinh hiếm muộn) với trang thiết bị y tế hiện đại và đội ngũ bác sĩ tận tâm.', 4.6, 407, 0, NULL);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityImages] WHERE [FacilityId] = N'bv-dl-21')
+BEGIN
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-21', N'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&h=600&q=75', 0);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-21', N'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75', 1);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-21', N'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=75', 2);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-21', N'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=75', 3);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-21', N'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=75', 4);
+    INSERT INTO [dbo].[FacilityImages] ([FacilityId], [ImageUrl], [DisplayOrder]) VALUES (N'bv-dl-21', N'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=75', 5);
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = N'bv-dl-21')
+BEGIN
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-21', N'Thứ 2 đến Thứ 6:', N'07:00 - 17:00');
+    INSERT INTO [dbo].[FacilityWorkingHours] ([FacilityId], [Label], [TimeRange]) VALUES (N'bv-dl-21', N'Thứ 7:', N'07:30 - 12:00');
+END
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = N'bv-dl-21')
+BEGIN
+    INSERT INTO [dbo].[FacilityHotlines] ([FacilityId], [Label], [PhoneNumber]) VALUES (N'bv-dl-21', N'Tổng đài đặt khám', N'0262 3838 68');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-21-1')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-21-1', N'bv-dl-21', N'Khám Nhi khoa tổng quát & Hô hấp trẻ em', N'Nhi khoa', 220000, 30, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-21-2')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-21-2', N'bv-dl-21', N'Khám Sản Phụ khoa & Siêu âm thai 4D', N'Sản phụ khoa', 320000, 25, 1, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilityServices] WHERE [Id] = N'srv-bv-dl-21-3')
+BEGIN
+    INSERT INTO [dbo].[FacilityServices] ([Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description])
+    VALUES (N'srv-bv-dl-21-3', N'bv-dl-21', N'Khám Ngoại tổng quát & Hội chẩn phẫu thuật nội soi', N'Ngoại khoa', 300000, 25, 0, NULL);
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-21' AND [SpecialtyId] = N'nhi-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-21', N'nhi-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-21' AND [SpecialtyId] = N'san-phu-khoa')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-21', N'san-phu-khoa');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-21' AND [SpecialtyId] = N'ngoai-tong-quat')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-21', N'ngoai-tong-quat');
+END
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = N'bv-dl-21' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
+BEGIN
+    INSERT INTO [dbo].[FacilitySpecialties] ([FacilityId], [SpecialtyId]) VALUES (N'bv-dl-21', N'vo-sinh-hiem-muon');
+END
+
 PRINT N'Seeding Doctors...';
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-nguyen-van-an')
@@ -7393,7 +13906,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-ngo-
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-9')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-9', N'ts--bs---ng-kim-c--ng-9', N'TS. BS', N'Đặng Kim Cường', N'NAM', N'https://images.unsplash.com/photo-1612276529731-4b21494e6d71?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 17, N'Phó Trưởng Khoa Khám', N'Phòng khám Đa khoa Ánh Dương Sài Gòn', N'pk-anh-duong', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Đặng Kim Cường tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 17 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 90, 1, 1, 1, 1, N'ACTIVE', 525);
+    VALUES (N'bs-dr-9', N'ts--bs---ng-kim-c--ng-9', N'TS. BS', N'Đặng Kim Cường', N'NAM', N'https://images.unsplash.com/photo-1612276529731-4b21494e6d71?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 17, N'Phó Trưởng Khoa Khám', N'Phòng khám Đa khoa Tân Bình Hà Nội', N'pk-tan-binh', N'Số 62 Nghĩa Dũng, Phường Phúc Xá, Quận Ba Đình, Hà Nội', N'Bác sĩ Đặng Kim Cường tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 17 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 90, 1, 1, 1, 1, N'ACTIVE', 525);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-9' AND [SpecialtyId] = N'tim-mach')
@@ -7411,13 +13924,13 @@ INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-9
 INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-9', N'Đánh giá hiệu quả phác đồ dùng thuốc');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-9', N'2007', N'Tốt nghiệp Bác sĩ Y khoa', N'Đại học Y Dược TP.HCM');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-9', N'2012', N'Hoàn thành chương trình Chuyên khoa', N'Đại học Y Dược');
-INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-9', N'2007 - Nay', N'Bác sĩ điều trị', N'Phòng khám Đa khoa Ánh Dương Sài Gòn');
+INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-9', N'2007 - Nay', N'Bác sĩ điều trị', N'Phòng khám Đa khoa Tân Bình Hà Nội');
 INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-9', N'2021', N'Chiến sĩ thi đua cấp cơ sở ngành Y');
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-10')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-10', N'bs-b-i-th--nga-10', N'BS', N'Bùi Thị Nga', N'NU', N'https://images.unsplash.com/photo-1758691462651-611d730c5272?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 18, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Quốc tế Hy Vọng', N'pk-hy-vong', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Bùi Thị Nga tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 18 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 95, 1, 1, 1, 0, N'ACTIVE', 550);
+    VALUES (N'bs-dr-10', N'bs-b-i-th--nga-10', N'BS', N'Bùi Thị Nga', N'NU', N'https://images.unsplash.com/photo-1758691462651-611d730c5272?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 18, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Đa khoa Quốc tế An Lành', N'pk-quoc-te-an-lanh', N'Số 28 Đại lộ Hữu Nghị, KCN VSIP 1, TP. Thuận An, Bình Dương', N'Bác sĩ Bùi Thị Nga tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 18 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 95, 1, 1, 1, 0, N'ACTIVE', 550);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-10' AND [SpecialtyId] = N'lao-khoa')
@@ -7435,13 +13948,13 @@ INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-1
 INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-10', N'Đánh giá hiệu quả phác đồ dùng thuốc');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-10', N'2006', N'Tốt nghiệp Bác sĩ Y khoa', N'Đại học Y Dược TP.HCM');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-10', N'2011', N'Hoàn thành chương trình Chuyên khoa', N'Đại học Y Dược');
-INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-10', N'2006 - Nay', N'Bác sĩ điều trị', N'Phòng khám Quốc tế Hy Vọng');
+INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-10', N'2006 - Nay', N'Bác sĩ điều trị', N'Phòng khám Đa khoa Quốc tế An Lành');
 INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-10', N'2022', N'Chiến sĩ thi đua cấp cơ sở ngành Y');
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-11')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-11', N'pgs--ts--bs----th--l-c-11', N'PGS. TS. BS', N'Đỗ Thị Lộc', N'NAM', N'https://images.unsplash.com/photo-1625134673337-519d4d10b313?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 19, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Chuyên khoa Da liễu Sài Gòn', N'pk-da-lieu-saigon', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Đỗ Thị Lộc tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 19 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 100, 1, 1, 1, 0, N'ACTIVE', 575);
+    VALUES (N'bs-dr-11', N'pgs--ts--bs----th--l-c-11', N'PGS. TS. BS', N'Đỗ Thị Lộc', N'NAM', N'https://images.unsplash.com/photo-1625134673337-519d4d10b313?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 19, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Chuyên khoa Da liễu Sài Gòn', N'pk-da-lieu-saigon', N'Số 212 Ba Tháng Hai, Phường 12, Quận 10, TP. Hồ Chí Minh', N'Bác sĩ Đỗ Thị Lộc tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 19 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 100, 1, 1, 1, 0, N'ACTIVE', 575);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-11' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
@@ -7465,7 +13978,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-1
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-12')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-12', N'bs--cki-h--th--chi-12', N'BS. CKI', N'Hồ Thị Chi', N'NU', N'https://images.unsplash.com/photo-1758600587839-56ba05596c69?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 20, N'Trưởng Đơn vị Thăm khám', N'Phòng khám Cơ Xương Khớp & Cột Sống Phục Hưng', N'pk-co-xuong-khop-drknee', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Hồ Thị Chi tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 20 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 500000, 350000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 105, 1, 1, 1, 1, N'ACTIVE', 600);
+    VALUES (N'bs-dr-12', N'bs--cki-h--th--chi-12', N'BS. CKI', N'Hồ Thị Chi', N'NU', N'https://images.unsplash.com/photo-1758600587839-56ba05596c69?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 20, N'Trưởng Đơn vị Thăm khám', N'Phòng khám Cơ Xương Khớp & Cột Sống Phục Hưng', N'pk-co-xuong-khop-drknee', N'Số 85 Trần Não, Phường An Khánh, TP. Thủ Đức, TP. Hồ Chí Minh', N'Bác sĩ Hồ Thị Chi tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 20 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 500000, 350000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 105, 1, 1, 1, 1, N'ACTIVE', 600);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-12' AND [SpecialtyId] = N'hoi-suc-cap-cuu')
@@ -7489,7 +14002,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-1
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-13')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-13', N'ths--bs-ng--thanh-nam-13', N'ThS. BS', N'Ngô Thanh Nam', N'NAM', N'https://images.unsplash.com/photo-1758691463582-11aea602cd4a?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 21, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Nhi khoa Mặt Trời Nhỏ', N'pk-mat-troi-nho', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Ngô Thanh Nam tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 21 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 550000, 390000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 110, 1, 1, 1, 0, N'ACTIVE', 625);
+    VALUES (N'bs-dr-13', N'ths--bs-ng--thanh-nam-13', N'ThS. BS', N'Ngô Thanh Nam', N'NAM', N'https://images.unsplash.com/photo-1758691463582-11aea602cd4a?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 21, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Nhi khoa Mặt Trời Nhỏ', N'pk-mat-troi-nho', N'Số 132 Lê Văn Duyệt, Phường 1, Quận Bình Thạnh, TP. Hồ Chí Minh', N'Bác sĩ Ngô Thanh Nam tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 21 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 550000, 390000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 110, 1, 1, 1, 0, N'ACTIVE', 625);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-13' AND [SpecialtyId] = N'ngoai-tong-quat')
@@ -7513,7 +14026,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-1
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-14')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-14', N'bs--ckii-d--ng-th--oanh-14', N'BS. CKII', N'Dương Thị Oanh', N'NU', N'https://images.unsplash.com/photo-1625134673337-519d4d10b313?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 22, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Mắt Sài Gòn Quang Minh', N'pk-mat-quang-minh', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Dương Thị Oanh tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 22 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 250000, 180000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 115, 1, 1, 1, 0, N'ACTIVE', 650);
+    VALUES (N'bs-dr-14', N'bs--ckii-d--ng-th--oanh-14', N'BS. CKII', N'Dương Thị Oanh', N'NU', N'https://images.unsplash.com/photo-1625134673337-519d4d10b313?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 22, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Tim Mạch Thăng Long Hà Nội', N'pk-tim-mach-thang-long', N'Số 120 Trần Bình, Phường Mai Dịch, Quận Cầu Giấy, Hà Nội', N'Bác sĩ Dương Thị Oanh tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 22 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 250000, 180000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 115, 1, 1, 1, 0, N'ACTIVE', 650);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-14' AND [SpecialtyId] = N'y-hoc-du-phong')
@@ -7531,13 +14044,13 @@ INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-1
 INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-14', N'Đánh giá hiệu quả phác đồ dùng thuốc');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-14', N'2002', N'Tốt nghiệp Bác sĩ Y khoa', N'Đại học Y Dược TP.HCM');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-14', N'2007', N'Hoàn thành chương trình Chuyên khoa', N'Đại học Y Dược');
-INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-14', N'2002 - Nay', N'Bác sĩ điều trị', N'Bệnh viện Mắt Sài Gòn Quang Minh');
+INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-14', N'2002 - Nay', N'Bác sĩ điều trị', N'Phòng khám Tim Mạch Thăng Long Hà Nội');
 INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-14', N'2022', N'Chiến sĩ thi đua cấp cơ sở ngành Y');
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-15')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-15', N'ts--bs-nguy-n-ng-c-b-ch-15', N'TS. BS', N'Nguyễn Ngọc Bách', N'NAM', N'https://images.unsplash.com/photo-1730597842283-943c7986ee2c?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 23, N'Phó Trưởng Khoa Khám', N'Phòng khám Nha khoa Nụ Cười Xanh', N'pk-nha-khoa-nu-cuoi-xanh', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Nguyễn Ngọc Bách tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 23 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 300000, 210000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 120, 1, 1, 1, 1, N'ACTIVE', 675);
+    VALUES (N'bs-dr-15', N'ts--bs-nguy-n-ng-c-b-ch-15', N'TS. BS', N'Nguyễn Ngọc Bách', N'NAM', N'https://images.unsplash.com/photo-1730597842283-943c7986ee2c?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 23, N'Phó Trưởng Khoa Khám', N'Phòng khám Nha khoa Nụ Cười Xanh', N'pk-nha-khoa-nu-cuoi-xanh', N'Số 79 Tú Xương, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', N'Bác sĩ Nguyễn Ngọc Bách tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 23 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 300000, 210000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 120, 1, 1, 1, 1, N'ACTIVE', 675);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-15' AND [SpecialtyId] = N'rang-ham-mat')
@@ -7561,7 +14074,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-1
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-16')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-16', N'bs-tr-n-th--lan-16', N'BS', N'Trần Thị Lan', N'NU', N'https://images.unsplash.com/photo-1730597842283-943c7986ee2c?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 24, N'Trưởng Đơn vị Thăm khám', N'Bệnh viện Đa khoa Quốc tế MediCare Sài Gòn', N'bv-medicare-saigon', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Trần Thị Lan tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 24 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 125, 1, 1, 1, 0, N'ACTIVE', 700);
+    VALUES (N'bs-dr-16', N'bs-tr-n-th--lan-16', N'BS', N'Trần Thị Lan', N'NU', N'https://images.unsplash.com/photo-1730597842283-943c7986ee2c?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 24, N'Trưởng Đơn vị Thăm khám', N'Bệnh viện Đa khoa Quốc tế MediCare Sài Gòn', N'bv-medicare-saigon', N'Số 182 Nguyễn Đình Chiểu, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', N'Bác sĩ Trần Thị Lan tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 24 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 125, 1, 1, 1, 0, N'ACTIVE', 700);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-16' AND [SpecialtyId] = N'rang-ham-mat')
@@ -7585,7 +14098,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-1
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-17')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-17', N'pgs--ts--bs-l--minh-d-ng-17', N'PGS. TS. BS', N'Lê Minh Dũng', N'NAM', N'https://images.unsplash.com/photo-1758691463582-11aea602cd4a?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 25, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa An Khang', N'bv-an-khang', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Lê Minh Dũng tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 25 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 130, 1, 1, 1, 0, N'ACTIVE', 725);
+    VALUES (N'bs-dr-17', N'pgs--ts--bs-l--minh-d-ng-17', N'PGS. TS. BS', N'Lê Minh Dũng', N'NAM', N'https://images.unsplash.com/photo-1758691463582-11aea602cd4a?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 25, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa An Khang', N'bv-an-khang', N'Số 48 Phổ Quang, Phường 2, Quận Tân Bình, TP. Hồ Chí Minh', N'Bác sĩ Lê Minh Dũng tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 25 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 130, 1, 1, 1, 0, N'ACTIVE', 725);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-17' AND [SpecialtyId] = N'noi-than')
@@ -7609,7 +14122,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-1
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-18')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-18', N'bs--cki-ph-m-th--linh-18', N'BS. CKI', N'Phạm Thị Linh', N'NU', N'https://images.unsplash.com/photo-1625134673337-519d4d10b313?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 26, N'Phó Trưởng Khoa Khám', N'Bệnh viện Đa khoa Quốc tế Minh Tâm', N'bv-minh-tam', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Phạm Thị Linh tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 26 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 135, 1, 1, 1, 1, N'ACTIVE', 750);
+    VALUES (N'bs-dr-18', N'bs--cki-ph-m-th--linh-18', N'BS. CKI', N'Phạm Thị Linh', N'NU', N'https://images.unsplash.com/photo-1625134673337-519d4d10b313?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 26, N'Phó Trưởng Khoa Khám', N'Bệnh viện Đa khoa Quốc tế Minh Tâm', N'bv-minh-tam', N'Số 312 Hồng Bàng, Phường 11, Quận 5, TP. Hồ Chí Minh', N'Bác sĩ Phạm Thị Linh tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 26 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 135, 1, 1, 1, 1, N'ACTIVE', 750);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-18' AND [SpecialtyId] = N'noi-tiet')
@@ -7633,7 +14146,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-1
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-19')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-19', N'ths--bs-ho-ng-kim-th-nh-19', N'ThS. BS', N'Hoàng Kim Thành', N'NAM', N'https://images.unsplash.com/photo-1758691463582-11aea602cd4a?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 27, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Phụ sản - Nhi Hạnh Phúc', N'bv-hanh-phuc', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Hoàng Kim Thành tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 27 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 500000, 350000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 140, 1, 1, 1, 0, N'ACTIVE', 775);
+    VALUES (N'bs-dr-19', N'ths--bs-ho-ng-kim-th-nh-19', N'ThS. BS', N'Hoàng Kim Thành', N'NAM', N'https://images.unsplash.com/photo-1758691463582-11aea602cd4a?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 27, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Phụ sản - Nhi Hạnh Phúc', N'bv-hanh-phuc', N'Số 68 Võ Trần Chí, Tân Kiên, Huyện Bình Chánh, TP. Hồ Chí Minh', N'Bác sĩ Hoàng Kim Thành tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 27 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 500000, 350000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 140, 1, 1, 1, 0, N'ACTIVE', 775);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-19' AND [SpecialtyId] = N'tam-than')
@@ -7657,7 +14170,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-1
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-20')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-20', N'bs--ckii-hu-nh-th--h--20', N'BS. CKII', N'Huỳnh Thị Hà', N'NU', N'https://images.unsplash.com/photo-1625134673337-519d4d10b313?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 28, N'Trưởng Đơn vị Thăm khám', N'Bệnh viện Đa khoa Phương Nam', N'bv-phuong-nam', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Huỳnh Thị Hà tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 28 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 550000, 390000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 145, 1, 1, 1, 0, N'ACTIVE', 800);
+    VALUES (N'bs-dr-20', N'bs--ckii-hu-nh-th--h--20', N'BS. CKII', N'Huỳnh Thị Hà', N'NU', N'https://images.unsplash.com/photo-1625134673337-519d4d10b313?auto=format&fit=crop&crop=faces&w=400&h=400&q=75', 28, N'Trưởng Đơn vị Thăm khám', N'Bệnh viện Đa khoa Phương Nam', N'bv-phuong-nam', N'Số 26 Châu Văn Liêm, Phường Phú Đô, Quận Nam Từ Liêm, Hà Nội', N'Bác sĩ Huỳnh Thị Hà tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 28 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 550000, 390000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 145, 1, 1, 1, 0, N'ACTIVE', 800);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-20' AND [SpecialtyId] = N'ho-hap')
@@ -7681,7 +14194,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-2
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-21')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-21', N'ts--bs-phan-th--h-i-21', N'TS. BS', N'Phan Thị Hải', N'NAM', N'https://randomuser.me/api/portraits/men/9.jpg', 29, N'Phó Trưởng Khoa Khám', N'Bệnh viện Đa khoa Bách Khoa Quốc tế', N'bv-bach-khoa', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Phan Thị Hải tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 29 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 250000, 180000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 150, 1, 0, 1, 1, N'ACTIVE', 825);
+    VALUES (N'bs-dr-21', N'ts--bs-phan-th--h-i-21', N'TS. BS', N'Phan Thị Hải', N'NAM', N'https://randomuser.me/api/portraits/men/9.jpg', 29, N'Phó Trưởng Khoa Khám', N'Bệnh viện Đa khoa Bách Khoa Quốc tế', N'bv-bach-khoa', N'Số 156 Nguyễn Hữu Cảnh, Phường 22, Quận Bình Thạnh, TP. Hồ Chí Minh', N'Bác sĩ Phan Thị Hải tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 29 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 250000, 180000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 150, 1, 0, 1, 1, N'ACTIVE', 825);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-21' AND [SpecialtyId] = N'xet-nghiem')
@@ -7705,7 +14218,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-2
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-22')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-22', N'bs-v--th--mai-22', N'BS', N'Vũ Thị Mai', N'NU', N'https://randomuser.me/api/portraits/women/9.jpg', 8, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Quốc tế Vạn Hạnh Đà Nẵng', N'bv-van-hanh-dn', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Vũ Thị Mai tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 8 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 300000, 210000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 155, 1, 0, 1, 0, N'ACTIVE', 850);
+    VALUES (N'bs-dr-22', N'bs-v--th--mai-22', N'BS', N'Vũ Thị Mai', N'NU', N'https://randomuser.me/api/portraits/women/9.jpg', 8, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Quốc tế Vạn Hạnh Đà Nẵng', N'bv-van-hanh-dn', N'Số 188 Nguyễn Văn Linh, Phường Thạc Gián, Quận Thanh Khê, TP. Đà Nẵng', N'Bác sĩ Vũ Thị Mai tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 8 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 300000, 210000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 155, 1, 0, 1, 0, N'ACTIVE', 850);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-22' AND [SpecialtyId] = N'huyet-hoc')
@@ -7729,7 +14242,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-2
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-23')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-23', N'pgs--ts--bs-v--thanh-t-ng-23', N'PGS. TS. BS', N'Võ Thanh Tùng', N'NAM', N'https://randomuser.me/api/portraits/men/10.jpg', 9, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Tuệ Tĩnh Tây Nguyên', N'bv-tue-tinh-tn', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Võ Thanh Tùng tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 9 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 160, 1, 0, 1, 0, N'ACTIVE', 875);
+    VALUES (N'bs-dr-23', N'pgs--ts--bs-v--thanh-t-ng-23', N'PGS. TS. BS', N'Võ Thanh Tùng', N'NAM', N'https://randomuser.me/api/portraits/men/10.jpg', 9, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Tuệ Tĩnh Tây Nguyên', N'bv-tue-tinh-tn', N'Số 52 Ngô Gia Tự, Phường Tân An, TP. Buôn Ma Thuột, Đắk Lắk', N'Bác sĩ Võ Thanh Tùng tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 9 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 160, 1, 0, 1, 0, N'ACTIVE', 875);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-23' AND [SpecialtyId] = N'tam-ly')
@@ -7753,7 +14266,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-2
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-24')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-24', N'bs--cki---ng-th--y-n-24', N'BS. CKI', N'Đặng Thị Yến', N'NU', N'https://randomuser.me/api/portraits/women/10.jpg', 10, N'Trưởng Đơn vị Thăm khám', N'Phòng khám Đa khoa Phúc An', N'pk-phuc-an', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Đặng Thị Yến tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 10 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 165, 1, 0, 1, 1, N'ACTIVE', 900);
+    VALUES (N'bs-dr-24', N'bs--cki---ng-th--y-n-24', N'BS. CKI', N'Đặng Thị Yến', N'NU', N'https://randomuser.me/api/portraits/women/10.jpg', 10, N'Trưởng Đơn vị Thăm khám', N'Phòng khám Đa khoa Phúc An', N'pk-phuc-an', N'Số 74 Trương Định, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', N'Bác sĩ Đặng Thị Yến tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 10 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 165, 1, 0, 1, 1, N'ACTIVE', 900);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-24' AND [SpecialtyId] = N'noi-than-kinh')
@@ -7777,7 +14290,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-2
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-25')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-25', N'ths--bs-b-i-ng-c-c--ng-25', N'ThS. BS', N'Bùi Ngọc Cường', N'NAM', N'https://randomuser.me/api/portraits/men/11.jpg', 11, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Đa khoa Ánh Dương Sài Gòn', N'pk-anh-duong', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Bùi Ngọc Cường tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 11 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 170, 1, 0, 1, 0, N'ACTIVE', 925);
+    VALUES (N'bs-dr-25', N'ths--bs-b-i-ng-c-c--ng-25', N'ThS. BS', N'Bùi Ngọc Cường', N'NAM', N'https://randomuser.me/api/portraits/men/11.jpg', 11, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Đa khoa Tân Bình Hà Nội', N'pk-tan-binh', N'Số 62 Nghĩa Dũng, Phường Phúc Xá, Quận Ba Đình, Hà Nội', N'Bác sĩ Bùi Ngọc Cường tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 11 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 170, 1, 0, 1, 0, N'ACTIVE', 925);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-25' AND [SpecialtyId] = N'phuc-hoi-chuc-nang')
@@ -7795,13 +14308,13 @@ INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-2
 INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-25', N'Đánh giá hiệu quả phác đồ dùng thuốc');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-25', N'2013', N'Tốt nghiệp Bác sĩ Y khoa', N'Đại học Y Dược TP.HCM');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-25', N'2018', N'Hoàn thành chương trình Chuyên khoa', N'Đại học Y Dược');
-INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-25', N'2013 - Nay', N'Bác sĩ điều trị', N'Phòng khám Đa khoa Ánh Dương Sài Gòn');
+INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-25', N'2013 - Nay', N'Bác sĩ điều trị', N'Phòng khám Đa khoa Tân Bình Hà Nội');
 INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-25', N'2021', N'Chiến sĩ thi đua cấp cơ sở ngành Y');
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-26')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-26', N'bs--ckii----th--nga-26', N'BS. CKII', N'Đỗ Thị Nga', N'NU', N'https://randomuser.me/api/portraits/women/11.jpg', 12, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Quốc tế Hy Vọng', N'pk-hy-vong', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Đỗ Thị Nga tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 12 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 500000, 350000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 175, 1, 0, 1, 0, N'ACTIVE', 950);
+    VALUES (N'bs-dr-26', N'bs--ckii----th--nga-26', N'BS. CKII', N'Đỗ Thị Nga', N'NU', N'https://randomuser.me/api/portraits/women/11.jpg', 12, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Đa khoa Quốc tế An Lành', N'pk-quoc-te-an-lanh', N'Số 28 Đại lộ Hữu Nghị, KCN VSIP 1, TP. Thuận An, Bình Dương', N'Bác sĩ Đỗ Thị Nga tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 12 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 500000, 350000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 175, 1, 0, 1, 0, N'ACTIVE', 950);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-26' AND [SpecialtyId] = N'vo-sinh-hiem-muon')
@@ -7819,13 +14332,13 @@ INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-2
 INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-26', N'Đánh giá hiệu quả phác đồ dùng thuốc');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-26', N'2012', N'Tốt nghiệp Bác sĩ Y khoa', N'Đại học Y Dược TP.HCM');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-26', N'2017', N'Hoàn thành chương trình Chuyên khoa', N'Đại học Y Dược');
-INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-26', N'2012 - Nay', N'Bác sĩ điều trị', N'Phòng khám Quốc tế Hy Vọng');
+INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-26', N'2012 - Nay', N'Bác sĩ điều trị', N'Phòng khám Đa khoa Quốc tế An Lành');
 INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-26', N'2022', N'Chiến sĩ thi đua cấp cơ sở ngành Y');
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-27')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-27', N'ts--bs-h--minh-l-c-27', N'TS. BS', N'Hồ Minh Lộc', N'NAM', N'https://randomuser.me/api/portraits/men/12.jpg', 13, N'Phó Trưởng Khoa Khám', N'Phòng khám Chuyên khoa Da liễu Sài Gòn', N'pk-da-lieu-saigon', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Hồ Minh Lộc tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 13 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 550000, 390000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 180, 1, 0, 1, 1, N'ACTIVE', 975);
+    VALUES (N'bs-dr-27', N'ts--bs-h--minh-l-c-27', N'TS. BS', N'Hồ Minh Lộc', N'NAM', N'https://randomuser.me/api/portraits/men/12.jpg', 13, N'Phó Trưởng Khoa Khám', N'Phòng khám Chuyên khoa Da liễu Sài Gòn', N'pk-da-lieu-saigon', N'Số 212 Ba Tháng Hai, Phường 12, Quận 10, TP. Hồ Chí Minh', N'Bác sĩ Hồ Minh Lộc tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 13 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 550000, 390000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 180, 1, 0, 1, 1, N'ACTIVE', 975);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-27' AND [SpecialtyId] = N'y-hoc-co-truyen')
@@ -7849,7 +14362,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-2
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-28')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-28', N'bs-ng--th--chi-28', N'BS', N'Ngô Thị Chi', N'NU', N'https://randomuser.me/api/portraits/women/12.jpg', 14, N'Trưởng Đơn vị Thăm khám', N'Phòng khám Cơ Xương Khớp & Cột Sống Phục Hưng', N'pk-co-xuong-khop-drknee', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Ngô Thị Chi tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 14 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 250000, 180000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 185, 1, 0, 1, 0, N'ACTIVE', 1000);
+    VALUES (N'bs-dr-28', N'bs-ng--th--chi-28', N'BS', N'Ngô Thị Chi', N'NU', N'https://randomuser.me/api/portraits/women/12.jpg', 14, N'Trưởng Đơn vị Thăm khám', N'Phòng khám Cơ Xương Khớp & Cột Sống Phục Hưng', N'pk-co-xuong-khop-drknee', N'Số 85 Trần Não, Phường An Khánh, TP. Thủ Đức, TP. Hồ Chí Minh', N'Bác sĩ Ngô Thị Chi tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 14 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 250000, 180000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 185, 1, 0, 1, 0, N'ACTIVE', 1000);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-28' AND [SpecialtyId] = N'nhan-khoa')
@@ -7873,7 +14386,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-2
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-29')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-29', N'pgs--ts--bs-d--ng-kim-nam-29', N'PGS. TS. BS', N'Dương Kim Nam', N'NAM', N'https://randomuser.me/api/portraits/men/13.jpg', 15, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Nhi khoa Mặt Trời Nhỏ', N'pk-mat-troi-nho', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Dương Kim Nam tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 15 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 300000, 210000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 190, 1, 0, 1, 0, N'ACTIVE', 1025);
+    VALUES (N'bs-dr-29', N'pgs--ts--bs-d--ng-kim-nam-29', N'PGS. TS. BS', N'Dương Kim Nam', N'NAM', N'https://randomuser.me/api/portraits/men/13.jpg', 15, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Nhi khoa Mặt Trời Nhỏ', N'pk-mat-troi-nho', N'Số 132 Lê Văn Duyệt, Phường 1, Quận Bình Thạnh, TP. Hồ Chí Minh', N'Bác sĩ Dương Kim Nam tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 15 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 300000, 210000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 190, 1, 0, 1, 0, N'ACTIVE', 1025);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-29' AND [SpecialtyId] = N'nam-khoa')
@@ -7897,7 +14410,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-2
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-30')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-30', N'bs--cki-nguy-n-th--oanh-30', N'BS. CKI', N'Nguyễn Thị Oanh', N'NU', N'https://randomuser.me/api/portraits/women/13.jpg', 16, N'Phó Trưởng Khoa Khám', N'Bệnh viện Mắt Sài Gòn Quang Minh', N'pk-mat-quang-minh', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Nguyễn Thị Oanh tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 16 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 195, 1, 0, 1, 1, N'ACTIVE', 1050);
+    VALUES (N'bs-dr-30', N'bs--cki-nguy-n-th--oanh-30', N'BS. CKI', N'Nguyễn Thị Oanh', N'NU', N'https://randomuser.me/api/portraits/women/13.jpg', 16, N'Phó Trưởng Khoa Khám', N'Phòng khám Tim Mạch Thăng Long Hà Nội', N'pk-tim-mach-thang-long', N'Số 120 Trần Bình, Phường Mai Dịch, Quận Cầu Giấy, Hà Nội', N'Bác sĩ Nguyễn Thị Oanh tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 16 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 195, 1, 0, 1, 1, N'ACTIVE', 1050);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-30' AND [SpecialtyId] = N'ngoai-tiet-nieu')
@@ -7915,13 +14428,13 @@ INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-3
 INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-30', N'Đánh giá hiệu quả phác đồ dùng thuốc');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-30', N'2008', N'Tốt nghiệp Bác sĩ Y khoa', N'Đại học Y Dược TP.HCM');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-30', N'2013', N'Hoàn thành chương trình Chuyên khoa', N'Đại học Y Dược');
-INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-30', N'2008 - Nay', N'Bác sĩ điều trị', N'Bệnh viện Mắt Sài Gòn Quang Minh');
+INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-30', N'2008 - Nay', N'Bác sĩ điều trị', N'Phòng khám Tim Mạch Thăng Long Hà Nội');
 INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-30', N'2022', N'Chiến sĩ thi đua cấp cơ sở ngành Y');
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-31')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-31', N'ths--bs-tr-n-th--b-ch-31', N'ThS. BS', N'Trần Thị Bách', N'NAM', N'https://randomuser.me/api/portraits/men/14.jpg', 17, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Nha khoa Nụ Cười Xanh', N'pk-nha-khoa-nu-cuoi-xanh', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Trần Thị Bách tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 17 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 200, 1, 0, 1, 0, N'ACTIVE', 1075);
+    VALUES (N'bs-dr-31', N'ths--bs-tr-n-th--b-ch-31', N'ThS. BS', N'Trần Thị Bách', N'NAM', N'https://randomuser.me/api/portraits/men/14.jpg', 17, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Nha khoa Nụ Cười Xanh', N'pk-nha-khoa-nu-cuoi-xanh', N'Số 79 Tú Xương, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', N'Bác sĩ Trần Thị Bách tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 17 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 200, 1, 0, 1, 0, N'ACTIVE', 1075);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-31' AND [SpecialtyId] = N'chan-doan-hinh-anh')
@@ -7945,7 +14458,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-3
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-32')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-32', N'bs--ckii-l--th--lan-32', N'BS. CKII', N'Lê Thị Lan', N'NU', N'https://randomuser.me/api/portraits/women/14.jpg', 18, N'Trưởng Đơn vị Thăm khám', N'Bệnh viện Đa khoa Quốc tế MediCare Sài Gòn', N'bv-medicare-saigon', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Lê Thị Lan tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 18 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 205, 1, 0, 1, 0, N'ACTIVE', 1100);
+    VALUES (N'bs-dr-32', N'bs--ckii-l--th--lan-32', N'BS. CKII', N'Lê Thị Lan', N'NU', N'https://randomuser.me/api/portraits/women/14.jpg', 18, N'Trưởng Đơn vị Thăm khám', N'Bệnh viện Đa khoa Quốc tế MediCare Sài Gòn', N'bv-medicare-saigon', N'Số 182 Nguyễn Đình Chiểu, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', N'Bác sĩ Lê Thị Lan tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 18 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 205, 1, 0, 1, 0, N'ACTIVE', 1100);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-32' AND [SpecialtyId] = N'noi-tong-quat')
@@ -7969,7 +14482,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-3
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-33')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-33', N'ts--bs-ph-m-thanh-d-ng-33', N'TS. BS', N'Phạm Thanh Dũng', N'NAM', N'https://randomuser.me/api/portraits/men/15.jpg', 19, N'Phó Trưởng Khoa Khám', N'Bệnh viện Đa khoa An Khang', N'bv-an-khang', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Phạm Thanh Dũng tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 19 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 500000, 350000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 210, 1, 0, 1, 1, N'ACTIVE', 1125);
+    VALUES (N'bs-dr-33', N'ts--bs-ph-m-thanh-d-ng-33', N'TS. BS', N'Phạm Thanh Dũng', N'NAM', N'https://randomuser.me/api/portraits/men/15.jpg', 19, N'Phó Trưởng Khoa Khám', N'Bệnh viện Đa khoa An Khang', N'bv-an-khang', N'Số 48 Phổ Quang, Phường 2, Quận Tân Bình, TP. Hồ Chí Minh', N'Bác sĩ Phạm Thanh Dũng tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 19 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 500000, 350000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 210, 1, 0, 1, 1, N'ACTIVE', 1125);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-33' AND [SpecialtyId] = N'dinh-duong')
@@ -7993,7 +14506,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-3
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-34')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-34', N'bs-ho-ng-th--linh-34', N'BS', N'Hoàng Thị Linh', N'NU', N'https://randomuser.me/api/portraits/women/15.jpg', 20, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Quốc tế Minh Tâm', N'bv-minh-tam', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Hoàng Thị Linh tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 20 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 550000, 390000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 215, 1, 0, 1, 0, N'ACTIVE', 1150);
+    VALUES (N'bs-dr-34', N'bs-ho-ng-th--linh-34', N'BS', N'Hoàng Thị Linh', N'NU', N'https://randomuser.me/api/portraits/women/15.jpg', 20, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Quốc tế Minh Tâm', N'bv-minh-tam', N'Số 312 Hồng Bàng, Phường 11, Quận 5, TP. Hồ Chí Minh', N'Bác sĩ Hoàng Thị Linh tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 20 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 550000, 390000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 215, 1, 0, 1, 0, N'ACTIVE', 1150);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-34' AND [SpecialtyId] = N'ngoai-long-nguc-mach-mau')
@@ -8017,7 +14530,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-3
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-35')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-35', N'pgs--ts--bs-hu-nh-ng-c-th-nh-35', N'PGS. TS. BS', N'Huỳnh Ngọc Thành', N'NAM', N'https://randomuser.me/api/portraits/men/16.jpg', 21, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Phụ sản - Nhi Hạnh Phúc', N'bv-hanh-phuc', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Huỳnh Ngọc Thành tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 21 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 250000, 180000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 220, 1, 0, 1, 0, N'ACTIVE', 1175);
+    VALUES (N'bs-dr-35', N'pgs--ts--bs-hu-nh-ng-c-th-nh-35', N'PGS. TS. BS', N'Huỳnh Ngọc Thành', N'NAM', N'https://randomuser.me/api/portraits/men/16.jpg', 21, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Phụ sản - Nhi Hạnh Phúc', N'bv-hanh-phuc', N'Số 68 Võ Trần Chí, Tân Kiên, Huyện Bình Chánh, TP. Hồ Chí Minh', N'Bác sĩ Huỳnh Ngọc Thành tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 21 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 250000, 180000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 220, 1, 0, 1, 0, N'ACTIVE', 1175);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-35' AND [SpecialtyId] = N'phau-thuat-tao-hinh')
@@ -8041,7 +14554,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-3
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-36')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-36', N'bs--cki-phan-th--h--36', N'BS. CKI', N'Phan Thị Hà', N'NU', N'https://randomuser.me/api/portraits/women/16.jpg', 22, N'Trưởng Đơn vị Thăm khám', N'Bệnh viện Đa khoa Phương Nam', N'bv-phuong-nam', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Phan Thị Hà tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 22 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 300000, 210000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 45, 1, 0, 1, 1, N'ACTIVE', 1200);
+    VALUES (N'bs-dr-36', N'bs--cki-phan-th--h--36', N'BS. CKI', N'Phan Thị Hà', N'NU', N'https://randomuser.me/api/portraits/women/16.jpg', 22, N'Trưởng Đơn vị Thăm khám', N'Bệnh viện Đa khoa Phương Nam', N'bv-phuong-nam', N'Số 26 Châu Văn Liêm, Phường Phú Đô, Quận Nam Từ Liêm, Hà Nội', N'Bác sĩ Phan Thị Hà tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 22 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 300000, 210000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 45, 1, 0, 1, 1, N'ACTIVE', 1200);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-36' AND [SpecialtyId] = N'nhi-khoa')
@@ -8065,7 +14578,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-3
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-37')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-37', N'ths--bs-v--minh-h-i-37', N'ThS. BS', N'Vũ Minh Hải', N'NAM', N'https://randomuser.me/api/portraits/men/17.jpg', 23, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Bách Khoa Quốc tế', N'bv-bach-khoa', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Vũ Minh Hải tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 23 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 50, 1, 0, 1, 0, N'ACTIVE', 1225);
+    VALUES (N'bs-dr-37', N'ths--bs-v--minh-h-i-37', N'ThS. BS', N'Vũ Minh Hải', N'NAM', N'https://randomuser.me/api/portraits/men/17.jpg', 23, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Bách Khoa Quốc tế', N'bv-bach-khoa', N'Số 156 Nguyễn Hữu Cảnh, Phường 22, Quận Bình Thạnh, TP. Hồ Chí Minh', N'Bác sĩ Vũ Minh Hải tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 23 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 50, 1, 0, 1, 0, N'ACTIVE', 1225);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-37' AND [SpecialtyId] = N'san-phu-khoa')
@@ -8089,7 +14602,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-3
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-38')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-38', N'bs--ckii-v--th--mai-38', N'BS. CKII', N'Võ Thị Mai', N'NU', N'https://randomuser.me/api/portraits/women/17.jpg', 24, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Quốc tế Vạn Hạnh Đà Nẵng', N'bv-van-hanh-dn', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Võ Thị Mai tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 24 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 55, 1, 0, 1, 0, N'ACTIVE', 1250);
+    VALUES (N'bs-dr-38', N'bs--ckii-v--th--mai-38', N'BS. CKII', N'Võ Thị Mai', N'NU', N'https://randomuser.me/api/portraits/women/17.jpg', 24, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Quốc tế Vạn Hạnh Đà Nẵng', N'bv-van-hanh-dn', N'Số 188 Nguyễn Văn Linh, Phường Thạc Gián, Quận Thanh Khê, TP. Đà Nẵng', N'Bác sĩ Võ Thị Mai tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 24 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 55, 1, 0, 1, 0, N'ACTIVE', 1250);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-38' AND [SpecialtyId] = N'da-lieu')
@@ -8113,7 +14626,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-3
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-39')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-39', N'ts--bs---ng-kim-t-ng-39', N'TS. BS', N'Đặng Kim Tùng', N'NAM', N'https://randomuser.me/api/portraits/men/18.jpg', 25, N'Phó Trưởng Khoa Khám', N'Bệnh viện Đa khoa Tuệ Tĩnh Tây Nguyên', N'bv-tue-tinh-tn', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Đặng Kim Tùng tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 25 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 60, 1, 0, 1, 1, N'ACTIVE', 1275);
+    VALUES (N'bs-dr-39', N'ts--bs---ng-kim-t-ng-39', N'TS. BS', N'Đặng Kim Tùng', N'NAM', N'https://randomuser.me/api/portraits/men/18.jpg', 25, N'Phó Trưởng Khoa Khám', N'Bệnh viện Đa khoa Tuệ Tĩnh Tây Nguyên', N'bv-tue-tinh-tn', N'Số 52 Ngô Gia Tự, Phường Tân An, TP. Buôn Ma Thuột, Đắk Lắk', N'Bác sĩ Đặng Kim Tùng tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 25 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 60, 1, 0, 1, 1, N'ACTIVE', 1275);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-39' AND [SpecialtyId] = N'tieu-hoa')
@@ -8137,7 +14650,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-3
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-40')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-40', N'bs-b-i-th--y-n-40', N'BS', N'Bùi Thị Yến', N'NU', N'https://randomuser.me/api/portraits/women/18.jpg', 26, N'Trưởng Đơn vị Thăm khám', N'Phòng khám Đa khoa Phúc An', N'pk-phuc-an', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Bùi Thị Yến tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 26 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 500000, 350000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 65, 1, 0, 1, 0, N'ACTIVE', 1300);
+    VALUES (N'bs-dr-40', N'bs-b-i-th--y-n-40', N'BS', N'Bùi Thị Yến', N'NU', N'https://randomuser.me/api/portraits/women/18.jpg', 26, N'Trưởng Đơn vị Thăm khám', N'Phòng khám Đa khoa Phúc An', N'pk-phuc-an', N'Số 74 Trương Định, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', N'Bác sĩ Bùi Thị Yến tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 26 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 500000, 350000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 65, 1, 0, 1, 0, N'ACTIVE', 1300);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-40' AND [SpecialtyId] = N'co-xuong-khop')
@@ -8161,7 +14674,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-4
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-41')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-41', N'pgs--ts--bs----th--c--ng-41', N'PGS. TS. BS', N'Đỗ Thị Cường', N'NAM', N'https://randomuser.me/api/portraits/men/19.jpg', 27, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Đa khoa Ánh Dương Sài Gòn', N'pk-anh-duong', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Đỗ Thị Cường tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 27 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 550000, 390000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 70, 1, 0, 1, 0, N'ACTIVE', 1325);
+    VALUES (N'bs-dr-41', N'pgs--ts--bs----th--c--ng-41', N'PGS. TS. BS', N'Đỗ Thị Cường', N'NAM', N'https://randomuser.me/api/portraits/men/19.jpg', 27, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Đa khoa Tân Bình Hà Nội', N'pk-tan-binh', N'Số 62 Nghĩa Dũng, Phường Phúc Xá, Quận Ba Đình, Hà Nội', N'Bác sĩ Đỗ Thị Cường tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 27 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 550000, 390000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 70, 1, 0, 1, 0, N'ACTIVE', 1325);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-41' AND [SpecialtyId] = N'di-ung-mien-dich')
@@ -8179,13 +14692,13 @@ INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-4
 INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-41', N'Đánh giá hiệu quả phác đồ dùng thuốc');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-41', N'1997', N'Tốt nghiệp Bác sĩ Y khoa', N'Đại học Y Dược TP.HCM');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-41', N'2002', N'Hoàn thành chương trình Chuyên khoa', N'Đại học Y Dược');
-INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-41', N'1997 - Nay', N'Bác sĩ điều trị', N'Phòng khám Đa khoa Ánh Dương Sài Gòn');
+INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-41', N'1997 - Nay', N'Bác sĩ điều trị', N'Phòng khám Đa khoa Tân Bình Hà Nội');
 INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-41', N'2021', N'Chiến sĩ thi đua cấp cơ sở ngành Y');
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-42')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-42', N'bs--cki-h--th--nga-42', N'BS. CKI', N'Hồ Thị Nga', N'NU', N'https://randomuser.me/api/portraits/women/19.jpg', 28, N'Phó Trưởng Khoa Khám', N'Phòng khám Quốc tế Hy Vọng', N'pk-hy-vong', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Hồ Thị Nga tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 28 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 250000, 180000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 75, 1, 0, 1, 1, N'ACTIVE', 1350);
+    VALUES (N'bs-dr-42', N'bs--cki-h--th--nga-42', N'BS. CKI', N'Hồ Thị Nga', N'NU', N'https://randomuser.me/api/portraits/women/19.jpg', 28, N'Phó Trưởng Khoa Khám', N'Phòng khám Đa khoa Quốc tế An Lành', N'pk-quoc-te-an-lanh', N'Số 28 Đại lộ Hữu Nghị, KCN VSIP 1, TP. Thuận An, Bình Dương', N'Bác sĩ Hồ Thị Nga tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 28 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 250000, 180000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 75, 1, 0, 1, 1, N'ACTIVE', 1350);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-42' AND [SpecialtyId] = N'gay-me-hoi-suc')
@@ -8203,13 +14716,13 @@ INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-4
 INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-42', N'Đánh giá hiệu quả phác đồ dùng thuốc');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-42', N'1996', N'Tốt nghiệp Bác sĩ Y khoa', N'Đại học Y Dược TP.HCM');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-42', N'2001', N'Hoàn thành chương trình Chuyên khoa', N'Đại học Y Dược');
-INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-42', N'1996 - Nay', N'Bác sĩ điều trị', N'Phòng khám Quốc tế Hy Vọng');
+INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-42', N'1996 - Nay', N'Bác sĩ điều trị', N'Phòng khám Đa khoa Quốc tế An Lành');
 INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-42', N'2022', N'Chiến sĩ thi đua cấp cơ sở ngành Y');
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-43')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-43', N'ths--bs-ng--thanh-l-c-43', N'ThS. BS', N'Ngô Thanh Lộc', N'NAM', N'https://randomuser.me/api/portraits/men/20.jpg', 29, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Chuyên khoa Da liễu Sài Gòn', N'pk-da-lieu-saigon', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Ngô Thanh Lộc tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 29 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 300000, 210000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 80, 1, 0, 1, 0, N'ACTIVE', 1375);
+    VALUES (N'bs-dr-43', N'ths--bs-ng--thanh-l-c-43', N'ThS. BS', N'Ngô Thanh Lộc', N'NAM', N'https://randomuser.me/api/portraits/men/20.jpg', 29, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Chuyên khoa Da liễu Sài Gòn', N'pk-da-lieu-saigon', N'Số 212 Ba Tháng Hai, Phường 12, Quận 10, TP. Hồ Chí Minh', N'Bác sĩ Ngô Thanh Lộc tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 29 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 300000, 210000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 80, 1, 0, 1, 0, N'ACTIVE', 1375);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-43' AND [SpecialtyId] = N'tai-mui-hong')
@@ -8233,7 +14746,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-4
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-44')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-44', N'bs--ckii-d--ng-th--chi-44', N'BS. CKII', N'Dương Thị Chi', N'NU', N'https://randomuser.me/api/portraits/women/20.jpg', 8, N'Trưởng Đơn vị Thăm khám', N'Phòng khám Cơ Xương Khớp & Cột Sống Phục Hưng', N'pk-co-xuong-khop-drknee', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Dương Thị Chi tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 8 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 85, 1, 0, 1, 0, N'ACTIVE', 1400);
+    VALUES (N'bs-dr-44', N'bs--ckii-d--ng-th--chi-44', N'BS. CKII', N'Dương Thị Chi', N'NU', N'https://randomuser.me/api/portraits/women/20.jpg', 8, N'Trưởng Đơn vị Thăm khám', N'Phòng khám Cơ Xương Khớp & Cột Sống Phục Hưng', N'pk-co-xuong-khop-drknee', N'Số 85 Trần Não, Phường An Khánh, TP. Thủ Đức, TP. Hồ Chí Minh', N'Bác sĩ Dương Thị Chi tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 8 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 85, 1, 0, 1, 0, N'ACTIVE', 1400);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-44' AND [SpecialtyId] = N'ung-buou')
@@ -8257,7 +14770,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-4
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-45')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-45', N'ts--bs-nguy-n-ng-c-nam-45', N'TS. BS', N'Nguyễn Ngọc Nam', N'NAM', N'https://randomuser.me/api/portraits/men/21.jpg', 9, N'Phó Trưởng Khoa Khám', N'Phòng khám Nhi khoa Mặt Trời Nhỏ', N'pk-mat-troi-nho', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Nguyễn Ngọc Nam tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 9 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 90, 1, 0, 1, 1, N'ACTIVE', 1425);
+    VALUES (N'bs-dr-45', N'ts--bs-nguy-n-ng-c-nam-45', N'TS. BS', N'Nguyễn Ngọc Nam', N'NAM', N'https://randomuser.me/api/portraits/men/21.jpg', 9, N'Phó Trưởng Khoa Khám', N'Phòng khám Nhi khoa Mặt Trời Nhỏ', N'pk-mat-troi-nho', N'Số 132 Lê Văn Duyệt, Phường 1, Quận Bình Thạnh, TP. Hồ Chí Minh', N'Bác sĩ Nguyễn Ngọc Nam tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 9 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 90, 1, 0, 1, 1, N'ACTIVE', 1425);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-45' AND [SpecialtyId] = N'tim-mach')
@@ -8281,7 +14794,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-4
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-46')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-46', N'bs-tr-n-th--oanh-46', N'BS', N'Trần Thị Oanh', N'NU', N'https://randomuser.me/api/portraits/women/21.jpg', 10, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Mắt Sài Gòn Quang Minh', N'pk-mat-quang-minh', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Trần Thị Oanh tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 10 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 95, 1, 0, 1, 0, N'ACTIVE', 1450);
+    VALUES (N'bs-dr-46', N'bs-tr-n-th--oanh-46', N'BS', N'Trần Thị Oanh', N'NU', N'https://randomuser.me/api/portraits/women/21.jpg', 10, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Tim Mạch Thăng Long Hà Nội', N'pk-tim-mach-thang-long', N'Số 120 Trần Bình, Phường Mai Dịch, Quận Cầu Giấy, Hà Nội', N'Bác sĩ Trần Thị Oanh tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 10 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 95, 1, 0, 1, 0, N'ACTIVE', 1450);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-46' AND [SpecialtyId] = N'lao-khoa')
@@ -8299,13 +14812,13 @@ INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-4
 INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-46', N'Đánh giá hiệu quả phác đồ dùng thuốc');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-46', N'2014', N'Tốt nghiệp Bác sĩ Y khoa', N'Đại học Y Dược TP.HCM');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-46', N'2019', N'Hoàn thành chương trình Chuyên khoa', N'Đại học Y Dược');
-INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-46', N'2014 - Nay', N'Bác sĩ điều trị', N'Bệnh viện Mắt Sài Gòn Quang Minh');
+INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-46', N'2014 - Nay', N'Bác sĩ điều trị', N'Phòng khám Tim Mạch Thăng Long Hà Nội');
 INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-46', N'2022', N'Chiến sĩ thi đua cấp cơ sở ngành Y');
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-47')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-47', N'pgs--ts--bs-l--minh-b-ch-47', N'PGS. TS. BS', N'Lê Minh Bách', N'NAM', N'https://randomuser.me/api/portraits/men/22.jpg', 11, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Nha khoa Nụ Cười Xanh', N'pk-nha-khoa-nu-cuoi-xanh', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Lê Minh Bách tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 11 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 500000, 350000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 100, 1, 0, 1, 0, N'ACTIVE', 1475);
+    VALUES (N'bs-dr-47', N'pgs--ts--bs-l--minh-b-ch-47', N'PGS. TS. BS', N'Lê Minh Bách', N'NAM', N'https://randomuser.me/api/portraits/men/22.jpg', 11, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Nha khoa Nụ Cười Xanh', N'pk-nha-khoa-nu-cuoi-xanh', N'Số 79 Tú Xương, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', N'Bác sĩ Lê Minh Bách tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 11 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 500000, 350000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 100, 1, 0, 1, 0, N'ACTIVE', 1475);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-47' AND [SpecialtyId] = N'chan-thuong-chinh-hinh')
@@ -8329,7 +14842,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-4
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-48')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-48', N'bs--cki-ph-m-th--lan-48', N'BS. CKI', N'Phạm Thị Lan', N'NU', N'https://randomuser.me/api/portraits/women/22.jpg', 12, N'Trưởng Đơn vị Thăm khám', N'Bệnh viện Đa khoa Quốc tế MediCare Sài Gòn', N'bv-medicare-saigon', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Phạm Thị Lan tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 12 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 550000, 390000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 105, 1, 0, 1, 1, N'ACTIVE', 1500);
+    VALUES (N'bs-dr-48', N'bs--cki-ph-m-th--lan-48', N'BS. CKI', N'Phạm Thị Lan', N'NU', N'https://randomuser.me/api/portraits/women/22.jpg', 12, N'Trưởng Đơn vị Thăm khám', N'Bệnh viện Đa khoa Quốc tế MediCare Sài Gòn', N'bv-medicare-saigon', N'Số 182 Nguyễn Đình Chiểu, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', N'Bác sĩ Phạm Thị Lan tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 12 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 550000, 390000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 105, 1, 0, 1, 1, N'ACTIVE', 1500);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-48' AND [SpecialtyId] = N'hoi-suc-cap-cuu')
@@ -8353,7 +14866,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-4
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-49')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-49', N'ths--bs-ho-ng-kim-d-ng-49', N'ThS. BS', N'Hoàng Kim Dũng', N'NAM', N'https://randomuser.me/api/portraits/men/23.jpg', 13, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa An Khang', N'bv-an-khang', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Hoàng Kim Dũng tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 13 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 250000, 180000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 110, 1, 0, 1, 0, N'ACTIVE', 1525);
+    VALUES (N'bs-dr-49', N'ths--bs-ho-ng-kim-d-ng-49', N'ThS. BS', N'Hoàng Kim Dũng', N'NAM', N'https://randomuser.me/api/portraits/men/23.jpg', 13, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa An Khang', N'bv-an-khang', N'Số 48 Phổ Quang, Phường 2, Quận Tân Bình, TP. Hồ Chí Minh', N'Bác sĩ Hoàng Kim Dũng tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 13 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 250000, 180000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 110, 1, 0, 1, 0, N'ACTIVE', 1525);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-49' AND [SpecialtyId] = N'ngoai-tong-quat')
@@ -8377,7 +14890,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-4
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-50')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-50', N'bs--ckii-hu-nh-th--linh-50', N'BS. CKII', N'Huỳnh Thị Linh', N'NU', N'https://randomuser.me/api/portraits/women/23.jpg', 14, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Quốc tế Minh Tâm', N'bv-minh-tam', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Huỳnh Thị Linh tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 14 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 300000, 210000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 115, 1, 0, 1, 0, N'ACTIVE', 1550);
+    VALUES (N'bs-dr-50', N'bs--ckii-hu-nh-th--linh-50', N'BS. CKII', N'Huỳnh Thị Linh', N'NU', N'https://randomuser.me/api/portraits/women/23.jpg', 14, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Quốc tế Minh Tâm', N'bv-minh-tam', N'Số 312 Hồng Bàng, Phường 11, Quận 5, TP. Hồ Chí Minh', N'Bác sĩ Huỳnh Thị Linh tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 14 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 300000, 210000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 115, 1, 0, 1, 0, N'ACTIVE', 1550);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-50' AND [SpecialtyId] = N'y-hoc-du-phong')
@@ -8401,7 +14914,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-5
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-51')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-51', N'ts--bs-phan-th--th-nh-51', N'TS. BS', N'Phan Thị Thành', N'NAM', N'https://randomuser.me/api/portraits/men/24.jpg', 15, N'Phó Trưởng Khoa Khám', N'Bệnh viện Phụ sản - Nhi Hạnh Phúc', N'bv-hanh-phuc', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Phan Thị Thành tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 15 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 120, 1, 0, 1, 1, N'ACTIVE', 1575);
+    VALUES (N'bs-dr-51', N'ts--bs-phan-th--th-nh-51', N'TS. BS', N'Phan Thị Thành', N'NAM', N'https://randomuser.me/api/portraits/men/24.jpg', 15, N'Phó Trưởng Khoa Khám', N'Bệnh viện Phụ sản - Nhi Hạnh Phúc', N'bv-hanh-phuc', N'Số 68 Võ Trần Chí, Tân Kiên, Huyện Bình Chánh, TP. Hồ Chí Minh', N'Bác sĩ Phan Thị Thành tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 15 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 120, 1, 0, 1, 1, N'ACTIVE', 1575);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-51' AND [SpecialtyId] = N'rang-ham-mat')
@@ -8425,7 +14938,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-5
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-52')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-52', N'bs-v--th--h--52', N'BS', N'Vũ Thị Hà', N'NU', N'https://randomuser.me/api/portraits/women/24.jpg', 16, N'Trưởng Đơn vị Thăm khám', N'Bệnh viện Đa khoa Phương Nam', N'bv-phuong-nam', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Vũ Thị Hà tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 16 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 125, 1, 0, 1, 0, N'ACTIVE', 1600);
+    VALUES (N'bs-dr-52', N'bs-v--th--h--52', N'BS', N'Vũ Thị Hà', N'NU', N'https://randomuser.me/api/portraits/women/24.jpg', 16, N'Trưởng Đơn vị Thăm khám', N'Bệnh viện Đa khoa Phương Nam', N'bv-phuong-nam', N'Số 26 Châu Văn Liêm, Phường Phú Đô, Quận Nam Từ Liêm, Hà Nội', N'Bác sĩ Vũ Thị Hà tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 16 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 125, 1, 0, 1, 0, N'ACTIVE', 1600);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-52' AND [SpecialtyId] = N'truyen-nhiem')
@@ -8449,7 +14962,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-5
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-53')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-53', N'pgs--ts--bs-v--thanh-h-i-53', N'PGS. TS. BS', N'Võ Thanh Hải', N'NAM', N'https://randomuser.me/api/portraits/men/25.jpg', 17, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Bách Khoa Quốc tế', N'bv-bach-khoa', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Võ Thanh Hải tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 17 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 130, 1, 0, 1, 0, N'ACTIVE', 1625);
+    VALUES (N'bs-dr-53', N'pgs--ts--bs-v--thanh-h-i-53', N'PGS. TS. BS', N'Võ Thanh Hải', N'NAM', N'https://randomuser.me/api/portraits/men/25.jpg', 17, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Bách Khoa Quốc tế', N'bv-bach-khoa', N'Số 156 Nguyễn Hữu Cảnh, Phường 22, Quận Bình Thạnh, TP. Hồ Chí Minh', N'Bác sĩ Võ Thanh Hải tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 17 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 130, 1, 0, 1, 0, N'ACTIVE', 1625);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-53' AND [SpecialtyId] = N'noi-than')
@@ -8473,7 +14986,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-5
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-54')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-54', N'bs--cki---ng-th--mai-54', N'BS. CKI', N'Đặng Thị Mai', N'NU', N'https://randomuser.me/api/portraits/women/25.jpg', 18, N'Phó Trưởng Khoa Khám', N'Bệnh viện Đa khoa Quốc tế Vạn Hạnh Đà Nẵng', N'bv-van-hanh-dn', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Đặng Thị Mai tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 18 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 500000, 350000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 135, 1, 0, 1, 1, N'ACTIVE', 1650);
+    VALUES (N'bs-dr-54', N'bs--cki---ng-th--mai-54', N'BS. CKI', N'Đặng Thị Mai', N'NU', N'https://randomuser.me/api/portraits/women/25.jpg', 18, N'Phó Trưởng Khoa Khám', N'Bệnh viện Đa khoa Quốc tế Vạn Hạnh Đà Nẵng', N'bv-van-hanh-dn', N'Số 188 Nguyễn Văn Linh, Phường Thạc Gián, Quận Thanh Khê, TP. Đà Nẵng', N'Bác sĩ Đặng Thị Mai tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 18 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 500000, 350000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 135, 1, 0, 1, 1, N'ACTIVE', 1650);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-54' AND [SpecialtyId] = N'noi-tiet')
@@ -8497,7 +15010,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-5
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-55')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-55', N'ths--bs-b-i-ng-c-t-ng-55', N'ThS. BS', N'Bùi Ngọc Tùng', N'NAM', N'https://randomuser.me/api/portraits/men/26.jpg', 19, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Tuệ Tĩnh Tây Nguyên', N'bv-tue-tinh-tn', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Bùi Ngọc Tùng tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 19 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 550000, 390000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 140, 1, 0, 1, 0, N'ACTIVE', 1675);
+    VALUES (N'bs-dr-55', N'ths--bs-b-i-ng-c-t-ng-55', N'ThS. BS', N'Bùi Ngọc Tùng', N'NAM', N'https://randomuser.me/api/portraits/men/26.jpg', 19, N'Bác sĩ Chuyên khoa Cấp cao', N'Bệnh viện Đa khoa Tuệ Tĩnh Tây Nguyên', N'bv-tue-tinh-tn', N'Số 52 Ngô Gia Tự, Phường Tân An, TP. Buôn Ma Thuột, Đắk Lắk', N'Bác sĩ Bùi Ngọc Tùng tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 19 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 550000, 390000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 140, 1, 0, 1, 0, N'ACTIVE', 1675);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-55' AND [SpecialtyId] = N'tam-than')
@@ -8521,7 +15034,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-5
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-56')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-56', N'bs--ckii----th--y-n-56', N'BS. CKII', N'Đỗ Thị Yến', N'NU', N'https://randomuser.me/api/portraits/women/26.jpg', 20, N'Trưởng Đơn vị Thăm khám', N'Phòng khám Đa khoa Phúc An', N'pk-phuc-an', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Đỗ Thị Yến tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 20 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 250000, 180000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 145, 1, 0, 1, 0, N'ACTIVE', 1700);
+    VALUES (N'bs-dr-56', N'bs--ckii----th--y-n-56', N'BS. CKII', N'Đỗ Thị Yến', N'NU', N'https://randomuser.me/api/portraits/women/26.jpg', 20, N'Trưởng Đơn vị Thăm khám', N'Phòng khám Đa khoa Phúc An', N'pk-phuc-an', N'Số 74 Trương Định, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', N'Bác sĩ Đỗ Thị Yến tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 20 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 250000, 180000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 145, 1, 0, 1, 0, N'ACTIVE', 1700);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-56' AND [SpecialtyId] = N'ho-hap')
@@ -8545,7 +15058,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-5
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-57')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-57', N'ts--bs-h--minh-c--ng-57', N'TS. BS', N'Hồ Minh Cường', N'NAM', N'https://randomuser.me/api/portraits/men/27.jpg', 21, N'Phó Trưởng Khoa Khám', N'Phòng khám Đa khoa Ánh Dương Sài Gòn', N'pk-anh-duong', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Hồ Minh Cường tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 21 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 300000, 210000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 150, 1, 0, 1, 1, N'ACTIVE', 1725);
+    VALUES (N'bs-dr-57', N'ts--bs-h--minh-c--ng-57', N'TS. BS', N'Hồ Minh Cường', N'NAM', N'https://randomuser.me/api/portraits/men/27.jpg', 21, N'Phó Trưởng Khoa Khám', N'Phòng khám Đa khoa Tân Bình Hà Nội', N'pk-tan-binh', N'Số 62 Nghĩa Dũng, Phường Phúc Xá, Quận Ba Đình, Hà Nội', N'Bác sĩ Hồ Minh Cường tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 21 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 300000, 210000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.7, 150, 1, 0, 1, 1, N'ACTIVE', 1725);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-57' AND [SpecialtyId] = N'xet-nghiem')
@@ -8563,13 +15076,13 @@ INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-5
 INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-57', N'Đánh giá hiệu quả phác đồ dùng thuốc');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-57', N'2003', N'Tốt nghiệp Bác sĩ Y khoa', N'Đại học Y Dược TP.HCM');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-57', N'2008', N'Hoàn thành chương trình Chuyên khoa', N'Đại học Y Dược');
-INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-57', N'2003 - Nay', N'Bác sĩ điều trị', N'Phòng khám Đa khoa Ánh Dương Sài Gòn');
+INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-57', N'2003 - Nay', N'Bác sĩ điều trị', N'Phòng khám Đa khoa Tân Bình Hà Nội');
 INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-57', N'2021', N'Chiến sĩ thi đua cấp cơ sở ngành Y');
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-58')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-58', N'bs-ng--th--nga-58', N'BS', N'Ngô Thị Nga', N'NU', N'https://randomuser.me/api/portraits/women/27.jpg', 22, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Quốc tế Hy Vọng', N'pk-hy-vong', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Ngô Thị Nga tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 22 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 155, 1, 0, 1, 0, N'ACTIVE', 1750);
+    VALUES (N'bs-dr-58', N'bs-ng--th--nga-58', N'BS', N'Ngô Thị Nga', N'NU', N'https://randomuser.me/api/portraits/women/27.jpg', 22, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Đa khoa Quốc tế An Lành', N'pk-quoc-te-an-lanh', N'Số 28 Đại lộ Hữu Nghị, KCN VSIP 1, TP. Thuận An, Bình Dương', N'Bác sĩ Ngô Thị Nga tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 22 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 350000, 240000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.8, 155, 1, 0, 1, 0, N'ACTIVE', 1750);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-58' AND [SpecialtyId] = N'huyet-hoc')
@@ -8587,13 +15100,13 @@ INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-5
 INSERT INTO [dbo].[DoctorDiseases] ([DoctorId], [DiseaseName]) VALUES (N'bs-dr-58', N'Đánh giá hiệu quả phác đồ dùng thuốc');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-58', N'2002', N'Tốt nghiệp Bác sĩ Y khoa', N'Đại học Y Dược TP.HCM');
 INSERT INTO [dbo].[DoctorTrainings] ([DoctorId], [Year], [Title], [Institution]) VALUES (N'bs-dr-58', N'2007', N'Hoàn thành chương trình Chuyên khoa', N'Đại học Y Dược');
-INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-58', N'2002 - Nay', N'Bác sĩ điều trị', N'Phòng khám Quốc tế Hy Vọng');
+INSERT INTO [dbo].[DoctorExperiences] ([DoctorId], [Period], [Role], [Workplace]) VALUES (N'bs-dr-58', N'2002 - Nay', N'Bác sĩ điều trị', N'Phòng khám Đa khoa Quốc tế An Lành');
 INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-58', N'2022', N'Chiến sĩ thi đua cấp cơ sở ngành Y');
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-59')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-59', N'pgs--ts--bs-d--ng-kim-l-c-59', N'PGS. TS. BS', N'Dương Kim Lộc', N'NAM', N'https://randomuser.me/api/portraits/men/28.jpg', 23, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Chuyên khoa Da liễu Sài Gòn', N'pk-da-lieu-saigon', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Dương Kim Lộc tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 23 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 160, 1, 0, 1, 0, N'ACTIVE', 1775);
+    VALUES (N'bs-dr-59', N'pgs--ts--bs-d--ng-kim-l-c-59', N'PGS. TS. BS', N'Dương Kim Lộc', N'NAM', N'https://randomuser.me/api/portraits/men/28.jpg', 23, N'Bác sĩ Chuyên khoa Cấp cao', N'Phòng khám Chuyên khoa Da liễu Sài Gòn', N'pk-da-lieu-saigon', N'Số 212 Ba Tháng Hai, Phường 12, Quận 10, TP. Hồ Chí Minh', N'Bác sĩ Dương Kim Lộc tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 23 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 400000, 280000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.9, 160, 1, 0, 1, 0, N'ACTIVE', 1775);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-59' AND [SpecialtyId] = N'tam-ly')
@@ -8617,7 +15130,7 @@ INSERT INTO [dbo].[DoctorAwards] ([DoctorId], [Year], [Title]) VALUES (N'bs-dr-5
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Doctors] WHERE [Id] = N'bs-dr-60')
 BEGIN
     INSERT INTO [dbo].[Doctors] ([Id], [Slug], [Title], [FullName], [Gender], [Avatar], [ExperienceYears], [Position], [Workplace], [FacilityId], [ClinicAddress], [Intro], [Price], [OnlinePrice], [BookingNotice], [Rating], [ReviewCount], [IsVerified], [IsFeaturedHome], [IsOnlineConsultAvailable], [IsOnlineNow], [Status], [ConsultationsCount])
-    VALUES (N'bs-dr-60', N'bs--cki-nguy-n-th--chi-60', N'BS. CKI', N'Nguyễn Thị Chi', N'NU', N'https://randomuser.me/api/portraits/women/28.jpg', 24, N'Trưởng Đơn vị Thăm khám', N'Phòng khám Cơ Xương Khớp & Cột Sống Phục Hưng', N'pk-co-xuong-khop-drknee', N'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM', N'Bác sĩ Nguyễn Thị Chi tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 24 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 165, 1, 0, 1, 1, N'ACTIVE', 1800);
+    VALUES (N'bs-dr-60', N'bs--cki-nguy-n-th--chi-60', N'BS. CKI', N'Nguyễn Thị Chi', N'NU', N'https://randomuser.me/api/portraits/women/28.jpg', 24, N'Trưởng Đơn vị Thăm khám', N'Phòng khám Cơ Xương Khớp & Cột Sống Phục Hưng', N'pk-co-xuong-khop-drknee', N'Số 85 Trần Não, Phường An Khánh, TP. Thủ Đức, TP. Hồ Chí Minh', N'Bác sĩ Nguyễn Thị Chi tốt nghiệp hệ chính quy Đại học Y Dược, có hơn 24 năm kinh nghiệm trong chẩn đoán và điều trị bệnh nhân. Luôn tận tâm, chu đáo và theo dõi sát sao tiến triển bệnh.', 450000, 320000, N'Vui lòng đến trước 10 phút để kiểm tra thông tin và huyết áp trước khi vào phòng khám.', 4.6, 165, 1, 0, 1, 1, N'ACTIVE', 1800);
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[DoctorSpecialties] WHERE [DoctorId] = N'bs-dr-60' AND [SpecialtyId] = N'noi-than-kinh')

@@ -16,6 +16,13 @@ function mapDoctorRow(row: any) {
   const experiences = safeParseJson<Array<{ Period?: string; Role?: string; Workplace?: string; period?: string; role?: string; workplace?: string }>>(row.ExperienceJson, []);
   const awards = safeParseJson<Array<{ Year?: string; Title?: string; year?: string; title?: string }>>(row.AwardsJson, []);
 
+  const LEGACY_PLACEHOLDER_ADDRESS = 'Phòng khám Chuyên gia MediBook, Tòa nhà Y khoa TP.HCM';
+  const rawClinicAddress = typeof row.ClinicAddress === 'string' ? row.ClinicAddress.trim() : '';
+  const resolvedClinicAddress =
+    rawClinicAddress && rawClinicAddress !== LEGACY_PLACEHOLDER_ADDRESS
+      ? rawClinicAddress
+      : (row.FacilityFullAddress || rawClinicAddress || '');
+
   return {
     id: row.Id,
     slug: row.Slug,
@@ -27,10 +34,11 @@ function mapDoctorRow(row: any) {
     position: row.Position || 'Bác sĩ điều trị',
     workplace: row.Workplace || row.FacilityName || '',
     facilityId: row.FacilityId || undefined,
+    facilityProvince: row.FacilityProvince || undefined,
     userId: row.DoctorUserId || undefined,
     email: row.DoctorEmail || undefined,
     accountPassword: row.DoctorPassword || undefined,
-    clinicAddress: row.ClinicAddress || row.FacilityFullAddress || '',
+    clinicAddress: resolvedClinicAddress,
     specialtyIds: specialties.map((s) => s.Id).filter(Boolean),
     diseasesTreated: diseases.map((d) => d.DiseaseName).filter(Boolean),
     intro: row.Intro || '',
@@ -72,6 +80,104 @@ function normalizeSlug(input: string, fallbackId: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   return (cleaned || fallbackId || `bac-si-${Date.now()}`).slice(0, 115);
+}
+
+async function safeRollback(transaction: sql.Transaction | null | undefined, committed = false) {
+  if (!transaction || committed) return;
+  try {
+    await transaction.rollback();
+  } catch (rollbackErr: any) {
+    if (rollbackErr?.code !== 'ENOTBEGUN' && rollbackErr?.code !== 'EABORT') {
+      console.warn('[MSSQL] Transaction rollback warning:', rollbackErr?.message || rollbackErr);
+    }
+  }
+}
+
+function assembleFacilityRecords(sets: any[][]) {
+  const [facRows = [], imgRows = [], specRows = [], srvRows = [], whRows = [], hlRows = []] = sets;
+
+  const pushToMap = <V>(map: Map<string, V[]>, fid: string, val: V) => {
+    if (!fid) return;
+    let list = map.get(fid);
+    if (!list) {
+      list = [];
+      map.set(fid, list);
+    }
+    list.push(val);
+  };
+
+  const imagesByFac = new Map<string, string[]>();
+  for (const r of imgRows) {
+    if (r.ImageUrl) pushToMap(imagesByFac, r.FacilityId, r.ImageUrl);
+  }
+
+  const specsByFac = new Map<string, string[]>();
+  for (const r of specRows) {
+    if (r.SpecialtyId) pushToMap(specsByFac, r.FacilityId, r.SpecialtyId);
+  }
+
+  const servicesByFac = new Map<string, any[]>();
+  for (const srv of srvRows) {
+    pushToMap(servicesByFac, srv.FacilityId, {
+      id: srv.Id,
+      name: srv.Name,
+      category: srv.Category || 'Khám bệnh',
+      price: Number(srv.Price ?? 0),
+      durationMinutes: Number(srv.DurationMinutes ?? 30),
+      bhyt: Boolean(srv.Bhyt),
+      description: srv.Description || undefined
+    });
+  }
+
+  const whByFac = new Map<string, { label: string; time: string }[]>();
+  for (const wh of whRows) {
+    pushToMap(whByFac, wh.FacilityId, {
+      label: wh.Label || '',
+      time: wh.TimeRange || ''
+    });
+  }
+
+  const hlByFac = new Map<string, { label: string; number: string }[]>();
+  for (const hl of hlRows) {
+    pushToMap(hlByFac, hl.FacilityId, {
+      label: hl.Label || '',
+      number: hl.PhoneNumber || ''
+    });
+  }
+
+  return facRows.map((row: any) => {
+    const images = imagesByFac.get(row.Id) || [];
+    return {
+      id: row.Id,
+      slug: row.Slug,
+      type: row.Type || 'HOSPITAL',
+      name: row.Name,
+      slogan: row.Slogan || '',
+      logo: row.Logo || '',
+      coverImage: row.CoverImage || '',
+      images: images.length > 0 ? images : (row.CoverImage ? [row.CoverImage] : []),
+      address: {
+        full: row.FullAddress || '',
+        province: row.Province || 'TP. Hồ Chí Minh',
+        district: row.District || '',
+        ward: row.Ward || '',
+        coordinates: {
+          lat: Number(row.Latitude ?? 10.7769),
+          lng: Number(row.Longitude ?? 106.7009)
+        }
+      },
+      workingHours: whByFac.get(row.Id) || [],
+      hotlines: hlByFac.get(row.Id) || [],
+      specialtyIds: specsByFac.get(row.Id) || [],
+      services: servicesByFac.get(row.Id) || [],
+      noticeModalContent: row.NoticeModalContent || undefined,
+      intro: row.Intro || '',
+      rating: Number(row.Rating ?? 5),
+      reviewCount: Number(row.ReviewCount ?? 0),
+      isFeaturedHome: Boolean(row.IsFeaturedHome),
+      adminUserId: row.AdminUserId || undefined
+    };
+  });
 }
 
 export const SqlRepository = {
@@ -295,7 +401,7 @@ export const SqlRepository = {
         createdAt: new Date().toISOString()
       };
     } catch (err) {
-      await transaction.rollback();
+      await safeRollback(transaction);
       throw err;
     }
   },
@@ -323,6 +429,7 @@ export const SqlRepository = {
         d.*,
         f.[Name] AS FacilityName,
         f.[FullAddress] AS FacilityFullAddress,
+        f.[Province] AS FacilityProvince,
         u.[Id] AS DoctorUserId,
         u.[Email] AS DoctorEmail,
         u.[PasswordHash] AS DoctorPassword,
@@ -357,6 +464,7 @@ export const SqlRepository = {
         d.*,
         f.[Name] AS FacilityName,
         f.[FullAddress] AS FacilityFullAddress,
+        f.[Province] AS FacilityProvince,
         u.[Id] AS DoctorUserId,
         u.[Email] AS DoctorEmail,
         u.[PasswordHash] AS DoctorPassword,
@@ -686,11 +794,11 @@ export const SqlRepository = {
       }
 
       await transaction.commit();
-      return await this.getDoctorBySlug(id);
     } catch (err) {
-      await transaction.rollback();
+      await safeRollback(transaction);
       throw err;
     }
+    return await this.getDoctorBySlug(id);
   },
 
   async deleteDoctor(id: string) {
@@ -731,7 +839,7 @@ export const SqlRepository = {
       await transaction.commit();
       return { deleted: true, id: cleanId };
     } catch (err) {
-      await transaction.rollback();
+      await safeRollback(transaction);
       throw err;
     }
   },
@@ -741,87 +849,56 @@ export const SqlRepository = {
     const pool = await getSqlPool();
     if (!pool) return null;
 
-    const query = `
-      SELECT 
-        f.*,
-        (SELECT [ImageUrl] FROM [dbo].[FacilityImages] WHERE [FacilityId] = f.[Id] ORDER BY [DisplayOrder] ASC FOR JSON PATH) AS ImagesJson,
-        (SELECT s.[Id] FROM [dbo].[Specialties] s 
-         INNER JOIN [dbo].[FacilitySpecialties] fs ON s.[Id] = fs.[SpecialtyId] 
-         WHERE fs.[FacilityId] = f.[Id] FOR JSON PATH) AS SpecialtiesJson,
-        (SELECT [Id], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description]
-         FROM [dbo].[FacilityServices] WHERE [FacilityId] = f.[Id] FOR JSON PATH) AS ServicesJson,
-        (SELECT [Label], [TimeRange] FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = f.[Id] FOR JSON PATH) AS WorkingHoursJson,
-        (SELECT [Label], [PhoneNumber] FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = f.[Id] FOR JSON PATH) AS HotlinesJson
-      FROM [dbo].[Facilities] f
-      ORDER BY f.[IsFeaturedHome] DESC, f.[CreatedAt] DESC, f.[Rating] DESC;
-    `;
-    const res = await pool.request().query(query);
-    return res.recordset.map((row: any) => {
-      const images = row.ImagesJson
-        ? JSON.parse(row.ImagesJson).map((img: any) => img.ImageUrl).filter(Boolean)
-        : [];
-      const services = row.ServicesJson
-        ? JSON.parse(row.ServicesJson).map((srv: any) => ({
-            id: srv.Id,
-            name: srv.Name,
-            category: srv.Category || 'Khám bệnh',
-            price: Number(srv.Price ?? 0),
-            durationMinutes: Number(srv.DurationMinutes ?? 30),
-            bhyt: Boolean(srv.Bhyt),
-            description: srv.Description || undefined
-          }))
-        : [];
-      const workingHours = row.WorkingHoursJson
-        ? JSON.parse(row.WorkingHoursJson).map((wh: any) => ({
-            label: wh.Label || '',
-            time: wh.TimeRange || ''
-          }))
-        : [];
-      const hotlines = row.HotlinesJson
-        ? JSON.parse(row.HotlinesJson).map((hl: any) => ({
-            label: hl.Label || '',
-            number: hl.PhoneNumber || ''
-          }))
-        : [];
+    const res = await pool.request().query(`
+      SELECT *
+      FROM [dbo].[Facilities]
+      ORDER BY [IsFeaturedHome] DESC, [CreatedAt] DESC, [Rating] DESC;
 
-      return {
-        id: row.Id,
-        slug: row.Slug,
-        type: row.Type || 'HOSPITAL',
-        name: row.Name,
-        slogan: row.Slogan || '',
-        logo: row.Logo || '',
-        coverImage: row.CoverImage || '',
-        images: images.length > 0 ? images : (row.CoverImage ? [row.CoverImage] : []),
-        address: {
-          full: row.FullAddress || '',
-          province: row.Province || 'TP. Hồ Chí Minh',
-          district: row.District || '',
-          ward: row.Ward || '',
-          coordinates: {
-            lat: Number(row.Latitude ?? 10.7769),
-            lng: Number(row.Longitude ?? 106.7009)
-          }
-        },
-        workingHours,
-        hotlines,
-        specialtyIds: row.SpecialtiesJson ? JSON.parse(row.SpecialtiesJson).map((s: any) => s.Id) : [],
-        services,
-        noticeModalContent: row.NoticeModalContent || undefined,
-        intro: row.Intro || '',
-        rating: Number(row.Rating ?? 5),
-        reviewCount: Number(row.ReviewCount ?? 0),
-        isFeaturedHome: Boolean(row.IsFeaturedHome),
-        adminUserId: row.AdminUserId || undefined
-      };
-    });
+      SELECT [FacilityId], [ImageUrl]
+      FROM [dbo].[FacilityImages]
+      ORDER BY [FacilityId], [DisplayOrder] ASC;
+
+      SELECT [FacilityId], [SpecialtyId]
+      FROM [dbo].[FacilitySpecialties];
+
+      SELECT [Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description]
+      FROM [dbo].[FacilityServices];
+
+      SELECT [FacilityId], [Label], [TimeRange]
+      FROM [dbo].[FacilityWorkingHours];
+
+      SELECT [FacilityId], [Label], [PhoneNumber]
+      FROM [dbo].[FacilityHotlines];
+    `);
+    const sets = (Array.isArray(res.recordsets) ? res.recordsets : Object.values(res.recordsets)) as any[][];
+    return assembleFacilityRecords(sets);
   },
 
   async getFacilityBySlug(slugOrId: string) {
-    const all = await this.getAllFacilities();
-    if (!all) return null;
+    const pool = await getSqlPool();
+    if (!pool) return null;
     const key = String(slugOrId || '').trim();
-    return all.find((f: any) => f.slug === key || f.id === key) || null;
+    if (!key) return null;
+
+    const headRes = await pool.request()
+      .input('key', sql.NVarChar(256), key)
+      .query(`SELECT TOP 1 * FROM [dbo].[Facilities] WHERE [Slug] = @key OR [Id] = @key;`);
+    const row = headRes.recordset[0];
+    if (!row) return null;
+
+    const detailRes = await pool.request()
+      .input('facilityId', sql.NVarChar(64), row.Id)
+      .query(`
+        SELECT [FacilityId], [ImageUrl] FROM [dbo].[FacilityImages] WHERE [FacilityId] = @facilityId ORDER BY [DisplayOrder] ASC;
+        SELECT [FacilityId], [SpecialtyId] FROM [dbo].[FacilitySpecialties] WHERE [FacilityId] = @facilityId;
+        SELECT [Id], [FacilityId], [Name], [Category], [Price], [DurationMinutes], [Bhyt], [Description]
+        FROM [dbo].[FacilityServices] WHERE [FacilityId] = @facilityId;
+        SELECT [FacilityId], [Label], [TimeRange] FROM [dbo].[FacilityWorkingHours] WHERE [FacilityId] = @facilityId;
+        SELECT [FacilityId], [Label], [PhoneNumber] FROM [dbo].[FacilityHotlines] WHERE [FacilityId] = @facilityId;
+      `);
+    const childSets = (Array.isArray(detailRes.recordsets) ? detailRes.recordsets : Object.values(detailRes.recordsets)) as any[][];
+    const [assembled] = assembleFacilityRecords([[row], ...childSets]);
+    return assembled || null;
   },
 
   async upsertFacility(data: any) {
@@ -1010,11 +1087,11 @@ export const SqlRepository = {
       }
 
       await transaction.commit();
-      return await this.getFacilityBySlug(id);
     } catch (err) {
-      await transaction.rollback();
+      await safeRollback(transaction);
       throw err;
     }
+    return await this.getFacilityBySlug(id);
   },
 
   async deleteFacility(id: string) {
@@ -1033,7 +1110,20 @@ export const SqlRepository = {
     const pool = await getSqlPool();
     if (!pool) return null;
 
-    const query = `SELECT * FROM [dbo].[Specialties] ORDER BY [DisplayOrder] ASC, [Name] ASC;`;
+    const query = `
+      SELECT
+        s.*,
+        ISNULL(dc.Cnt, 0) AS ActualDoctorCount
+      FROM [dbo].[Specialties] s
+      LEFT JOIN (
+        SELECT ds.[SpecialtyId], COUNT(DISTINCT ds.[DoctorId]) AS Cnt
+        FROM [dbo].[DoctorSpecialties] ds
+        INNER JOIN [dbo].[Doctors] d ON d.[Id] = ds.[DoctorId]
+        WHERE UPPER(ISNULL(d.[Status], 'ACTIVE')) = 'ACTIVE'
+        GROUP BY ds.[SpecialtyId]
+      ) dc ON dc.[SpecialtyId] = s.[Id]
+      ORDER BY s.[DisplayOrder] ASC, s.[Name] ASC;
+    `;
     const res = await pool.request().query(query);
     return res.recordset.map((row: any) => ({
       id: row.Id,
@@ -1044,7 +1134,7 @@ export const SqlRepository = {
       description: row.Description || '',
       order: Number(row.DisplayOrder ?? 0),
       showHome: Boolean(row.ShowHome),
-      doctorCount: Number(row.DoctorCount ?? 0)
+      doctorCount: Number(row.ActualDoctorCount ?? 0)
     }));
   },
 
@@ -1240,9 +1330,13 @@ export const SqlRepository = {
 
     const transaction = new sql.Transaction(pool);
     await transaction.begin();
+    let committed = false;
+
+    const id = String(data.id || `apt-${Date.now()}`).slice(0, 64);
+    let bookingCode = '';
+    let queueNumber = 1;
 
     try {
-      const id = String(data.id || `apt-${Date.now()}`).slice(0, 64);
       const nowLocal = new Date();
       const localToday = `${nowLocal.getFullYear()}-${String(nowLocal.getMonth() + 1).padStart(2, '0')}-${String(nowLocal.getDate()).padStart(2, '0')}`;
       const bookingDate = /^\d{4}-\d{2}-\d{2}$/.test(String(data.bookingDate || '').slice(0, 10))
@@ -1291,10 +1385,10 @@ export const SqlRepository = {
         .input('dob', sql.VarChar(10), patientDob)
         .input('gender', sql.NVarChar(10), patientGender)
         .input('phone', sql.NVarChar(20), patientPhone || '0900000000')
-        .input('province', sql.NVarChar(100), String(profile.address?.province || 'TP. Hồ Chí Minh').slice(0, 100))
-        .input('district', sql.NVarChar(100), String(profile.address?.district || 'Quận 1').slice(0, 100))
-        .input('ward', sql.NVarChar(100), String(profile.address?.ward || 'Phường Bến Nghé').slice(0, 100))
-        .input('street', sql.NVarChar(256), String(profile.address?.street || 'Tại nhà').slice(0, 256))
+        .input('province', sql.NVarChar(100), String(profile.address?.province || '').slice(0, 100))
+        .input('district', sql.NVarChar(100), String(profile.address?.district || '').slice(0, 100))
+        .input('ward', sql.NVarChar(100), String(profile.address?.ward || '').slice(0, 100))
+        .input('street', sql.NVarChar(256), String(profile.address?.street || '').slice(0, 256))
         .input('relationship', sql.NVarChar(32), patientRel)
         .query(`
           MERGE [dbo].[PatientProfiles] WITH (HOLDLOCK) AS target
@@ -1352,8 +1446,8 @@ export const SqlRepository = {
           WHERE [BookingDate] = CAST(@bookingDate AS DATE)
             AND ((@doctorId IS NOT NULL AND [DoctorId] = @doctorId) OR (@doctorId IS NULL AND [FacilityId] = @facilityId));
         `);
-      const queueNumber = Number(data.queueNumber || queueRes.recordset[0]?.NextQueue || 1);
-      let bookingCode = String(data.bookingCode || `MB${dateFormatted}-${String(queueNumber).padStart(3, '0')}`).slice(0, 50);
+      queueNumber = Number(data.queueNumber || queueRes.recordset[0]?.NextQueue || 1);
+      bookingCode = String(data.bookingCode || `MB${dateFormatted}-${String(queueNumber).padStart(3, '0')}`).slice(0, 50);
 
       const codeCheck = await new sql.Request(transaction)
         .input('bookingCode', sql.NVarChar(50), bookingCode)
@@ -1407,12 +1501,14 @@ export const SqlRepository = {
       `);
 
       await transaction.commit();
-      const created = await this.getAppointments({ id });
-      return created?.[0] || { id, bookingCode, queueNumber, ...data, status: 'CONFIRMED', createdAt: new Date().toISOString() };
+      committed = true;
     } catch (err) {
-      await transaction.rollback();
+      await safeRollback(transaction, committed);
       throw err;
     }
+
+    const created = await this.getAppointments({ id });
+    return created?.[0] || { id, bookingCode, queueNumber, ...data, status: 'CONFIRMED', createdAt: new Date().toISOString() };
   },
 
   async updateAppointment(id: string, updates: {
@@ -1564,7 +1660,7 @@ export const SqlRepository = {
       if (!sessionRow) {
         const sessionId = `cons-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`.slice(0, 64);
         const sessionType = data.type === 'VIDEO' ? 'VIDEO' : 'CHAT';
-        const price = Number(data.price ?? docCheck.recordset[0].OnlinePrice ?? 200000);
+        const price = Number(data.price ?? 0);
 
         await new sql.Request(transaction)
           .input('id', sql.NVarChar(64), sessionId)
@@ -1602,7 +1698,7 @@ export const SqlRepository = {
         createdAt: sessionRow.CreatedAt ? new Date(sessionRow.CreatedAt).toISOString() : new Date().toISOString()
       };
     } catch (err) {
-      await transaction.rollback();
+      await safeRollback(transaction);
       throw err;
     }
   },
@@ -1964,12 +2060,12 @@ export const SqlRepository = {
       }
 
       await transaction.commit();
-      const refreshed = await this.getAllArticles();
-      return refreshed?.find((a: any) => a.id === id) || null;
     } catch (err) {
-      await transaction.rollback();
+      await safeRollback(transaction);
       throw err;
     }
+    const refreshed = await this.getAllArticles();
+    return refreshed?.find((a: any) => a.id === id) || null;
   },
 
   async deleteArticle(id: string) {
@@ -2289,12 +2385,12 @@ export const SqlRepository = {
           `);
       }
       await transaction.commit();
-      const refreshed = await this.getSystemSettings();
-      return refreshed?.data || settings;
     } catch (err) {
-      await transaction.rollback();
+      await safeRollback(transaction);
       throw err;
     }
+    const refreshed = await this.getSystemSettings();
+    return refreshed?.data || settings;
   },
 
   // AUDIT LOGS

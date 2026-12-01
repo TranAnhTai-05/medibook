@@ -94,7 +94,7 @@ export const INITIAL_FAQS = [
   {
     id: 'faq-5',
     category: 'TƯ VẤN TRỰC TUYẾN',
-    question: 'Tư vấn trực tuyến qua video có được kê đơn thuốc không?',
+    question: 'Tư vấn trực tuyến có được kê đơn thuốc không?',
     answer: 'Bác sĩ tư vấn có thể tư vấn định hướng, giải đáp triệu chứng và đưa ra phác đồ điều trị ban đầu hoặc tư vấn dùng các thuốc không kê đơn. Với bệnh lý cần kê đơn đặc trị, bác sĩ sẽ hướng dẫn bạn đến cơ sở y tế gần nhất để thực hiện các cận lâm sàng cần thiết.'
   }
 ];

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useSearchParams, useNavigate, Link } from 'react-router-dom';
 import {
   Search,
@@ -36,8 +36,8 @@ export const SearchPage: React.FC = () => {
 
   // Local state
   const [specialties, setSpecialties] = useState<Specialty[]>([]);
-  const [doctorsList, setDoctorsList] = useState<Doctor[]>([]);
-  const [facilitiesList, setFacilitiesList] = useState<Facility[]>([]);
+  const [baseDoctorsList, setBaseDoctorsList] = useState<Doctor[]>([]);
+  const [baseFacilitiesList, setBaseFacilitiesList] = useState<Facility[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
   const [specialtySearchQuery, setSpecialtySearchQuery] = useState('');
@@ -49,12 +49,15 @@ export const SearchPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const doSearch = () => {
-      setIsLoading(true);
+    let active = true;
+
+    const doSearch = (silent = false) => {
+      if (!silent) {
+        setIsLoading(true);
+      }
       if (loai === 'bac-si') {
         DoctorService.search({
           keyword,
-          specialtyId: specialtyParam,
           province: provinceParam,
           minPrice: minPriceParam ? parseInt(minPriceParam) : undefined,
           maxPrice: maxPriceParam ? parseInt(maxPriceParam) : undefined,
@@ -62,7 +65,8 @@ export const SearchPage: React.FC = () => {
           minRating: minRatingParam ? parseFloat(minRatingParam) : undefined,
           sortBy: sortParam as any
         }).then(({ doctors }) => {
-          setDoctorsList(doctors);
+          if (!active) return;
+          setBaseDoctorsList(doctors);
           setIsLoading(false);
         });
       } else {
@@ -70,19 +74,19 @@ export const SearchPage: React.FC = () => {
         FacilityService.search({
           type: facType,
           keyword,
-          province: provinceParam,
-          specialtyId: specialtyParam
+          province: provinceParam
         }).then((facs) => {
+          if (!active) return;
           const sorted = sortParam === 'rating'
             ? [...facs].sort((a, b) => (b.rating || 0) - (a.rating || 0))
             : facs;
-          setFacilitiesList(sorted);
+          setBaseFacilitiesList(sorted);
           setIsLoading(false);
         });
       }
     };
 
-    doSearch();
+    doSearch(false);
 
     const handleStorageUpdate = (e: Event) => {
       const customEvt = e as CustomEvent;
@@ -91,12 +95,50 @@ export const SearchPage: React.FC = () => {
         customEvt.detail?.key === 'DELETED_DOCTORS' ||
         customEvt.detail?.key === 'FACILITIES'
       ) {
-        doSearch();
+        doSearch(true);
       }
     };
     window.addEventListener('medibook:storage_updated', handleStorageUpdate);
-    return () => window.removeEventListener('medibook:storage_updated', handleStorageUpdate);
-  }, [loai, keyword, specialtyParam, provinceParam, sortParam, minPriceParam, maxPriceParam, onlineOnlyParam, minRatingParam]);
+    return () => {
+      active = false;
+      window.removeEventListener('medibook:storage_updated', handleStorageUpdate);
+    };
+  }, [loai, keyword, provinceParam, sortParam, minPriceParam, maxPriceParam, onlineOnlyParam, minRatingParam]);
+
+  const selectedSpecialtyObj = useMemo(() => {
+    if (!specialtyParam || specialtyParam === 'all') return null;
+    return specialties.find((s) => s.slug === specialtyParam || s.id === specialtyParam) || null;
+  }, [specialties, specialtyParam]);
+
+  const matchesSelectedSpecialty = (itemSpecIds?: string[]) => {
+    if (!specialtyParam || specialtyParam === 'all') return true;
+    if (!itemSpecIds || itemSpecIds.length === 0) return false;
+    if (selectedSpecialtyObj) {
+      return itemSpecIds.includes(selectedSpecialtyObj.id) || itemSpecIds.includes(selectedSpecialtyObj.slug);
+    }
+    return itemSpecIds.includes(specialtyParam);
+  };
+
+  const doctorsList = useMemo(
+    () => baseDoctorsList.filter((d) => matchesSelectedSpecialty(d.specialtyIds)),
+    [baseDoctorsList, specialtyParam, selectedSpecialtyObj]
+  );
+
+  const facilitiesList = useMemo(
+    () => baseFacilitiesList.filter((f) => matchesSelectedSpecialty(f.specialtyIds)),
+    [baseFacilitiesList, specialtyParam, selectedSpecialtyObj]
+  );
+
+  const specialtyCounts = useMemo(() => {
+    const sourceItems = loai === 'bac-si' ? baseDoctorsList : baseFacilitiesList;
+    const counts: Record<string, number> = {};
+    for (const s of specialties) {
+      counts[s.id] = sourceItems.filter(
+        (item) => item.specialtyIds?.includes(s.id) || item.specialtyIds?.includes(s.slug)
+      ).length;
+    }
+    return counts;
+  }, [loai, baseDoctorsList, baseFacilitiesList, specialties]);
 
   const updateFilter = (key: string, value: string) => {
     const next = new URLSearchParams(searchParams);
@@ -195,13 +237,15 @@ export const SearchPage: React.FC = () => {
                 key={s.id}
                 onClick={() => updateFilter('chuyen-khoa', s.slug)}
                 className={`w-full text-left px-2 py-1.5 rounded-lg transition-colors cursor-pointer flex justify-between ${
-                  specialtyParam === s.slug
+                  specialtyParam === s.slug || specialtyParam === s.id
                     ? 'bg-blue-50 text-[#1A73E8] font-bold'
                     : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
                 <span className="truncate">{s.name}</span>
-                <span className="text-slate-400 text-[11px] shrink-0">({s.doctorCount})</span>
+                <span className="text-slate-400 text-[11px] shrink-0">
+                  ({isLoading ? s.doctorCount : (specialtyCounts[s.id] ?? 0)})
+                </span>
               </button>
             ))}
           </div>
