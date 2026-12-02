@@ -1,8 +1,11 @@
-.git
-.env
-.env.*
 node_modules
 dist
-coverage
+.git
+.gitignore
+.env
 *.log
-npm-debug.log*
+*.pptx
+sql
+bun.lock
+.DS_Store
+Thumbs.db

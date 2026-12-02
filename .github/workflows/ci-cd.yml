@@ -1,4 +1,4 @@
-name: CI/CD
+name: CI/CD Deploy MediBook
 
 on:
   push:
@@ -13,64 +13,97 @@ permissions:
   contents: read
 
 jobs:
-  verify:
+  ci:
+    name: Build, Lint & Docker Check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run build
-      - name: Build Docker image
-        run: docker build --tag bookingcare:ci .
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  deploy-ec2:
-    needs: verify
-    if: github.ref == 'refs/heads/main' && vars.EC2_DEPLOY_ENABLED == 'true'
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run lint
+
+      - name: Production frontend build
+        run: npm run build
+
+      - name: Verify Docker image build
+        run: docker build --tag medibook:ci .
+
+  deploy:
+    name: Build & Deploy to AWS EC2
+    needs: ci
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Deploy to EC2 over SSH
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image & deploy to EC2
         env:
+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+          DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
           EC2_HOST: ${{ secrets.EC2_HOST }}
           EC2_USER: ${{ secrets.EC2_USER }}
           EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
-          EC2_KNOWN_HOSTS: ${{ secrets.EC2_KNOWN_HOSTS }}
-          EC2_SSH_PORT: ${{ secrets.EC2_SSH_PORT }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
         run: |
           set -euo pipefail
-          : "${EC2_HOST:?Add the EC2_HOST GitHub secret}"
-          : "${EC2_USER:?Add the EC2_USER GitHub secret}"
-          : "${EC2_SSH_KEY:?Add the EC2_SSH_KEY GitHub secret}"
-          : "${EC2_KNOWN_HOSTS:?Add the EC2_KNOWN_HOSTS GitHub secret}"
-          SSH_PORT="${EC2_SSH_PORT:-22}"
+
+          if [ -z "${EC2_HOST:-}" ] || [ -z "${EC2_USER:-}" ] || [ -z "${EC2_SSH_KEY:-}" ]; then
+            echo "Skipping EC2 deploy: please configure EC2_HOST, EC2_USER, and EC2_SSH_KEY in GitHub Repository Secrets."
+            exit 0
+          fi
 
           install -m 700 -d "$HOME/.ssh"
-          printf '%s\n' "$EC2_SSH_KEY" > "$HOME/.ssh/id_ed25519"
-          printf '%s\n' "$EC2_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
-          chmod 600 "$HOME/.ssh/id_ed25519" "$HOME/.ssh/known_hosts"
+          printf '%s\n' "$EC2_SSH_KEY" > "$HOME/.ssh/ec2_key.pem"
+          chmod 600 "$HOME/.ssh/ec2_key.pem"
 
-          ARCHIVE="/tmp/bookingcare-${GITHUB_SHA}.tar.gz"
-          tar \
-            --exclude='./.git' \
-            --exclude='./node_modules' \
-            --exclude='./dist' \
-            --exclude='./.env' \
-            --exclude='./.env.*' \
-            -czf "$ARCHIVE" .
+          if [ -n "${DOCKER_USERNAME:-}" ] && [ -n "${DOCKER_PASSWORD:-}" ]; then
+            echo "Logging into Docker Hub and pushing image..."
+            echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+            IMAGE_NAME="${DOCKER_USERNAME}/medibook:latest"
+            docker build --platform linux/amd64 -t "$IMAGE_NAME" -t "${DOCKER_USERNAME}/medibook:${GITHUB_SHA}" .
+            docker push "$IMAGE_NAME"
+            docker push "${DOCKER_USERNAME}/medibook:${GITHUB_SHA}"
 
-          scp -i "$HOME/.ssh/id_ed25519" \
-            -o IdentitiesOnly=yes \
-            -o StrictHostKeyChecking=yes \
-            -P "$SSH_PORT" \
-            "$ARCHIVE" "$EC2_USER@$EC2_HOST:/tmp/bookingcare-${GITHUB_SHA}.tar.gz"
+            ssh -i "$HOME/.ssh/ec2_key.pem" -o StrictHostKeyChecking=no "${EC2_USER}@${EC2_HOST}" \
+              "set -euo pipefail; \
+               sudo docker pull '$IMAGE_NAME'; \
+               sudo docker rm -f medibook-app >/dev/null 2>&1 || true; \
+               sudo docker run -d --name medibook-app --restart unless-stopped -p 3000:3000 --env-file /home/ubuntu/bookingcare/.env -e NODE_ENV=production -e PORT=3000 --add-host=host.docker.internal:host-gateway '$IMAGE_NAME'; \
+               sudo docker image prune -f >/dev/null 2>&1 || true; \
+               sleep 3; \
+               curl -fsS http://127.0.0.1:3000/api/medical-assistant/status"
+          else
+            echo "Building Docker image and streaming directly to EC2 over SSH..."
+            IMAGE_NAME="medibook:latest"
+            docker build --platform linux/amd64 -t "$IMAGE_NAME" .
+            docker save "$IMAGE_NAME" | gzip > /tmp/medibook-image.tar.gz
 
-          ssh -i "$HOME/.ssh/id_ed25519" \
-            -o IdentitiesOnly=yes \
-            -o StrictHostKeyChecking=yes \
-            -p "$SSH_PORT" \
-            "$EC2_USER@$EC2_HOST" \
-            "mkdir -p ~/bookingcare && tar -xzf /tmp/bookingcare-${GITHUB_SHA}.tar.gz -C ~/bookingcare && rm /tmp/bookingcare-${GITHUB_SHA}.tar.gz && cd ~/bookingcare && sudo -n docker compose up --build -d"
+            scp -i "$HOME/.ssh/ec2_key.pem" -o StrictHostKeyChecking=no \
+              Dockerfile .dockerignore docker-compose.yml \
+              "${EC2_USER}@${EC2_HOST}:/home/ubuntu/bookingcare/"
+
+            scp -i "$HOME/.ssh/ec2_key.pem" -o StrictHostKeyChecking=no \
+              /tmp/medibook-image.tar.gz \
+              "${EC2_USER}@${EC2_HOST}:/tmp/medibook-image.tar.gz"
+
+            ssh -i "$HOME/.ssh/ec2_key.pem" -o StrictHostKeyChecking=no "${EC2_USER}@${EC2_HOST}" \
+              "set -euo pipefail; \
+               gunzip -c /tmp/medibook-image.tar.gz | sudo docker load; \
+               rm -f /tmp/medibook-image.tar.gz; \
+               sudo docker rm -f medibook-app >/dev/null 2>&1 || true; \
+               sudo docker run -d --name medibook-app --restart unless-stopped -p 3000:3000 --env-file /home/ubuntu/bookingcare/.env -e NODE_ENV=production -e PORT=3000 --add-host=host.docker.internal:host-gateway medibook:latest; \
+               sudo docker image prune -f >/dev/null 2>&1 || true; \
+               sleep 3; \
+               curl -fsS http://127.0.0.1:3000/api/medical-assistant/status"
+          fi
