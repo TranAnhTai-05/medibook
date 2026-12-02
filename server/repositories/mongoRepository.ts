@@ -169,7 +169,7 @@ export const MongoRepository = {
   async getAllUsers() {
     const db = await getMongoDb();
     if (!db) return null;
-    const docs = await db.collection('users').find({}).sort({ createdAt: -1 }).toArray();
+    const docs = await db.collection('users').find({}).sort({ _id: -1 }).toArray();
     return docs.map((row: any) => ({
       id: row.id,
       email: row.email,
@@ -264,7 +264,7 @@ export const MongoRepository = {
   async getAllDoctors() {
     const db = await getMongoDb();
     if (!db) return null;
-    const docs = await db.collection('doctors').find({}).toArray();
+    const docs = await db.collection('doctors').find({}).sort({ _id: -1 }).toArray();
     return docs.map(stripId);
   },
 
@@ -442,7 +442,7 @@ export const MongoRepository = {
   async getAllArticles() {
     const db = await getMongoDb();
     if (!db) return null;
-    const docs = await db.collection('articles').find({}).sort({ publishedAt: -1 }).toArray();
+    const docs = await db.collection('articles').find({}).sort({ _id: -1 }).toArray();
     return docs.map(stripId);
   },
 
@@ -477,7 +477,7 @@ export const MongoRepository = {
     if (filters?.targetType) query.targetType = filters.targetType;
     if (filters?.targetId) query.targetId = filters.targetId;
     if (filters?.approvedOnly) query.isApproved = true;
-    const docs = await db.collection('reviews').find(query).sort({ createdAt: -1 }).toArray();
+    const docs = await db.collection('reviews').find(query).sort({ _id: -1 }).toArray();
     return docs.map(stripId);
   },
 
@@ -518,23 +518,35 @@ export const MongoRepository = {
     if (!db) return null;
 
     const query: Record<string, any> = {};
+    const andClauses: Record<string, any>[] = [];
     if (filters?.id) {
-      query.$or = [{ id: filters.id }, { bookingCode: filters.id }];
+      andClauses.push({ $or: [{ id: filters.id }, { bookingCode: filters.id }] });
     }
-    if (filters?.bookingCode) query.bookingCode = filters.bookingCode;
-    if (filters?.doctorId) query.doctorId = filters.doctorId;
-    if (filters?.facilityId) query.facilityId = filters.facilityId;
-    if (filters?.userId) {
-      const userFilter = [
-        { 'patientProfile.userId': filters.userId },
-        { userId: filters.userId }
-      ];
-      if (query.$or) {
-        query.$and = [{ $or: query.$or }, { $or: userFilter }];
-        delete query.$or;
+    if (filters?.bookingCode) andClauses.push({ bookingCode: filters.bookingCode });
+    if (filters?.doctorId) andClauses.push({ doctorId: filters.doctorId });
+    if (filters?.facilityId) {
+      const facilityDocs = await db
+        .collection('doctors')
+        .find({ facilityId: filters.facilityId }, { projection: { id: 1 } })
+        .toArray();
+      const docIds = facilityDocs.map((d: any) => d.id).filter(Boolean);
+      if (docIds.length > 0) {
+        andClauses.push({
+          $or: [{ facilityId: filters.facilityId }, { doctorId: { $in: docIds } }]
+        });
       } else {
-        query.$or = userFilter;
+        andClauses.push({ facilityId: filters.facilityId });
       }
+    }
+    if (filters?.userId) {
+      andClauses.push({
+        $or: [{ 'patientProfile.userId': filters.userId }, { userId: filters.userId }]
+      });
+    }
+    if (andClauses.length === 1) {
+      Object.assign(query, andClauses[0]);
+    } else if (andClauses.length > 1) {
+      query.$and = andClauses;
     }
 
     const docs = await db

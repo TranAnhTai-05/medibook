@@ -121,6 +121,9 @@ export default function AdminUsersPage() {
 
   useEffect(() => {
     loadData();
+    const handleFocus = () => loadData();
+    window.addEventListener('focus', handleFocus);
+    return () => window.removeEventListener('focus', handleFocus);
   }, []);
 
   // Khóa cuộn trang nền khi mở bất kỳ modal nào để chống giật trang

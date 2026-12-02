@@ -48,7 +48,10 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-async function syncPatientProfileToSql(firebaseUser: FirebaseUser, profile: User): Promise<string | null> {
+async function syncPatientProfileToSql(
+  firebaseUser: FirebaseUser,
+  profile: User
+): Promise<{ warning: string | null; locked?: boolean }> {
   try {
     const idToken = await firebaseUser.getIdToken();
     const response = await fetch('/api/sql/users', {
@@ -64,14 +67,20 @@ async function syncPatientProfileToSql(firebaseUser: FirebaseUser, profile: User
         phone: profile.phone
       })
     });
-    const result = await response.json() as { message?: string };
+    const result = await response.json().catch(() => ({})) as {
+      message?: string;
+      data?: { status?: string };
+    };
     if (!response.ok) {
-      return result.message || 'Không thể đồng bộ hồ sơ vào SQL Server.';
+      return { warning: result.message || 'Không thể đồng bộ hồ sơ vào cơ sở dữ liệu.' };
     }
-    return null;
+    if (String(result?.data?.status || '').toLowerCase() === 'locked') {
+      return { warning: null, locked: true };
+    }
+    return { warning: null };
   } catch (error) {
-    console.error('SQL patient profile sync failed:', error);
-    return 'Không thể kết nối để lưu hồ sơ vào SQL Server. Hệ thống sẽ thử đồng bộ lại khi đăng nhập.';
+    console.error('DB patient profile sync failed:', error);
+    return { warning: 'Không thể kết nối để lưu hồ sơ vào cơ sở dữ liệu. Hệ thống sẽ thử đồng bộ lại khi đăng nhập.' };
   }
 }
 
@@ -153,6 +162,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           }
 
           setUser(newUser);
+          if (initialRole === 'PATIENT') {
+            syncPatientProfileToSql(fbUser, newUser).then((syncRes) => {
+              if (syncRes.locked) {
+                setLockedError('Tài khoản của bạn đã bị khóa bởi quản trị viên.');
+                signOut(auth);
+                setUser(null);
+              }
+            });
+          }
         } else {
           const data = snap.data();
 
@@ -172,7 +190,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
           setMustChangePassword(!!data.mustChangePassword);
 
-          setUser({
+          const resolvedUser: User = {
             id: fbUser.uid,
             email: data.email || fbUser.email || '',
             name: data.name || data.displayName || fbUser.displayName || 'Người dùng',
@@ -182,7 +200,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             facilityId: data.facilityId,
             doctorId: data.doctorId,
             createdAt: data.createdAt || new Date().toISOString()
-          });
+          };
+          setUser(resolvedUser);
+          if (resolvedUser.role === 'PATIENT') {
+            syncPatientProfileToSql(fbUser, resolvedUser).then((syncRes) => {
+              if (syncRes.locked) {
+                setLockedError('Tài khoản của bạn đã bị khóa bởi quản trị viên.');
+                signOut(auth);
+                setUser(null);
+              }
+            });
+          }
         }
 
         // Live updates listener
@@ -212,6 +240,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         });
       } catch (err) {
         console.error('Error fetching user profile from Firestore:', err);
+        const fallbackUser: User = {
+          id: fbUser.uid,
+          email: fbUser.email || '',
+          name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Người dùng',
+          phone: '',
+          role: 'PATIENT',
+          avatar: fbUser.photoURL || '',
+          createdAt: new Date().toISOString()
+        };
+        setUser(fallbackUser);
+        syncPatientProfileToSql(fbUser, fallbackUser).then((syncRes) => {
+          if (syncRes.locked) {
+            setLockedError('Tài khoản của bạn đã bị khóa bởi quản trị viên.');
+            signOut(auth);
+            setUser(null);
+          }
+        });
       } finally {
         setIsLoading(false);
       }
@@ -447,12 +492,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         };
       }
 
+      const syncRes = targetUser.role === 'PATIENT'
+        ? await syncPatientProfileToSql(cred.user, targetUser)
+        : { warning: null, locked: false };
+      if (syncRes.locked) {
+        const lockedMsg = 'Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên hoặc hotline MediBook.';
+        setLockedError(lockedMsg);
+        await signOut(auth);
+        setUser(null);
+        setIsLoading(false);
+        return { success: false, message: lockedMsg };
+      }
       setUser(targetUser);
       setIsLoading(false);
-      const warning = targetUser.role === 'PATIENT'
-        ? await syncPatientProfileToSql(cred.user, targetUser)
-        : undefined;
-      return { success: true, user: targetUser, warning: warning || undefined };
+      return { success: true, user: targetUser, warning: syncRes.warning || undefined };
     } catch (error: any) {
       setIsLoading(false);
       console.error('Firebase login error:', error);
@@ -549,7 +602,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       setUser(newUser);
-      const sqlSyncWarning = await syncPatientProfileToSql(res.user, newUser);
+      const syncRes = await syncPatientProfileToSql(res.user, newUser);
       const localUsers = getItem<User[]>('USERS', INITIAL_USERS);
       setItem('USERS', [
         {
@@ -561,7 +614,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         )
       ]);
       setIsLoading(false);
-      return { success: true, user: newUser, warning: sqlSyncWarning || undefined };
+      return { success: true, user: newUser, warning: syncRes.warning || undefined };
     } catch (error: any) {
       setIsLoading(false);
       console.error('Register patient error:', error);
@@ -610,9 +663,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     const userRef = doc(db, 'users', auth.currentUser.uid);
-    await updateDoc(userRef, allowedUpdates as Record<string, any>);
+    try {
+      await updateDoc(userRef, allowedUpdates as Record<string, any>);
+    } catch (err) {
+      console.warn('Firestore updateUserProfile failed:', err);
+    }
     if (user) {
-      setUser({ ...user, ...allowedUpdates });
+      const nextUser = { ...user, ...allowedUpdates };
+      setUser(nextUser);
+      if (nextUser.role === 'PATIENT') {
+        await syncPatientProfileToSql(auth.currentUser, nextUser);
+      }
     }
   };
 

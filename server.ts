@@ -119,7 +119,7 @@ app.get('/api/db/status', async (req: Request, res: Response) => {
 app.post('/api/sql/users', async (req: Request, res: Response) => {
   const authorization = req.get('authorization') || '';
   const idToken = authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
-  const apiKey = process.env.VITE_FIREBASE_API_KEY;
+  const apiKey = (process.env.VITE_FIREBASE_API_KEY || '').trim().replace(/^["']|["']$/g, '');
   const { uid, email, name, phone } = req.body || {};
 
   if (!idToken || !apiKey || typeof uid !== 'string' || typeof email !== 'string' || typeof name !== 'string') {
