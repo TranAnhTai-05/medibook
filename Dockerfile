@@ -19,7 +19,7 @@ ENV NODE_ENV=production
 ENV PORT=3000
 
 RUN printf '{"name":"medibook","private":true,"type":"module"}\n' > package.json \
- && npm install --no-save --omit=dev express@^4.21.2 dotenv@^17.2.3 @google/genai@^2.4.0 mssql@^12.7.14 \
+ && npm install --no-save --omit=dev express@^4.21.2 dotenv@^17.2.3 @google/genai@^2.4.0 mssql@^12.7.14 mongodb \
  && npm cache clean --force \
  && mkdir -p node_modules/vite \
  && printf '{"name":"vite","type":"module","main":"index.js"}\n' > node_modules/vite/package.json \

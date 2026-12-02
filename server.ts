@@ -73,7 +73,7 @@ app.get('/api/medical-assistant/status', (req: Request, res: Response) => {
   res.json({
     status: 'ok',
     aiConfigured: Boolean(key),
-    model: 'gemini-3.8-flash'
+    model: 'gemini-3.5-flash-lite'
   });
 });
 
@@ -657,17 +657,26 @@ app.get('/api/sql/appointments', async (req: Request, res: Response) => {
   try {
     const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
     const { userId, doctorId, facilityId, bookingCode, id } = req.query;
-    const appts = await SqlRepository.getAppointments({
+    const filters = {
       userId: userId as string,
       doctorId: doctorId as string,
       facilityId: facilityId as string,
       bookingCode: bookingCode as string,
       id: id as string
-    });
-    if (!appts) {
-      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    };
+    const appts = await SqlRepository.getAppointments(filters);
+    if (appts) {
+      return res.json({ success: true, data: appts });
     }
-    res.json({ success: true, data: appts });
+
+    // Fallback to MongoDB when MS SQL Server is not configured/offline
+    const { MongoAppointmentRepository } = await import('./server/db/mongoAppointments.js');
+    const mongoAppts = await MongoAppointmentRepository.getAppointments(filters);
+    if (mongoAppts) {
+      return res.json({ success: true, data: mongoAppts });
+    }
+
+    return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server hoặc MongoDB' });
   } catch (err: any) {
     res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
   }
@@ -678,10 +687,18 @@ app.post('/api/sql/appointments', async (req: Request, res: Response) => {
   try {
     const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
     const created = await SqlRepository.createAppointment(req.body);
-    if (!created) {
-      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server' });
+    if (created) {
+      return res.json({ success: true, data: created });
     }
-    res.json({ success: true, data: created });
+
+    // Fallback to MongoDB when MS SQL Server is not configured/offline
+    const { MongoAppointmentRepository } = await import('./server/db/mongoAppointments.js');
+    const mongoCreated = await MongoAppointmentRepository.createAppointment(req.body);
+    if (mongoCreated) {
+      return res.json({ success: true, data: mongoCreated });
+    }
+
+    return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server hoặc MongoDB' });
   } catch (err: any) {
     console.error('SQL create appointment error:', err);
     res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
@@ -693,10 +710,18 @@ app.patch('/api/sql/appointments/:id', async (req: Request, res: Response) => {
   try {
     const { SqlRepository } = await import('./server/repositories/sqlRepository.js');
     const updated = await SqlRepository.updateAppointment(req.params.id, req.body || {});
-    if (!updated) {
-      return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server hoặc không tìm thấy lịch hẹn' });
+    if (updated) {
+      return res.json({ success: true, data: updated });
     }
-    res.json({ success: true, data: updated });
+
+    // Fallback to MongoDB when MS SQL Server is not configured/offline
+    const { MongoAppointmentRepository } = await import('./server/db/mongoAppointments.js');
+    const mongoUpdated = await MongoAppointmentRepository.updateAppointment(req.params.id, req.body || {});
+    if (mongoUpdated) {
+      return res.json({ success: true, data: mongoUpdated });
+    }
+
+    return res.status(503).json({ error: 'SQL_NOT_CONNECTED', message: 'Chưa kết nối SQL Server hoặc không tìm thấy lịch hẹn' });
   } catch (err: any) {
     console.error('SQL update appointment error:', err);
     res.status(500).json({ error: 'SQL_ERROR', message: err?.message });
@@ -800,7 +825,7 @@ app.get('/api/sql/stats', async (req: Request, res: Response) => {
 
 // Helper: Call Gemini with model fallback and per-model timeout
 async function callGemini(ai: GoogleGenAI, contents: any[], config: any) {
-  const candidateModels = ['gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-3-flash-preview'];
+  const candidateModels = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-3-flash-preview'];
   let lastErr: any = null;
 
   for (const model of candidateModels) {
@@ -812,7 +837,7 @@ async function callGemini(ai: GoogleGenAI, contents: any[], config: any) {
       });
 
       const singleTimeoutPromise = new Promise<never>((_, reject) => {
-        setTimeout(() => reject(new Error(`Model ${model} timed out after 5s`)), 5500);
+        setTimeout(() => reject(new Error(`Model ${model} timed out after 10s`)), 10000);
       });
 
       const res = await Promise.race([singleModelPromise, singleTimeoutPromise]);

@@ -58,8 +58,16 @@ export const DoctorTodayQueuePage: React.FC = () => {
   useEffect(() => {
     loadAppointments();
     const handleFocus = () => loadAppointments();
+    const handleStorage = (e: Event) => {
+      const customEvt = e as CustomEvent;
+      if (customEvt.detail?.key === 'APPOINTMENTS') loadAppointments();
+    };
     window.addEventListener('focus', handleFocus);
-    return () => window.removeEventListener('focus', handleFocus);
+    window.addEventListener('medibook:storage_updated', handleStorage);
+    return () => {
+      window.removeEventListener('focus', handleFocus);
+      window.removeEventListener('medibook:storage_updated', handleStorage);
+    };
   }, [user?.doctorId, user?.id, user?.email, user?.role]);
 
   const handleCallNext = async () => {

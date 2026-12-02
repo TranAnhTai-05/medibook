@@ -40,10 +40,16 @@ export default function DoctorAppointmentsPage() {
     }
     loadData();
     const handleFocus = () => loadData();
+    const handleStorage = (e: Event) => {
+      const customEvt = e as CustomEvent;
+      if (customEvt.detail?.key === 'APPOINTMENTS') loadData();
+    };
     window.addEventListener('focus', handleFocus);
+    window.addEventListener('medibook:storage_updated', handleStorage);
     return () => {
       active = false;
       window.removeEventListener('focus', handleFocus);
+      window.removeEventListener('medibook:storage_updated', handleStorage);
     };
   }, [user?.doctorId, user?.id, user?.email, user?.role]);
 
