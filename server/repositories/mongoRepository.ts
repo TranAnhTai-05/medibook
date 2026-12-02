@@ -540,7 +540,7 @@ export const MongoRepository = {
     const docs = await db
       .collection('appointments')
       .find(query)
-      .sort({ createdAt: -1 })
+      .sort({ _id: -1 })
       .limit(500)
       .toArray();
 
